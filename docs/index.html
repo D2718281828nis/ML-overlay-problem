@@ -431,7 +431,7 @@ des_green:"Green points",des_red:"Red points",des_n:"Count",des_gsig:"Spread σ 
 des_center:"Centre (px)",des_click:"Click anywhere on the map to move it.",des_seed:"Random seed",des_auto:"Re-run classification automatically",des_clip:"Keep red inside the green area too (clip)",des_clip_h:"Off: red follows its own distribution, also outside the green area. On: red points outside the green area are redrawn, which squeezes the shape into the overlap.",
 des_run:"Generate & classify",des_reset:"Reset to default",des_cli:"Same distributions in Python:",
 des_open:"Open in the lab →",des_gen:"generating…",des_cls:"classifying {i}/{n}…",des_done:"done in {s} s",
-des_th_f:"F1",des_th_l:"vs. baseline",des_lg_ring:"red circle ±2σ",des_lg_blob:"red σ and 2σ",des_lg_gblob:"green σ",des_lg_c:"centre",
+des_th_f:"F1",des_lg_ring:"red circle ±2σ",des_lg_blob:"red σ and 2σ",des_lg_gblob:"green σ",des_lg_c:"centre",
 dd_red_ring:"red ring R = {R} px, σ = {s} px at ({cx}, {cy})",dd_red_gauss:"red Gaussian σ = {s} px at ({cx}, {cy})",dd_red_uniform:"uniform red",
 dd_green_uniform:"uniform green",dd_green_gauss:"green Gaussian σ = {s} px",
 note_bayes:"true model: {desc}",mn_gu:"Gaussian + uniform mixture (EM)",cmp_c:"Custom",tsne_na:"t-SNE maps are precomputed only for the original and distinct datasets",
@@ -567,7 +567,7 @@ des_green:"Зелёные точки",des_red:"Красные точки",des_n:
 des_center:"Центр (px)",des_click:"Щёлкните в любом месте карты, чтобы переместить.",des_seed:"Случайное зерно",des_auto:"Автоматически перезапускать классификацию",des_clip:"Удерживать красные внутри зелёной области (обрезка)",des_clip_h:"Выкл.: красные следуют своему распределению, в том числе вне зелёной области. Вкл.: красные вне зелёной области генерируются заново, и форма сжимается в зону перекрытия.",
 des_run:"Сгенерировать и классифицировать",des_reset:"Сбросить",des_cli:"Те же распределения в Python:",
 des_open:"Открыть в лаборатории →",des_gen:"генерация…",des_cls:"классификация {i}/{n}…",des_done:"готово за {s} с",
-des_th_f:"F1",des_th_l:"к базовому",des_lg_ring:"красная окружность ±2σ",des_lg_blob:"красные σ и 2σ",des_lg_gblob:"зелёные σ",des_lg_c:"центр",
+des_th_f:"F1",des_lg_ring:"красная окружность ±2σ",des_lg_blob:"красные σ и 2σ",des_lg_gblob:"зелёные σ",des_lg_c:"центр",
 dd_red_ring:"красное кольцо R = {R} px, σ = {s} px в ({cx}, {cy})",dd_red_gauss:"красное гауссово облако σ = {s} px в ({cx}, {cy})",dd_red_uniform:"равномерные красные",
 dd_green_uniform:"равномерные зелёные",dd_green_gauss:"зелёное гауссово облако σ = {s} px",
 note_bayes:"истинная модель: {desc}",mn_gu:"Смесь «гаусс + фон» (EM)",cmp_c:"Свой",tsne_na:"Карты t-SNE посчитаны заранее только для исходного и различимого датасетов",
@@ -1423,17 +1423,17 @@ function drawDes(){const cv=$("desCanvas");if(!cv)return;const{ctx,w,h}=setupCan
     ctx.strokeStyle=css("--accent");ctx.lineWidth=2.4;ctx.stroke()}}
   $("desLegend").innerHTML=(blind?`<span><i style="background:var(--faint)"></i>${T("des_lg_blind")}</span>`:`<span><i style="background:var(--red)"></i>${T("red")}</span><span><i style="background:var(--green)"></i>${T("green")}</span>`)+(!showShape()?"":`${CP.red==="ring"?`<span>◯ ${T("des_lg_ring")}</span>`:CP.red==="gaussian"?`<span>◯ ${T("des_lg_blob")}</span>`:""}${CP.green==="gaussian"?`<span style="color:var(--green)">◌ ${T("des_lg_gblob")}</span>`:""}${hasCentre(CP)?`<span style="color:var(--accent)">✛ ${T("des_lg_c")}</span>`:""}`)}
 document.querySelectorAll("#mapSeg button").forEach(b=>b.onclick=()=>{mapMode=b.dataset.v;document.querySelectorAll("#mapSeg button").forEach(x=>x.classList.toggle("on",x===b));drawDes()});
-function renderDesTable(){if(!$("desTable"))return;const src=DS==="custom"?DES:(CMP&&CMP[DS])||{},rows=METHODS.filter(m=>avail(m,DS)),base=src.base;
+function renderDesTable(){if(!$("desTable"))return;const src=DS==="custom"?DES:(CMP&&CMP[DS])||{},rows=METHODS.filter(m=>avail(m,DS));
   $("desResH").textContent=T("des_res",{ds:T("ds_"+DS+"_short")});
-  let h=(desStale&&!$("autoRun").checked)?`<tr><td colspan="3" class="hint" style="color:var(--warn)">${T("des_unclassified")}</td></tr>`:"";
-  h+=`<tr><th>${T("cmp_m")}</th><th>${T("des_th_f")}</th><th>${T("des_th_l")}</th></tr>`;
+  let h=(desStale&&!$("autoRun").checked)?`<tr><td colspan="2" class="hint" style="color:var(--warn)">${T("des_unclassified")}</td></tr>`:"";
+  h+=`<tr><th>${T("cmp_m")}</th><th>${T("des_th_f")}</th></tr>`;
   for(const cs of ["unsup","sup"]){const rs=rows.filter(m=>caseOf(m)===cs);
     const done=rs.filter(m=>isFinite(src[m.id])).sort((a,b)=>src[b.id]-src[a.id]),pend=rs.filter(m=>!isFinite(src[m.id]));
     const best=cs==="unsup"?done.find(m=>m.id!=="base"):null;
-    h+=`<tr class="case"><td colspan="3">${T("case_"+cs)}</td></tr>`;
-    done.forEach(m=>{const f=src[m.id],d=isFinite(base)?f-base:NaN,hl=best&&m.id===best.id,cur=m.id===state.m;
-      h+=`<tr data-m="${m.id}" title="${T("ms_"+m.id)}" class="${cur?"cur":""}" style="cursor:pointer${hl?";color:var(--good);font-weight:650":""}"><td>${cur?"▸ ":""}${mname(m)}</td><td>${f3(f)}</td><td style="color:${d>.01?"var(--good)":"var(--muted)"}">${m.id==="base"?"":(d>=0?"+":"")+num(d,3)}</td></tr>`});
-    pend.forEach(m=>h+=`<tr data-m="${m.id}" title="${T("ms_"+m.id)}" class="${m.id===state.m?"cur":""}" style="cursor:pointer"><td>${mname(m)}</td><td style="color:var(--faint)">…</td><td></td></tr>`)}
+    h+=`<tr class="case"><td colspan="2">${T("case_"+cs)}</td></tr>`;
+    done.forEach(m=>{const f=src[m.id],hl=best&&m.id===best.id,cur=m.id===state.m;
+      h+=`<tr data-m="${m.id}" title="${T("ms_"+m.id)}" class="${cur?"cur":""}" style="cursor:pointer${hl?";color:var(--good);font-weight:650":""}"><td>${cur?"▸ ":""}${mname(m)}</td><td>${f3(f)}</td></tr>`});
+    pend.forEach(m=>h+=`<tr data-m="${m.id}" title="${T("ms_"+m.id)}" class="${m.id===state.m?"cur":""}" style="cursor:pointer"><td>${mname(m)}</td><td style="color:var(--faint)">…</td></tr>`)}
   const tb=$("desTable");tb.innerHTML=h;tb.querySelectorAll("tr[data-m]").forEach(tr=>tr.onclick=()=>selectInLab(tr.dataset.m))}
 function selectInLab(mid){state.m=mid;const m=METHODS.find(x=>x.id===mid);if(m.type==="score")state.frac=PR;renderMethods();renderControls();update();location.hash="#lab"}
 function openCustom(){if(DS!=="custom")switchDataset("custom",true);location.hash="#lab"}
