@@ -8,6 +8,10 @@ so random points merge into components larger than the chains. The filter works 
 2. Keep only k-NN links of that length, and join each link only to its straightest continuation.
 3. Score each point by the size of its chain.
 
+Which group is red? The graph cannot know colour names, so one assumption is used: red is the
+minority. If loose points (in chains of fewer than 6 points) make up 3-50% of the data, the
+majority forms the chains and red = the loose points; otherwise red = the longest chains.
+
 It needs evenly spaced chains. If no step is found, the plain graph is used.
 Same algorithm as "Graph: connected components" in docs/index.html.
 
@@ -22,6 +26,8 @@ from sklearn.neighbors import NearestNeighbors
 
 STEP_TOL = 1.5     # px: allowed deviation of a link from the chain step
 MAX_TURN = 100.0   # degrees: sharpest turn that still continues a chain
+LOOSE_SIZE = 6     # a point in a chain of fewer points is loose
+LOOSE_MIN = 0.03   # smaller shares of loose points are treated as broken chain ends
 MIN_Z = 6.0        # excess of pairs (in standard deviations) needed to accept a step
 
 
@@ -48,7 +54,7 @@ def chain_step(P):
 
 
 def chain_components(P, k=4, link_filter=True):
-    """Return (score, step, n_components). Larger score = longer chain = more likely red.
+    """Return (score, step, n_components, loose_is_red). Larger score = more likely red.
     `step` is None when the plain k-NN graph was used."""
     P = np.asarray(P, float)
     n = len(P)
@@ -61,7 +67,7 @@ def chain_components(P, k=4, link_filter=True):
     if step is None:
         A = sparse.coo_matrix((np.ones(len(links)), links.T), shape=(n, n))
         nc, lab = connected_components(A, directed=False)
-        return np.bincount(lab)[lab] - tie, None, nc
+        return np.bincount(lab)[lab] - tie, None, nc, False
 
     length = np.linalg.norm(P[links[:, 0]] - P[links[:, 1]], axis=1)
     links = links[np.abs(length - step) <= STEP_TOL]
@@ -88,7 +94,9 @@ def chain_components(P, k=4, link_filter=True):
     chain_size = np.bincount(members[:, 0], minlength=nc)
     size = np.ones(n)
     np.maximum.at(size, members[:, 1], chain_size[members[:, 0]])
-    return size - tie, step, nc
+    loose = (size < LOOSE_SIZE).mean()
+    loose_is_red = bool(LOOSE_MIN <= loose < .5)
+    return (tie - size if loose_is_red else size - tie), step, nc, loose_is_red
 
 
 if __name__ == "__main__":
@@ -102,7 +110,7 @@ if __name__ == "__main__":
         print(name)
         for link_filter in (False, True):
             for k in (2, 3, 4):
-                score, step, nc = chain_components(df[["X", "Y"]], k, link_filter)
+                score, step, nc, loose_is_red = chain_components(df[["X", "Y"]], k, link_filter)
                 top = np.argsort(-score, kind="stable")[:red.sum()]
                 print(f"  filter {'on ' if link_filter else 'off'} k={k}  F1 {red[top].mean():.3f}  "
-                      f"step {step}  components {nc}")
+                      f"step {step}  components {nc}  red = {'loose points' if loose_is_red else 'largest components'}")

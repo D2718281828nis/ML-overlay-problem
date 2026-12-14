@@ -159,7 +159,9 @@ With uniform or Gaussian green points the plain method fails: every point must l
 
 1. **Find the chain step:** the distance at which point pairs are unusually frequent.
 2. **Filter the links:** keep only k-NN links of that length (± 1.5 px), and join each link only to its straightest continuation (turn below 100°).
-3. **Score each point** by the size of its chain; the longest chains are red.
+3. **Score each point** by the size of its chain.
+
+**Which group is red?** The graph finds two groups but cannot know which one is called red, so one assumption is used: red is the minority. If loose points (in chains of fewer than 6 points) make up 3–50% of the data, the majority forms the chains and the **loose points** are red; otherwise the **longest chains** are. Without this rule, green chains with random red points score about 0.004: a correct separation with the names swapped. With it, mean F1 over 40 seeds (100–139) is 0.968 for uniform red and 0.965 for a red ring. The rule needs enough red points (about 50 or more for 1,445 green) and fails if red is the majority.
 
 Mean F1 over 50 seeds (13–62), 6 red chains:
 
@@ -400,7 +402,9 @@ python make_distinct_dataset.py --help        # все параметры
 
 1. **Найти шаг цепочки:** расстояние, на котором пар точек необычно много.
 2. **Отфильтровать рёбра:** оставить только рёбра k-NN такой длины (± 1,5 px) и соединять каждое ребро лишь с его самым прямым продолжением (поворот меньше 100°).
-3. **Оценить точку** размером её цепочки; самые длинные цепочки — красные.
+3. **Оценить точку** размером её цепочки.
+
+**Какая группа красная?** Граф находит две группы, но не может знать, какая из них называется красной, поэтому используется одно допущение: красных меньшинство. Если одиночные точки (в цепочках короче 6 точек) составляют 3–50% данных, то цепочки образует большинство, и красными считаются **одиночные точки**; иначе — **самые длинные цепочки**. Без этого правила зелёные цепочки со случайными красными точками дают около 0,004: разделение верное, но названия перепутаны. С ним средний F1 по 40 зёрнам (100–139) равен 0,968 для равномерных красных и 0,965 для красного кольца. Правилу нужно достаточно красных точек (примерно от 50 на 1 445 зелёных), и оно не работает, если красных большинство.
 
 Средний F1 по 50 зёрнам (13–62), 6 красных цепочек:
 
