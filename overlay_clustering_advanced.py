@@ -387,15 +387,16 @@ spec = SpectralClustering(2, affinity='precomputed', random_state=0).fit_predict
 gspec_labels = spec if spec.mean() < 0.5 else 1 - spec
 gspec_f1 = report("9b. Graph spectral cut (no labels, smaller part = red)", gspec_labels)
 
-# 9e. unsupervised: connected components of a k-NN graph with SMALL k (k = 2).
-# Score = size of the point's component; the largest components are red. This is the
-# method that wins when the classes differ only in connectivity, e.g. on
-# df_red_green_chains.csv (red = long chains, green = short chains): F1 = 1.0 there.
-from scipy.sparse.csgraph import connected_components
-A2 = kneighbors_graph(X_std, 2, mode='connectivity', include_self=False)
-n_comp, comp = connected_components(((A2 + A2.T) > 0).astype(float), directed=False)
-gcomp_labels = flag_top(np.bincount(comp)[comp].astype(float), n_flag)
-gcomp_f1 = report(f"9e. Graph connected components, k=2 (no labels; {n_comp} components)", gcomp_labels)
+# 9e. unsupervised: connected components of a k-NN graph with a link filter (chain_components.py).
+# Find the regular chain step, keep only links of that length that continue each other, and score
+# a point by the size of its chain; the longest chains are red. It wins when red points form long
+# chains, among short green chains (F1 = 1.0 on df_red_green_chains.csv) or random green points.
+# Without a regular step (original and ring datasets) the plain k-NN graph is used.
+from chain_components import chain_components
+gcomp_score, chain_step_px, n_comp = chain_components(X, k=4)
+gcomp_labels = flag_top(gcomp_score, n_flag)
+gcomp_note = f"chain step {chain_step_px:g} px, {n_comp} chains" if chain_step_px else f"no chain step, plain graph, {n_comp} components"
+gcomp_f1 = report(f"9e. Graph connected components, k=4 (no labels; {gcomp_note})", gcomp_labels)
 
 # 9c/9d. supervised, 5-fold CV
 cv = StratifiedKFold(5, shuffle=True, random_state=0)

@@ -134,7 +134,7 @@ A graph only sees X, Y, so "connectivity" must show up in the geometry as gaps a
 | every other unsupervised method (density, LOF, K-Means, GMM, EM models, t-SNE, spectral cut, Louvain, DBSCAN) | 0.03–0.25 (baseline 0.239) |
 | supervised k-NN classifier / label propagation / SGC / logistic regression | 0.90 / 0.83 / 0.45 / 0.43 |
 
-Across seeds 1–5 the graph method gets 1.000 in four runs and 0.912 in one. k matters: a chain point has 2 neighbours, so k = 2 keeps chains apart, while k ≥ 3 adds edges between chains and the components merge. On the site, press **"Graph example: chains"** in the designer.
+Across seeds 1–5 the graph method gets 1.000 in four runs and 0.912 in one. k matters: a chain point has 2 neighbours, so k = 2 keeps chains apart, while k ≥ 3 adds edges between chains and the components merge. (This is the plain graph; the site's link filter, described below, removes the dependence on k.) On the site, press **"Graph example: chains"** in the designer.
 
 #### Variant: chains shaped as circles (`df_red_green_circles.csv`)
 
@@ -153,6 +153,24 @@ Across seeds 1–5 the graph method gets 1.000 in four runs and 0.912 in one. k 
 - **Less strict as a test:** a small circle keeps all its points within one diameter (46–76 px), while a large circle is flatter. Local statistics at k ≥ 5 therefore differ, so k-NN sparsity reaches 0.47–0.81 and supervised k-NN about 1.0. The walk chains remain the stricter example, where *only* connectivity differs.
 - **The overlay depends on the seed** (0.19–0.70σ), because large circles fit only in the wide parts of the area. Seed 5 has the best overlay. The generator now gives up with a warning when the area is full, instead of hanging.
 
+#### Link filter: red chains among random green points
+
+With uniform or Gaussian green points the plain method fails: every point must link to k neighbours, so random green points merge into components larger than the red chains. On the site, "Graph: connected components" therefore has a **link filter** (on by default, no labels used):
+
+1. **Find the chain step:** the distance at which point pairs are unusually frequent.
+2. **Filter the links:** keep only k-NN links of that length (± 1.5 px), and join each link only to its straightest continuation (turn below 100°).
+3. **Score each point** by the size of its chain; the longest chains are red.
+
+Mean F1 over 50 seeds (13–62), 6 red chains:
+
+| Green points | Plain graph, k = 2 | Filter, k = 2 | Filter, k = 4 (default) |
+|---|---|---|---|
+| Short chains | 0.999 | 0.996 | 0.996 |
+| Uniform | 0.357 | 0.950 | 0.969 |
+| Gaussian | 0.271 | 0.924 | 0.970 |
+
+The filter needs evenly spaced chains. If no step is found (original and ring datasets), the plain graph is used. With very dense green points (3,000, Gaussian) the step is sometimes missed and F1 can collapse. The same method in Python is `chain_components.py` (used as 9e of `overlay_clustering_advanced.py`); `python chain_components.py <csv>` compares the filter on and off.
+
 #### Why the graph works so well here
 
 Illustrated step by step, with seven figures: **[illustrations/README.md](illustrations/README.md)**.
@@ -160,7 +178,7 @@ Illustrated step by step, with seven figures: **[illustrations/README.md](illust
 1. **The colour is a property of the whole chain, not of a neighbourhood.** Locally every point looks the same: two neighbours 12 px away and nothing else within 30 px. Any method that looks at a fixed neighbourhood sees the same picture for red and green: k-NN density, LOF, K-Means, a classifier on X, Y, even supervised k-NN with 15 neighbours. The difference (38 points in the chain vs. 12–20) only exists at the scale of the whole chain.
 2. **With k = 2 the graph reproduces the true structure exactly.** The step (12 px) is smaller than the gap between chains (30 px), so a point's two nearest neighbours are always its own chain neighbours. 100% of the edges connect points of the same chain, compared with 60% on the ring dataset and 32% on the original data. The graph's connected components are therefore exactly the chains.
 3. **Connected components carry information arbitrarily far without averaging it away.** Following edges is transitive: a point in the middle of a 38-point chain is linked to all 38 points, however far away they are. GCN-style averaging (smoothed density, SGC) instead mixes values and fades after a few hops. That is why the component search gets 1.000, while label propagation (supervised) gets 0.83 and SGC 0.45.
-4. **Only the right k works.** A chain point has exactly 2 neighbours, so k = 2 matches the structure. At k ≥ 3, extra edges jump to other chains and the components merge (walk chains: k = 3 → 0.28, k = 5 → 0.12). Closed circles tolerate k = 3 because the extra edges stay inside the circle.
+4. **In the plain graph, only the right k works** (the link filter below lifts this). A chain point has exactly 2 neighbours, so k = 2 matches the structure. At k ≥ 3, extra edges jump to other chains and the components merge (walk chains: k = 3 → 0.28, k = 5 → 0.12). Closed circles tolerate k = 3 because the extra edges stay inside the circle.
 5. **The general rule from all experiments:** a graph method beats local methods only when (a) the edges are *homophilous* (neighbours share the class) and (b) the class depends on *long-range structure* (paths, components, communities) rather than on local density. On the original and ring data (a) fails, so graphs at best match k-NN. On the chains both hold, so the graph wins outright.
 
 #### Running and publishing
@@ -179,6 +197,7 @@ Illustrated step by step, with seven figures: **[illustrations/README.md](illust
 | `overlay_advanced_tuning.py` | GMM BIC/AIC, spectral gamma search, LOF weighting, multi-metric spectral clustering, bootstrap consensus. Runs in about 8 s. |
 | `quickstart_colab.py` | Copy-paste Colab template: GMM + threshold search. The threshold is tuned on true labels, so it is supervised. |
 | `make_distinct_dataset.py` | Generator for datasets with chosen red and green distributions |
+| `chain_components.py` | Connected components of a k-NN graph with a link filter (no labels), used as method 9e of `overlay_clustering_advanced.py` |
 | `hyperbolic_gcn.py` | NumPy hyperbolic GCN (`HyperbolicGCN` from ML-MachineLearning-Graphs, Poincaré ball), used as method 9g of `overlay_clustering_advanced.py` |
 | `fuzzy_structural.py` | Structural fuzzy clustering: each cluster fits its own membership function (Gaussian, asymmetric triangle, trapezoid, bell or empirical) to its fuzzy-weighted distribution of sparsity, density, chain size and anisotropy, with label-free feature weights. `--sweep` prints shape × width × m, `--plot` draws the learned sets |
 | `illustrations/` | Seven figures and an EN/RU explanation of why the graph method wins on the chain datasets (`make_illustrations.py` regenerates them) |
@@ -356,7 +375,7 @@ python make_distinct_dataset.py --help        # все параметры
 | все остальные методы без учителя (плотность, LOF, K-Means, GMM, модели EM, t-SNE, спектральный разрез, Louvain, DBSCAN) | 0,03–0,25 (базовый 0,239) |
 | с учителем: классификатор k-NN / распространение меток / SGC / логистическая регрессия | 0,90 / 0,83 / 0,45 / 0,43 |
 
-На зёрнах 1–5 метод на графе даёт 1,000 в четырёх запусках и 0,912 в одном. Важно k: у точки цепочки 2 соседа, поэтому k = 2 не соединяет цепочки, а при k ≥ 3 появляются рёбра между цепочками и компоненты сливаются. На сайте нажмите **«Пример для графа: цепочки»** в конструкторе.
+На зёрнах 1–5 метод на графе даёт 1,000 в четырёх запусках и 0,912 в одном. Важно k: у точки цепочки 2 соседа, поэтому k = 2 не соединяет цепочки, а при k ≥ 3 появляются рёбра между цепочками и компоненты сливаются. (Это обычный граф; фильтр рёбер на сайте, описанный ниже, снимает зависимость от k.) На сайте нажмите **«Пример для графа: цепочки»** в конструкторе.
 
 #### Вариант: цепочки в форме окружностей (`df_red_green_circles.csv`)
 
@@ -375,6 +394,24 @@ python make_distinct_dataset.py --help        # все параметры
 - **Как тест — менее строгий:** маленькая окружность держит все свои точки в пределах одного диаметра (46–76 px), а большая более плоская. Локальная статистика при k ≥ 5 поэтому отличается: разреженность k-NN даёт 0,47–0,81, k-NN с учителем — около 1,0. Цепочки-блуждания остаются более строгим примером, где отличается *только* связность.
 - **Наложение зависит от зерна** (0,19–0,70σ): большие окружности помещаются только в широких частях области. У зерна 5 наложение лучшее. Генератор теперь останавливается с предупреждением, когда область заполнена, а не зависает.
 
+#### Фильтр рёбер: красные цепочки среди случайных зелёных точек
+
+Если зелёные точки распределены равномерно или по Гауссу, обычный метод не работает: каждая точка обязана соединиться с k соседями, и случайные зелёные точки сливаются в компоненты крупнее красных цепочек. Поэтому на сайте у метода «Граф: компоненты связности» есть **фильтр рёбер** (включён по умолчанию, метки не используются):
+
+1. **Найти шаг цепочки:** расстояние, на котором пар точек необычно много.
+2. **Отфильтровать рёбра:** оставить только рёбра k-NN такой длины (± 1,5 px) и соединять каждое ребро лишь с его самым прямым продолжением (поворот меньше 100°).
+3. **Оценить точку** размером её цепочки; самые длинные цепочки — красные.
+
+Средний F1 по 50 зёрнам (13–62), 6 красных цепочек:
+
+| Зелёные точки | Обычный граф, k = 2 | Фильтр, k = 2 | Фильтр, k = 4 (по умолчанию) |
+|---|---|---|---|
+| Короткие цепочки | 0,999 | 0,996 | 0,996 |
+| Равномерные | 0,357 | 0,950 | 0,969 |
+| Гауссовы | 0,271 | 0,924 | 0,970 |
+
+Фильтру нужны цепочки с равномерным шагом. Если шаг не найден (исходный датасет и кольцо), используется обычный граф. При очень плотных зелёных точках (3 000, Гаусс) шаг иногда не находится, и F1 может резко упасть. Тот же метод на Python — `chain_components.py` (метод 9e в `overlay_clustering_advanced.py`); `python chain_components.py <csv>` сравнивает работу с фильтром и без него.
+
 #### Почему граф здесь работает так хорошо
 
 Пошагово, с семью рисунками: **[illustrations/README.md](illustrations/README.md#русский)**.
@@ -382,7 +419,7 @@ python make_distinct_dataset.py --help        # все параметры
 1. **Цвет — свойство всей цепочки, а не окрестности.** Локально все точки выглядят одинаково: два соседа в 12 px и больше ничего в радиусе 30 px. Любой метод, смотрящий на фиксированную окрестность, видит для красных и зелёных одну и ту же картину: плотность k-NN, LOF, K-Means, классификатор на X, Y, даже k-NN с учителем по 15 соседям. Разница (38 точек в цепочке против 12–20) существует только в масштабе всей цепочки.
 2. **При k = 2 граф точно воспроизводит истинную структуру.** Шаг (12 px) меньше промежутка между цепочками (30 px), поэтому два ближайших соседа точки — всегда её соседи по цепочке. 100% рёбер соединяют точки одной цепочки, против 60% на датасете с кольцом и 32% на исходных данных. Компоненты связности графа поэтому в точности совпадают с цепочками.
 3. **Компоненты связности переносят информацию сколь угодно далеко, не усредняя её.** Переход по рёбрам транзитивен: точка в середине цепочки из 38 точек связана со всеми 38, как бы далеко они ни были. Усреднение в духе GCN (сглаженная плотность, SGC), наоборот, смешивает значения и затухает через несколько шагов. Поэтому поиск компонент даёт 1,000, а распространение меток (с учителем) — 0,83 и SGC — 0,45.
-4. **Работает только правильное k.** У точки цепочки ровно 2 соседа, поэтому k = 2 совпадает со структурой. При k ≥ 3 лишние рёбра перескакивают на другие цепочки, и компоненты сливаются (цепочки-блуждания: k = 3 → 0,28, k = 5 → 0,12). Замкнутые окружности выдерживают k = 3, потому что лишние рёбра остаются внутри окружности.
+4. **В обычном графе работает только правильное k** (фильтр рёбер ниже снимает это ограничение). У точки цепочки ровно 2 соседа, поэтому k = 2 совпадает со структурой. При k ≥ 3 лишние рёбра перескакивают на другие цепочки, и компоненты сливаются (цепочки-блуждания: k = 3 → 0,28, k = 5 → 0,12). Замкнутые окружности выдерживают k = 3, потому что лишние рёбра остаются внутри окружности.
 5. **Общее правило по всем экспериментам:** метод на графе обгоняет локальные методы, только когда (а) рёбра *гомофильны* (соседи одного класса) и (б) класс определяется *дальней структурой* (пути, компоненты, сообщества), а не локальной плотностью. На исходных данных и на кольце не выполняется (а), поэтому графы в лучшем случае равны k-NN. На цепочках выполняются оба условия, и граф выигрывает безоговорочно.
 
 #### Запуск и публикация
@@ -401,6 +438,7 @@ python make_distinct_dataset.py --help        # все параметры
 | `overlay_advanced_tuning.py` | BIC/AIC для GMM, подбор gamma для спектральной кластеризации, веса LOF, спектральная кластеризация с разными метриками, бутстреп-консенсус. Работает около 8 с. |
 | `quickstart_colab.py` | Шаблон для Colab: GMM + подбор порога. Порог подбирается по истинным меткам, то есть это уже обучение с учителем. |
 | `make_distinct_dataset.py` | Генератор датасетов с выбранными распределениями красных и зелёных |
+| `chain_components.py` | Компоненты связности графа k-NN с фильтром рёбер (без меток), метод 9e в `overlay_clustering_advanced.py` |
 | `hyperbolic_gcn.py` | Гиперболическая GCN на NumPy (`HyperbolicGCN` из ML-MachineLearning-Graphs, шар Пуанкаре), метод 9g в `overlay_clustering_advanced.py` |
 | `fuzzy_structural.py` | Структурная нечёткая кластеризация: каждый кластер строит свою функцию принадлежности (гауссова, асимметричный треугольник, трапеция, колокол или эмпирическая) по нечётко-взвешенному распределению разреженности, плотности, длины цепочки и вытянутости, с весами признаков без меток. `--sweep` печатает таблицу форма × ширина × m, `--plot` рисует найденные множества |
 | `illustrations/` | Семь рисунков и объяснение на EN/RU, почему метод на графе побеждает на датасетах с цепочками (`make_illustrations.py` пересоздаёт их) |
