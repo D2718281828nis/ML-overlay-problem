@@ -70,15 +70,6 @@ th{font-size:12.5px;color:var(--muted);font-weight:600}
 .callout.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
 .formula{font-family:ui-serif,Georgia,serif;font-size:19px;padding:6px 0}
 /* lab */
-.lab{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
-@media(max-width:900px){.lab{grid-template-columns:1fr}}
-.methods{display:flex;flex-direction:column;gap:6px}
-/* wide screens: the method panel sticks below the top bar; the parameter sliders stay pinned at the top and the method list below them scrolls on its own */
-@media(min-width:901px){
-  .lab>.side{position:sticky;top:var(--navh,60px);max-height:calc(100vh - var(--navh,60px) - 12px);display:flex;flex-direction:column;overflow:hidden}
-  .side .methods{flex:1 1 auto;min-height:140px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;margin-right:-6px;scrollbar-width:thin}
-  .side #controls:not(:empty){flex:0 0 auto;max-height:55%;overflow-y:auto;overscroll-behavior:contain;border-bottom:1px solid var(--border);margin-bottom:12px;padding:0 6px 12px 0;margin-right:-6px;scrollbar-width:thin}
-}
 .mbtn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:9px 11px;font-size:13.5px;cursor:pointer}
 .mbtn:hover{border-color:var(--accent)}
 .mbtn.on{border-color:var(--accent);background:var(--accent-soft)}
@@ -87,8 +78,6 @@ th{font-size:12.5px;color:var(--muted);font-weight:600}
 .tag.sup{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}
 .grp{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);margin:10px 0 2px}
 .ctl{margin-top:12px}
-.side #controls>.ctl:first-child{margin-top:0}
-#controls:not(:empty){padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--border)}
 .ctl label{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:4px}
 .ctl label b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600}
 input[type=range]{width:100%;accent-color:var(--accent)}
@@ -136,9 +125,6 @@ ol.take{padding-left:20px;max-width:78ch} ol.take li{margin:8px 0}
 .chainMath .formula{font-size:16px;padding:4px 0 4px 14px}
 .chainMath .g2{gap:16px}
 .langSeg button{padding:5px 9px;font-size:12.5px}
-.designer{display:grid;grid-template-columns:300px 1fr 290px;gap:16px;align-items:start}
-@media(max-width:1100px){.designer{grid-template-columns:300px 1fr}.designer>.card:last-child{grid-column:1/-1}}
-@media(max-width:760px){.designer{grid-template-columns:1fr}}
 .hint{font-size:12.5px;color:var(--muted)}
 .chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-top:14px;cursor:pointer}
 .btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;padding:8px 13px;font-size:13.5px;cursor:pointer}
@@ -152,12 +138,71 @@ table.compact tr.cur td{background:var(--accent-soft)}tr.case td{font-size:11px;
 .casehint{margin-bottom:6px}
 .mbtn{display:block}.mbtn .mt{display:flex;justify-content:space-between;gap:8px;align-items:center}.mbtn .ms,td .ms{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35;font-weight:400}
 table.compact tr[data-m]:hover td{background:var(--surface-2)}
+/* ---- full-width, two-language layout ---- */
+:root{--colgap:clamp(20px,3vw,48px)}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif}
+.wrap{max-width:none;padding:0 clamp(16px,3vw,56px)}
+section{scroll-margin-top:var(--navh,100px)}
+h1,.lede,.sub,.desc{max-width:none}
+nav.top .langbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--colgap);height:auto;padding-top:6px;padding-bottom:6px;border-top:1px solid var(--border);overflow:visible}
+.lbcol{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lbk{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.bi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--colgap)}
+.bi+.bi{margin-top:.55em}
+.bi>.bc{min-width:0;padding:2px 8px;margin:0 -8px;border-radius:6px;transition:background .15s}
+.bi:hover>.bc{background:var(--accent-soft)}
+.bc>:first-child{margin-top:0}.bc>:last-child{margin-bottom:0}
+.bc ol,.bc ul{margin:0}.bc ol.take li,.bc li{margin:0}
+.bc .grid.g2{grid-template-columns:1fr}
+.bc[lang=zh]{line-height:1.75}
+.alt{color:var(--faint);font-weight:400;margin-left:.4em;font-size:.92em}
+.alt::before{content:"/ "}
+.seg button .alt,.btn .alt,.mbtn .alt,.metric .alt,.tile .alt,.grp .alt{display:block;margin-left:0;font-size:.82em;line-height:1.3}
+.seg button .alt::before,.btn .alt::before,.mbtn .alt::before,.metric .alt::before,.tile .alt::before,.grp .alt::before{content:none}
+.btn.primary .alt{color:#ffffffc0}
+.alt2{color:var(--faint);margin-top:3px}
+.center{text-align:center}
+.toolbar.center{justify-content:center;gap:14px}
+.legend.center{justify-content:center}
+.figure{margin-top:18px}
+.fig{width:min(100%,max(420px,calc((100vh - var(--navh,100px) - 140px)/.86)));margin:0 auto}
+.figsvg{display:block;max-width:min(100%,1000px);margin:0 auto}
+.figure.narrow{max-width:1000px;margin-left:auto;margin-right:auto}
+.figrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.figrow .figure{margin-top:0}
+@media(max-width:1000px){.figrow{grid-template-columns:minmax(0,1fr)}}
+.ctlgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px var(--colgap);max-width:1100px;margin:16px auto 0;align-items:start}
+.ctlgrid.one{grid-template-columns:minmax(0,1fr);max-width:560px}
+.ctlgrid:empty{display:none}
+.ctlgrid>.ctl{margin-top:0}
+.ctlgrid .span2{grid-column:1/-1}
+.ctlgrid .hint.bt:not([style*="none"]){margin-top:8px}
+@media(max-width:700px){.ctlgrid{grid-template-columns:minmax(0,1fr)}}
+.ctlgrid .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));width:100%;max-width:100%}
+.ctlgrid .seg button{white-space:normal;line-height:1.25;padding:7px 8px;min-height:38px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0}
+.ctlgrid h3{margin-top:4px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.tables{max-width:1300px;margin:16px auto 0;align-items:start}
+.tables .card{min-width:0;overflow:hidden}
+.tables table.compact td:first-child{word-break:normal;overflow-wrap:anywhere}
+.methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;align-items:stretch}
+.methods>.caseSeg,.methods>.casehint,.methods>.grp{grid-column:1/-1}
+.methods>.caseSeg{max-width:560px;width:100%;margin:0 auto 4px}
+.methodsCard{margin-top:16px}
+.labStats{max-width:1100px;margin:16px auto 0}
+.files{display:flex;flex-direction:column;gap:6px}
+.file{border-top:1px solid var(--border);padding:12px 0 6px}
+.file h3{font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
+.file>.bt{font-size:14px;color:var(--muted)}
+.file>.fixed,.file>.issue{font-size:13px;margin-top:8px}
+.file>.fixed{color:var(--good)}.file>.issue{color:var(--warn)}
+.subh{font-size:17px;margin:30px 0 10px}
+.dsCard{flex-direction:column;align-items:center;text-align:center;max-width:1100px;margin:24px auto 0}
+.dsCard .n{max-width:none;width:100%;text-align:left}
+.sub{margin-bottom:18px}
+.desc+.desc,.desc+.callout{margin-top:14px}
 footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px solid var(--border)}
 /* ---- layout fixes: option groups wrap inside their card instead of overflowing ---- */
-.designer .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));width:100%;max-width:100%}
-.designer .seg button{white-space:normal;line-height:1.25;padding:8px 8px;min-height:38px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0}
-.designer .card{min-width:0;overflow:hidden}
-.designer table.compact td:first-child{word-break:normal;overflow-wrap:anywhere}
 .dsSeg.big{flex-wrap:wrap;max-width:100%}
 .dsSeg.big button{white-space:normal}
 .toolbar .seg{flex-wrap:wrap}
@@ -178,7 +223,7 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
 @media(max-width:600px){.calcwin{width:auto;left:16px}}
 </style>
 <body>
-<nav class="top"><div class="wrap">
+<nav class="top"><div class="wrap navrow">
   <span class="brand">Overlay Lab</span>
   <a class="l" href="#problem" data-t="nav_problem"></a>
   <a class="l" href="#lab" data-t="nav_lab"></a>
@@ -190,191 +235,188 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
   <a class="l" href="#takeaways" data-t="nav_take"></a>
   <span class="sp"></span>
   <div class="seg dsSeg"><button data-ds="orig" data-t="ds_orig_short"></button><button data-ds="dist" data-t="ds_dist_short"></button><button data-ds="custom" data-t="ds_custom_short"></button></div>
-  <div class="seg langSeg"><button data-lang="en">EN</button><button data-lang="ru">RU</button></div>
   <button class="themebtn" id="themeBtn" data-t="theme"></button>
+</div>
+<div class="wrap langbar" id="langbar">
+  <div class="lbcol"><span class="lbk" data-t="lb_left"></span><div class="seg langSeg" data-side="1"><button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="zh">中文</button></div></div>
+  <div class="lbcol"><span class="lbk" data-t="lb_right"></span><div class="seg langSeg" data-side="2"><button data-lang="en">EN</button><button data-lang="ru">RU</button><button data-lang="zh">中文</button><button data-lang="off" data-t="lb_off"></button></div><button class="themebtn" id="swapBtn" data-t="lb_swap"></button></div>
 </div></nav>
 
 <header class="hero wrap">
   <div class="eyebrow" data-t="hero_eyebrow"></div>
-  <h1 data-t="hero_h1"></h1>
-  <p class="lede" data-t="hero_lede"></p>
+  <h1 class="bt" data-t="hero_h1"></h1>
+  <div class="lede bt" data-t="hero_lede"></div>
   <div class="card dsCard">
-    <div><div class="k" data-t="ds_viewing"></div><b id="dsHero"></b><div class="n" id="dsHeroNote"></div></div>
+    <div class="k" data-t="ds_viewing"></div><b id="dsHero"></b>
     <div class="seg dsSeg big"><button data-ds="orig" data-t="ds_orig_long"></button><button data-ds="dist" data-t="ds_dist_long"></button><button data-ds="custom" data-t="ds_custom_long"></button></div>
+    <div class="n" id="dsHeroNote"></div>
   </div>
 </header>
 
 <section id="problem"><div class="wrap">
-  <h2 data-t="prob_h"></h2>
-  <p class="sub"><b id="dsName"></b><br><span id="probSub"></span></p>
-  <div class="grid g4">
+  <h2 class="bt" data-t="prob_h"></h2>
+  <div class="sub" id="probSub"></div>
+  <div class="grid g4 tiles">
     <div class="card tile"><div class="k" data-t="tile_points"></div><div class="v" id="tN">–</div><div class="n" data-t="tile_points_n"></div></div>
     <div class="card tile"><div class="k" data-t="tile_red"></div><div class="v" id="tR" style="color:var(--red)">–</div><div class="n" id="tRp"></div></div>
     <div class="card tile"><div class="k" data-t="tile_green"></div><div class="v" id="tG" style="color:var(--green)">–</div><div class="n" id="tGn"></div></div>
     <div class="card tile"><div class="k" data-t="tile_sep"></div><div class="v" id="tSep">–</div><div class="n" data-t="tile_sep_n"></div></div>
   </div>
-  <p class="sub" style="margin:26px 0 16px" data-t="des_sub"></p>
-  <div class="designer">
-    <div class="card">
-      <div class="swnote" id="desSwitchNote"></div>
+  <div class="sub bt" style="margin-top:26px" data-t="des_sub"></div>
+  <div class="swnote" id="desSwitchNote"></div>
+
+  <div class="card figure">
+    <div class="toolbar center"><b style="font-size:14px" data-t="des_map"></b><div class="seg" id="mapSeg"><button data-v="truth" class="on" data-t="mini_truth"></button><button data-v="blind" data-t="mini_blind"></button></div><span class="busy" id="desBusy"></span></div>
+    <div class="plot fig"><canvas id="desCanvas" style="cursor:crosshair"></canvas></div>
+    <div class="legend center" id="desLegend"></div>
+  </div>
+
+  <div class="card ctlgrid designer">
+    <div class="ctlcol">
       <h3 style="color:var(--green)" data-t="des_green"></h3>
       <div class="seg" id="gDist"><button data-v="uniform" class="on" data-t="d_uniform"></button><button data-v="gaussian" data-t="d_gauss"></button><button data-v="chains" data-t="d_chains_g"></button></div>
       <div class="ctl"><label><span data-t="des_n"></span> <b id="v_ng"></b></label><input type="range" id="s_ng" min="200" max="3000" step="25" value="1445"></div>
       <div class="ctl" id="ctl_gs"><label><span data-t="des_gsig"></span> <b id="v_gs"></b></label><input type="range" id="s_gs" min="100" max="900" step="10" value="400"></div>
-      <h3 style="color:var(--red);margin-top:18px" data-t="des_red"></h3>
+      <div class="ctl"><label><span data-t="des_seed"></span> <b id="v_seed"></b></label><input type="range" id="s_seed" min="1" max="200" value="42"></div>
+      <label class="chk"><input type="checkbox" id="autoRun" checked> <span data-t="des_auto"></span></label>
+    </div>
+    <div class="ctlcol">
+      <h3 style="color:var(--red)" data-t="des_red"></h3>
       <div class="seg" id="rDist"><button data-v="ring" class="on" data-t="d_ring"></button><button data-v="gaussian" data-t="d_gauss"></button><button data-v="uniform" data-t="d_uniform"></button><button data-v="chains" data-t="d_chains_r"></button></div>
       <div class="ctl"><label><span data-t="des_n"></span> <b id="v_nr"></b></label><input type="range" id="s_nr" min="20" max="800" step="1" value="227"></div>
       <div class="ctl" id="ctl_rc"><label><span data-t="des_rc"></span> <b id="v_rc"></b></label><input type="range" id="s_rc" min="1" max="12" step="1" value="6"></div>
       <div class="ctl" id="ctl_shape"><label><span data-t="des_shape"></span></label><div class="seg" id="shapeSeg"><button data-v="walk" class="on" data-t="d_walk"></button><button data-v="circle" data-t="d_circle"></button></div></div>
-      <div class="hint" id="chainHint" style="margin-top:8px" data-t="des_chain_h"></div>
-      <div class="hint" id="circleHint" style="margin-top:8px" data-t="des_circle_h"></div>
       <div class="ctl" id="ctl_R"><label><span data-t="des_R"></span> <b id="v_R"></b></label><input type="range" id="s_R" min="40" max="700" step="5" value="350"></div>
       <div class="ctl" id="ctl_rs"><label><span id="l_rs"></span> <b id="v_rs"></b></label><input type="range" id="s_rs" min="3" max="300" step="1" value="15"></div>
-      <div class="ctl" id="ctl_c"><label><span data-t="des_center"></span> <b id="v_c"></b></label><div class="hint" data-t="des_click"></div></div>
-      <div class="ctl"><label><span data-t="des_seed"></span> <b id="v_seed"></b></label><input type="range" id="s_seed" min="1" max="200" value="42"></div>
+      <div class="ctl" id="ctl_c"><label><span data-t="des_center"></span> <b id="v_c"></b></label><div class="hint bs" data-t="des_click"></div></div>
       <label class="chk" id="clipLbl"><input type="checkbox" id="clipRed"> <span data-t="des_clip"></span></label>
-      <div class="hint" id="clipHint" style="margin:4px 0 0 24px" data-t="des_clip_h"></div>
-      <label class="chk"><input type="checkbox" id="autoRun" checked> <span data-t="des_auto"></span></label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" id="desRun" data-t="des_run"></button><button class="btn" id="desReset" data-t="des_reset"></button><button class="btn" id="desPreset" data-t="des_preset"></button><button class="btn" id="desPreset2" data-t="des_preset2"></button></div>
     </div>
-    <div class="card">
-      <div class="toolbar" style="margin-bottom:6px"><b style="font-size:14px" data-t="des_map"></b><span class="busy" id="desBusy"></span></div>
-      <div class="seg" id="mapSeg" style="margin-bottom:8px"><button data-v="truth" class="on" data-t="mini_truth"></button><button data-v="blind" data-t="mini_blind"></button></div>
-      <div class="plot"><canvas id="desCanvas" style="cursor:crosshair"></canvas></div>
-      <div class="legend" id="desLegend"></div>
-      <div class="hint" style="margin-top:10px"><span data-t="des_cli"></span><br><code id="desCli" class="cli"></code></div>
+    <div class="span2">
+      <div class="hint bt" id="chainHint" data-t="des_chain_h"></div>
+      <div class="hint bt" id="circleHint" data-t="des_circle_h"></div>
+      <div class="hint bt" id="clipHint" data-t="des_clip_h"></div>
     </div>
+    <div class="span2 btnrow"><button class="btn primary" id="desRun" data-t="des_run"></button><button class="btn" id="desReset" data-t="des_reset"></button><button class="btn" id="desPreset" data-t="des_preset"></button><button class="btn" id="desPreset2" data-t="des_preset2"></button></div>
+    <div class="span2 hint"><span data-t="des_cli"></span><code id="desCli" class="cli"></code></div>
+  </div>
+
+  <div class="grid g2 tables">
     <div class="card">
       <h3 id="desResH"></h3>
-      <div class="hint" data-t="des_res_hint" style="margin-bottom:6px"></div>
+      <div class="hint bs" data-t="des_res_hint" style="margin-bottom:6px"></div>
       <table id="desTable" class="compact"></table>
       <button class="btn" id="desOpen" style="margin-top:12px" data-t="des_open"></button>
     </div>
+    <div class="card">
+      <h3 data-t="stats_h"></h3>
+      <table id="classStats"></table>
+    </div>
   </div>
-
-  <div class="card" style="margin-top:16px">
-    <h3 data-t="stats_h"></h3>
-    <table id="classStats"></table>
-    <p class="desc" id="statNote"></p>
-  </div>
+  <div class="desc" id="statNote"></div>
 </div></section>
 
 <section id="lab"><div class="wrap">
-  <h2 data-t="lab_h"></h2>
-  <p class="sub" data-t="lab_sub"></p>
-  <div class="lab">
-    <div class="card side">
-      <div id="controls"></div>
-      <div class="methods" id="methods"></div>
+  <h2 class="bt" data-t="lab_h"></h2>
+  <div class="sub bt" data-t="lab_sub"></div>
+  <div class="card methodsCard"><div class="methods" id="methods"></div></div>
+  <div class="card figure">
+    <div class="toolbar center">
+      <div class="seg" id="viewSeg"><button data-v="outcome" class="on" data-t="view_outcome"></button><button data-v="truth" data-t="view_truth"></button><button data-v="score" data-t="view_score"></button></div>
+      <div class="seg" id="spaceSeg"><button data-s="xy" class="on">X–Y</button><button data-s="tsne" data-t="space_tsne" id="tsneBtn"></button></div>
+      <span class="busy" id="busy"></span>
     </div>
-    <div class="card">
-      <div class="toolbar">
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="viewSeg">
-          <button data-v="outcome" class="on" data-t="view_outcome"></button><button data-v="truth" data-t="view_truth"></button><button data-v="score" data-t="view_score"></button>
-        </div><div class="seg" id="spaceSeg"><button data-s="xy" class="on">X–Y</button><button data-s="tsne" data-t="space_tsne" id="tsneBtn"></button></div></div>
-        <span class="busy" id="busy"></span>
+    <div class="plot fig" id="plotWrap"><canvas id="canvas"></canvas><div class="tip" id="tip"></div></div>
+    <div class="legend center" id="legend"></div>
+  </div>
+  <div class="card ctlgrid" id="controls"></div>
+  <div class="labStats">
+    <div class="metrics">
+      <div class="metric"><div class="k" data-t="m_f1"></div><div class="v" id="mF1">–</div></div>
+      <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="mP">–</div></div>
+      <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="mR">–</div></div>
+      <div class="metric"><div class="k" data-t="m_lift"></div><div class="v lift" id="mLift">–</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px;gap:14px">
+      <div class="card">
+        <h3 style="font-size:13px;color:var(--muted)" data-t="cm_h"></h3>
+        <div class="cm" id="cm"></div>
       </div>
-      <div class="plot" id="plotWrap"><canvas id="canvas"></canvas><div class="tip" id="tip"></div></div>
-      <div class="legend" id="legend"></div>
-      <div class="metrics">
-        <div class="metric"><div class="k" data-t="m_f1"></div><div class="v" id="mF1">–</div></div>
-        <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="mP">–</div></div>
-        <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="mR">–</div></div>
-        <div class="metric"><div class="k" data-t="m_lift"></div><div class="v lift" id="mLift">–</div></div>
+      <div class="card" id="curveBox">
+        <h3 style="font-size:13px;color:var(--muted)" data-t="curve_h"></h3>
+        <svg id="curveSvg" viewBox="0 0 360 170" width="100%" style="cursor:ew-resize;touch-action:none"></svg>
       </div>
-      <div class="grid g2" style="margin-top:14px;gap:14px">
-        <div>
-          <h3 style="font-size:13px;color:var(--muted)" data-t="cm_h"></h3>
-          <div class="cm" id="cm"></div>
-        </div>
-        <div id="curveBox">
-          <h3 style="font-size:13px;color:var(--muted)" data-t="curve_h"></h3>
-          <svg id="curveSvg" viewBox="0 0 360 170" width="100%" style="cursor:ew-resize;touch-action:none"></svg>
-        </div>
-      </div>
-      <div class="desc" id="mDesc"></div>
     </div>
   </div>
+  <div class="desc" id="mDesc"></div>
 </div></section>
 
 <section id="trap"><div class="wrap">
-  <h2 data-t="trap_h"></h2>
-  <p class="sub" id="trapSub"></p>
-  <div class="grid g2">
-    <div class="card">
-      <div class="formula">F1<sub>all red</sub> = 2p / (1 + p) = <b id="bF1">0.2391</b></div>
-      <p class="desc" data-t="trap_desc"></p>
-      <div class="ctl"><label><span data-t="trap_slider"></span> <b id="qLbl">100%</b></label><input type="range" id="qSl" min="1" max="100" value="100"></div>
-      <div class="metrics" style="grid-template-columns:repeat(3,1fr)">
-        <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="qP">–</div></div>
-        <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="qR">–</div></div>
-        <div class="metric"><div class="k" data-t="trap_expF1"></div><div class="v" id="qF">–</div></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3 data-t="trap_chart_h"></h3>
-      <svg id="trapSvg" viewBox="0 0 460 250" width="100%"></svg>
-      <p class="desc" data-t="trap_chart_desc"></p>
+  <h2 class="bt" data-t="trap_h"></h2>
+  <div class="sub" id="trapSub"></div>
+  <div class="card figure">
+    <div class="formula center">F1<sub>all red</sub> = 2p / (1 + p) = <b id="bF1">0.2391</b></div>
+    <h3 class="center" data-t="trap_chart_h"></h3>
+    <svg id="trapSvg" class="figsvg" viewBox="0 0 460 250" width="100%"></svg>
+  </div>
+  <div class="card ctlgrid">
+    <div class="ctl" style="margin-top:0"><label><span data-t="trap_slider"></span> <b id="qLbl">100%</b></label><input type="range" id="qSl" min="1" max="100" value="100"></div>
+    <div class="metrics" style="grid-template-columns:repeat(3,1fr);margin-top:0">
+      <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="qP">–</div></div>
+      <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="qR">–</div></div>
+      <div class="metric"><div class="k" data-t="trap_expF1"></div><div class="v" id="qF">–</div></div>
     </div>
   </div>
+  <div class="desc bt" data-t="trap_desc"></div>
+  <div class="desc bt" data-t="trap_chart_desc"></div>
 </div></section>
 
 <section id="signal"><div class="wrap">
-  <h2 data-t="sig_h"></h2>
-  <p class="sub" id="sigSub"></p>
-  <div class="grid g2">
-    <div class="card">
-      <h3 data-t="hist_h"></h3>
-      <div class="ctl" style="margin-top:0"><label>k <b id="kSigLbl">10</b></label><input type="range" id="kSig" min="1" max="40" value="10"></div>
-      <svg id="histSvg" viewBox="0 0 460 230" width="100%"></svg>
-      <div class="legend"><span><i style="background:var(--red)"></i><span data-t="red"></span></span><span><i style="background:var(--green)"></i><span data-t="green"></span></span><span id="histNote"></span></div>
-      <p class="desc" id="sigNote"></p>
+  <h2 class="bt" data-t="sig_h"></h2>
+  <div class="sub" id="sigSub"></div>
+  <div class="card ctlgrid one"><div class="ctl" style="margin-top:0"><label>k <b id="kSigLbl">10</b></label><input type="range" id="kSig" min="1" max="40" value="10"></div></div>
+  <div class="figrow">
+    <div class="card figure">
+      <h3 class="center" data-t="hist_h"></h3>
+      <svg id="histSvg" class="figsvg" viewBox="0 0 460 230" width="100%"></svg>
+      <div class="legend center"><span><i style="background:var(--red)"></i><span data-t="red"></span></span><span><i style="background:var(--green)"></i><span data-t="green"></span></span><span id="histNote"></span></div>
     </div>
-    <div class="card">
-      <h3 data-t="hom_h"></h3>
-      <svg id="homSvg" viewBox="0 0 460 230" width="100%"></svg>
-      <p class="desc" id="homNote"></p>
+    <div class="card figure">
+      <h3 class="center" data-t="hom_h"></h3>
+      <svg id="homSvg" class="figsvg" viewBox="0 0 460 230" width="100%"></svg>
     </div>
   </div>
+  <div class="desc" id="sigNote"></div>
+  <div class="desc" id="homNote"></div>
   <div class="callout" id="sigCallout"></div>
 </div></section>
 
 <section id="distinct"><div class="wrap">
-  <h2 data-t="dist_h"></h2>
-  <p class="sub" data-t="dist_sub"></p>
-  <div class="grid g2">
-    <div class="card">
-      <h3 data-t="how_h"></h3>
-      <div class="how" data-t="how_body"></div>
-    </div>
-    <div class="card">
-      <h3 data-t="how_fig_h"></h3>
-      <svg id="howSvg" viewBox="0 0 460 300" width="100%"></svg>
-      <p class="desc" data-t="how_fig_desc"></p>
-    </div>
+  <h2 class="bt" data-t="dist_h"></h2>
+  <div class="sub bt" data-t="dist_sub"></div>
+  <h3 class="subh bt" data-t="how_h"></h3>
+  <div class="how bt" data-t="how_body"></div>
+  <div class="card figure">
+    <h3 class="center" data-t="how_fig_h"></h3>
+    <svg id="howSvg" class="figsvg" viewBox="0 0 460 300" width="100%"></svg>
   </div>
-  <div class="card chainMath" style="margin-top:16px">
-    <h3 data-t="chm_h"></h3>
-    <div class="how" data-t="chm_body"></div>
+  <div class="desc bt" data-t="how_fig_desc"></div>
+  <h3 class="subh bt" data-t="chm_h"></h3>
+  <div class="how chainMath bt" data-t="chm_body"></div>
+  <div class="card figure narrow">
+    <h3 class="center" data-t="cmp_h"></h3>
+    <table id="cmpTable"><tr><td data-t="computing"></td></tr></table>
   </div>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card">
-      <h3 data-t="cmp_h"></h3>
-      <table id="cmpTable"><tr><td data-t="computing"></td></tr></table>
-      <p class="desc" data-t="cmp_desc"></p>
-    </div>
-    <div class="card">
-      <h3 data-t="tsne_h"></h3>
-      <div data-t="tsne_body"></div>
-      <button class="themebtn" id="goTsne" style="margin-top:10px" data-t="tsne_btn"></button>
-    </div>
-  </div>
+  <div class="desc bt" data-t="cmp_desc"></div>
+  <h3 class="subh bt" data-t="tsne_h"></h3>
+  <div class="bt" data-t="tsne_body"></div>
+  <div class="center" style="margin-top:12px"><button class="btn" id="goTsne" data-t="tsne_btn"></button></div>
 </div></section>
 
 <section id="results"><div class="wrap">
-  <h2><span data-t="res_h"></span> <span style="font-weight:400;color:var(--muted);font-size:16px" id="resDs"></span></h2>
-  <p class="sub" id="resSub"></p>
-  <div class="card">
+  <h2 class="bt" data-t="res_h"></h2>
+  <div class="hint center" id="resDs" style="margin-bottom:8px"></div>
+  <div class="sub" id="resSub"></div>
+  <div class="card figure wide">
     <div class="toolbar"><div class="seg" id="resSeg"><button data-v="score" class="on" data-t="res_sort"></button><button data-v="nb" data-t="res_order"></button></div>
       <div class="legend" style="margin:0"><span><i style="background:var(--base)"></i><span data-t="lg_free"></span></span><span><i style="background:var(--accent)"></i><span data-t="lg_beats"></span></span><span><i style="background:var(--good)"></i><span data-t="lg_new"></span></span><span><i style="background:var(--warn)"></i><span data-t="lg_labels"></span></span></div></div>
     <div class="bars" id="bars"></div>
@@ -382,24 +424,24 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
 </div></section>
 
 <section id="repo"><div class="wrap">
-  <h2 data-t="repo_h"></h2>
-  <p class="sub" data-t="repo_sub"></p>
-  <div class="grid g3 files">
-    <div class="card"><h3>case_study-unsupervised-overlay-problem.ipynb</h3><p data-t="repo_nb"></p><p class="fixed" data-t="repo_nb_fix"></p></div>
-    <div class="card"><h3>make_distinct_dataset.py → df_red_green_distinct.csv</h3><p data-t="repo_gen"></p></div>
-    <div class="card"><h3>overlay_clustering_advanced.py</h3><p data-t="repo_adv"></p><p class="fixed" data-t="repo_adv_fix"></p></div>
-    <div class="card"><h3>fuzzy_structural.py</h3><p data-t="repo_fz"></p></div>
-    <div class="card"><h3>overlay_advanced_tuning.py</h3><p data-t="repo_tune"></p><p class="fixed" data-t="repo_tune_fix"></p></div>
-    <div class="card"><h3>quickstart_colab.py</h3><p data-t="repo_qs"></p><p class="issue" data-t="repo_qs_issue"></p></div>
-    <div class="card"><h3>README.md</h3><p data-t="repo_readme"></p><p class="issue" data-t="repo_readme_issue"></p></div>
-    <div class="card"><h3>ML-MachineLearning-Graphs</h3><p data-t="repo_graph"></p></div>
-    <div class="card"><h3>df_red_green_overlay.csv</h3><p data-t="repo_orig"></p></div>
+  <h2 class="bt" data-t="repo_h"></h2>
+  <div class="sub bt" data-t="repo_sub"></div>
+  <div class="files">
+    <div class="file"><h3>case_study-unsupervised-overlay-problem.ipynb</h3><div class="bt" data-t="repo_nb"></div><div class="fixed bt" data-t="repo_nb_fix"></div></div>
+    <div class="file"><h3>make_distinct_dataset.py → df_red_green_distinct.csv</h3><div class="bt" data-t="repo_gen"></div></div>
+    <div class="file"><h3>overlay_clustering_advanced.py</h3><div class="bt" data-t="repo_adv"></div><div class="fixed bt" data-t="repo_adv_fix"></div></div>
+    <div class="file"><h3>fuzzy_structural.py</h3><div class="bt" data-t="repo_fz"></div></div>
+    <div class="file"><h3>overlay_advanced_tuning.py</h3><div class="bt" data-t="repo_tune"></div><div class="fixed bt" data-t="repo_tune_fix"></div></div>
+    <div class="file"><h3>quickstart_colab.py</h3><div class="bt" data-t="repo_qs"></div><div class="issue bt" data-t="repo_qs_issue"></div></div>
+    <div class="file"><h3>README.md</h3><div class="bt" data-t="repo_readme"></div><div class="issue bt" data-t="repo_readme_issue"></div></div>
+    <div class="file"><h3>ML-MachineLearning-Graphs</h3><div class="bt" data-t="repo_graph"></div></div>
+    <div class="file"><h3>df_red_green_overlay.csv</h3><div class="bt" data-t="repo_orig"></div></div>
   </div>
 </div></section>
 
 <section id="takeaways"><div class="wrap">
-  <h2 data-t="take_h"></h2>
-  <ol class="take" data-t="take_list"></ol>
+  <h2 class="bt" data-t="take_h"></h2>
+  <div class="bt" data-wrap="ol" data-t="take_list"></div>
 </div></section>
 
 <footer><div class="wrap" data-t="footer"></div></footer>
@@ -416,7 +458,7 @@ mn_gcomp:"Graph: connected components",ms_gcomp:"Size of the point's connected c
 g_graph:"Graph methods (k-NN graph)",g_gnn:"Graph learning on labelled nodes",p_hops:"propagation steps K",p_alpha:"α: how far labels spread",lg_edges:"graph edges (k-NN)",mn_gdens:"Graph: smoothed density",mn_gspec:"Graph: spectral cut",mn_glp:"Graph: label propagation",mn_sgc:"Graph: SGC (simplified GCN)",ms_gdens:"k-NN density averaged over graph neighbours (GCN propagation).",ms_gspec:"Splits the k-NN graph in two along its weakest links (Fiedler vector).",ms_glp:"Known colours spread along graph edges to unknown nodes; 5-fold CV.",ms_sgc:"Graph-convolved features + logistic regression, a minimal GNN; 5-fold CV.",md_gdens:"<b>Unsupervised graph method.</b> Build the k-NN graph (each point is a node, linked to its k nearest neighbours; edges are symmetric and distance-based only). Each node starts with its k-NN density, then K steps of the GCN message-passing operator H′ = D̃<sup>−½</sup>ÃD̃<sup>−½</sup>H (from <i>ML-MachineLearning-Graphs</i>, graph_learning_basics) average it over the neighbours. One step removes noise: F1 0.64 vs 0.62 for raw density on the distinct data. Many steps blur the ring into the background.",md_gspec:"<b>Unsupervised graph clustering.</b> The second eigenvector of the normalised k-NN graph (Fiedler vector) cuts the graph into two parts with as few edges between them as possible; the smaller part is called red. It is the idea behind spectral and Gromov–Wasserstein graph clustering in <i>ML-MachineLearning-Graphs</i>. Red and green are linked everywhere, so the weakest cut is geometric, not by colour: F1 ≈ 0.19 on the distinct data.",md_glp:"<b>Supervised (semi-supervised) graph method.</b> Label spreading (Zhou et al. 2004): the colours of the training nodes are injected into the k-NN graph and repeatedly passed to neighbours, F ← αSF + (1−α)Y₀, with the same normalised operator S as a GCN. Each node is scored by the share of red that reaches it. 5-fold CV: the colours of the scored nodes are hidden. Original data: 0.41, the same as the notebook's SVM.",md_sgc:"<b>Supervised graph neural network (SGC, Wu et al. 2019).</b> A GCN without the non-linearities: node features (polynomial features of X, Y and the k-NN density) are propagated K times over the graph, H = S<sup>K</sup>X, and a logistic regression is trained on the training nodes (5-fold CV). It is the minimal form of the graph-attention and GCN models in <i>ML-MachineLearning-Graphs</i>. On the original data it ties or beats the notebook's SVM (0.41–0.44, depending on the CV split) and on the ring it is close to the ceiling.",repo_graph:"Graph methods on this page are adapted from <a href=\"https://github.com/D2718281828nis/ML-MachineLearning-Graphs\">ML-MachineLearning-Graphs</a>: the k-NN graph from “Graph from DataFrame”, the message-passing operator from graph_learning_basics, and spectral (GW-style) graph clustering. Its graph also adds “type-based edges” between points of the same Type, and Type is the colour, so those edges leak the answer; they are not used here.",
 case_unsup:"Unsupervised learning",case_sup:"Supervised learning",case_unsup_h:"The method sees only X, Y. The colours are used only to score the result.",case_sup_h:"The method uses the true colours: to train a classifier (scored on held-out points), to choose the red cluster, or, for the Bayes optimum, the generator itself.",g_clf:"Classifiers trained on labels",g_lsel:"Clustering, labels pick the cluster",p_deg:"polynomial degree",p_logc:"log₁₀ C (higher = weaker regularisation)",mn_lr:"Logistic regression",mn_qda:"QDA (Gaussian per colour)",md_lr:"<b>Supervised.</b> Logistic regression on all polynomial features of X, Y up to the chosen degree, with balanced class weights and a little L2 regularisation. Scored by 5-fold cross-validation: every point is predicted by a model that never saw it. Degree 1 is a straight line and degree 2 a disk or ellipse; a ring needs degree 4 (r⁴ terms) to be enclosed from inside and outside. <b>Regularisation matters:</b> the ring is thin, so the coefficients must be large. With scikit-learn's default C = 1 (log₁₀ C = 0) F1 on the distinct data is about 0.07; with C = 10⁴ it is about 0.76, close to the Bayes ceiling.",md_qda:"<b>Supervised.</b> Quadratic discriminant analysis: fit one Gaussian to the red points and one to the green points of the training folds, then use Bayes' rule. It is the textbook supervised method, and exactly right when both colours are Gaussian blobs. It cannot describe a ring or a flat background, so it is not the right model for this data. Scored by 5-fold cross-validation.",ms_base:"Flags every point red. The floor any method must beat.",ms_km:"Two centroids and a straight cut between them. Ignores shape.",ms_gmm:"Two Gaussian blobs fitted by EM; posterior of one of them.",ms_ring:"EM fit of a noisy circle + uniform background. The right model for a ring.",ms_gu:"EM fit of one Gaussian blob + uniform background. The right model for a blob.",ms_fcm:"Soft K-Means: fuzzy membership in two centres.",ms_db:"Density-connected clusters; everything outside the largest one is red.",ms_kdd:"Dense neighbourhood → red. Works when red is concentrated.",ms_kd:"Sparse neighbourhood → red. Best label-free score on the original data.",ms_lnnd:"Sparser than its own neighbours → red (relative k-NN distance).",ms_lof:"Local Outlier Factor: the classic local-density outlier score.",ms_tsnek:"Density measured in the t-SNE map instead of X–Y.",ms_bayes:"Knows the true data generator (shape, parameters). A theoretical limit, not a real method.",ms_lr:"Polynomial logistic regression trained on the colours; 5-fold CV.",ms_qda:"One Gaussian per colour, learned from labels; 5-fold CV.",ms_sup:"Share of red among the k nearest neighbours (leave-one-out).",ms_tsne:"t-SNE map + DBSCAN; the true colours choose which cluster is red.",
 des_sub:"<b>Design your own data.</b> Choose how green and red points are distributed, and <b>click the map to place the centre</b> of the red circle or blob. The whole page follows: the map, the numbers above, the table on the right and the <a href=\"#lab\">interactive lab</a> switch to your custom data, and every classifier reruns. Choosing a method in the lab highlights it here, and clicking a row here opens it in the lab. The generator is the same as <code>make_distinct_dataset.py</code>; the browser uses its own random numbers, so individual points differ from the Python output, but the distributions are identical.",des_map:"Current dataset · click to set the red centre",des_res:"Classification on “{ds}”",des_res_hint:"Default parameters. Highlighted row = method open in the lab. Click a row to open it there.",des_hint_switch:"The page currently shows “{ds}”. Changing any setting or clicking the map switches everything, the lab included, to your custom data.",des_unclassified:"Settings changed. Press “Generate & classify” to update the lab and this table.",des_lg_blind:"unlabelled: what a method sees",
-nav_designer:"Designer",ds_custom_short:"Custom",ds_custom_long:"Custom (designer)",
+nav_designer:"Designer",lb_left:"Left column",lb_right:"Right column",lb_off:"one column",lb_swap:"⇄ Swap",ds_custom_short:"Custom",ds_custom_long:"Custom (designer)",
 ds_hero_custom:"Custom dataset from the designer",ds_note_custom:"Generated in your browser: {desc}. Every section below follows this switch.",ds_name_custom:"Dataset: custom ({desc})",
 prob_why_custom:"You chose the distributions, so the best possible rule is known too: see “Bayes optimal” in the lab.",
 stat_note_custom:"If the class means and spreads match (for example, both uniform), global methods have nothing to work with. If red is a compact blob or a ring, density and shape models can find it.",
@@ -552,7 +594,7 @@ mn_gcomp:"Граф: компоненты связности",ms_gcomp:"Разм�
 g_graph:"Методы на графах (граф k-NN)",g_gnn:"Обучение на графе с размеченными узлами",p_hops:"шаги распространения K",p_alpha:"α: как далеко расходятся метки",lg_edges:"рёбра графа (k-NN)",mn_gdens:"Граф: сглаженная плотность",mn_gspec:"Граф: спектральный разрез",mn_glp:"Граф: распространение меток",mn_sgc:"Граф: SGC (упрощённая GCN)",ms_gdens:"Плотность k-NN, усреднённая по соседям в графе (распространение GCN).",ms_gspec:"Делит граф k-NN надвое по самым слабым связям (вектор Фидлера).",ms_glp:"Известные цвета растекаются по рёбрам графа к неизвестным узлам; 5-кратная CV.",ms_sgc:"Признаки после свёртки на графе + логистическая регрессия, минимальная GNN; 5-кратная CV.",md_gdens:"<b>Метод на графе без учителя.</b> Строим граф k-NN (каждая точка — узел, связанный с k ближайшими соседями; рёбра симметричные и только по расстоянию). Каждый узел начинает со своей плотности k-NN, затем K шагов оператора передачи сообщений GCN H′ = D̃<sup>−½</sup>ÃD̃<sup>−½</sup>H (из <i>ML-MachineLearning-Graphs</i>, graph_learning_basics) усредняют её по соседям. Один шаг убирает шум: F1 0,64 против 0,62 у простой плотности на различимых данных. Много шагов размывают кольцо в фон.",md_gspec:"<b>Кластеризация графа без учителя.</b> Второй собственный вектор нормированного графа k-NN (вектор Фидлера) делит граф на две части с минимумом рёбер между ними; меньшая часть считается красной. На этой идее основана спектральная и Громова–Вассерштейна кластеризация графов в <i>ML-MachineLearning-Graphs</i>. Красные и зелёные связаны повсюду, поэтому самый слабый разрез геометрический, а не по цвету: F1 ≈ 0,19 на различимых данных.",md_glp:"<b>Метод на графе с учителем (частичным).</b> Распространение меток (Zhou и др., 2004): цвета обучающих узлов вводятся в граф k-NN и многократно передаются соседям, F ← αSF + (1−α)Y₀, тем же нормированным оператором S, что и в GCN. Узел оценивается долей дошедшего до него красного. 5-кратная CV: цвета оцениваемых узлов скрыты. Исходные данные: 0,41 — как у SVM из ноутбука.",md_sgc:"<b>Графовая нейросеть с учителем (SGC, Wu и др., 2019).</b> GCN без нелинейностей: признаки узлов (полиномиальные признаки X, Y и плотность k-NN) K раз распространяются по графу, H = S<sup>K</sup>X, и на обучающих узлах обучается логистическая регрессия (5-кратная CV). Это минимальная форма моделей GCN и графового внимания из <i>ML-MachineLearning-Graphs</i>. На исходных данных не хуже SVM из ноутбука (0,41–0,44 в зависимости от разбиения CV), на кольце почти потолок.",repo_graph:"Методы на графах на этой странице адаптированы из <a href=\"https://github.com/D2718281828nis/ML-MachineLearning-Graphs\">ML-MachineLearning-Graphs</a>: граф k-NN из «Graph from DataFrame», оператор передачи сообщений из graph_learning_basics и спектральная (в духе GW) кластеризация графа. Там к графу добавляются ещё «рёбра по Type» между точками одного Type, а Type — это и есть цвет, поэтому такие рёбра выдают ответ; здесь они не используются.",
 case_unsup:"Обучение без учителя",case_sup:"Обучение с учителем",case_unsup_h:"Метод видит только X, Y. Цвета используются только для оценки результата.",case_sup_h:"Метод использует истинные цвета: чтобы обучить классификатор (оценка на отложенных точках), чтобы выбрать красный кластер или, как байесовский оптимум, знает сам генератор.",g_clf:"Классификаторы, обученные на метках",g_lsel:"Кластеризация, кластер выбирают метки",p_deg:"степень полинома",p_logc:"log₁₀ C (больше = слабее регуляризация)",mn_lr:"Логистическая регрессия",mn_qda:"QDA (гауссиана на цвет)",md_lr:"<b>С учителем.</b> Логистическая регрессия на всех полиномиальных признаках X, Y до выбранной степени, со сбалансированными весами классов и небольшой L2-регуляризацией. Оценка 5-кратной кросс-валидацией: каждую точку предсказывает модель, которая её не видела. Степень 1 — прямая, степень 2 — круг или эллипс; чтобы охватить кольцо изнутри и снаружи, нужна степень 4 (члены r⁴). <b>Регуляризация важна:</b> кольцо тонкое, поэтому коэффициенты должны быть большими. При C = 1 по умолчанию в scikit-learn (log₁₀ C = 0) F1 на различимых данных около 0,07, при C = 10⁴ — около 0,76, почти байесовский потолок.",md_qda:"<b>С учителем.</b> Квадратичный дискриминантный анализ: по одной гауссиане для красных и для зелёных точек обучающих фолдов, затем правило Байеса. Классический метод обучения с учителем, точный, когда оба цвета — гауссовы облака. Кольцо и равномерный фон он описать не может, поэтому для этих данных модель неверная. Оценка 5-кратной кросс-валидацией.",ms_base:"Все точки — красные. Нижняя планка, которую должен превзойти любой метод.",ms_km:"Два центроида и прямой разрез между ними. Форму не учитывает.",ms_gmm:"Две гауссианы, подобранные EM; вероятность одной из них.",ms_ring:"EM-подгонка зашумлённой окружности и равномерного фона. Верная модель для кольца.",ms_gu:"EM-подгонка одного гауссова облака и фона. Верная модель для облака.",ms_fcm:"Мягкий K-Means: нечёткая принадлежность к двум центрам.",ms_db:"Связные по плотности кластеры; всё вне самого большого — красное.",ms_kdd:"Плотная окрестность → красный. Работает, когда красные сосредоточены.",ms_kd:"Разреженная окрестность → красный. Лучшая оценка без меток на исходных данных.",ms_lnnd:"Разреженнее своих соседей → красный (относительное расстояние k-NN).",ms_lof:"Local Outlier Factor: классическая оценка выбросов по локальной плотности.",ms_tsnek:"Плотность, измеренная на карте t-SNE, а не в X–Y.",ms_bayes:"Знает истинный генератор данных (форму, параметры). Теоретический предел, а не реальный метод.",ms_lr:"Полиномиальная логистическая регрессия, обученная на цветах; 5-кратная CV.",ms_qda:"По одной гауссиане на цвет, обученной по меткам; 5-кратная CV.",ms_sup:"Доля красных среди k ближайших соседей (без самой точки).",ms_tsne:"Карта t-SNE + DBSCAN; какой кластер красный, решают истинные цвета.",
 des_sub:"<b>Создайте свои данные.</b> Выберите, как распределены зелёные и красные точки, и <b>щёлкните по карте, чтобы задать центр</b> красной окружности или облака. Вся страница следует за этим: карта, числа выше, таблица справа и <a href=\"#lab\">интерактивная лаборатория</a> переключаются на ваш датасет, и все классификаторы перезапускаются. Выбор метода в лаборатории подсвечивает его здесь, а щелчок по строке здесь открывает его в лаборатории. Генератор тот же, что и <code>make_distinct_dataset.py</code>; браузер использует свой генератор случайных чисел, поэтому отдельные точки отличаются от результата Python, но распределения те же.",des_map:"Текущий датасет · щёлкните, чтобы задать центр красных",des_res:"Классификация на «{ds}»",des_res_hint:"Параметры по умолчанию. Подсвеченная строка — метод, открытый в лаборатории. Щёлкните строку, чтобы открыть его там.",des_hint_switch:"Сейчас на странице «{ds}». Любое изменение настроек или щелчок по карте переключит всё, включая лабораторию, на ваш датасет.",des_unclassified:"Настройки изменены. Нажмите «Сгенерировать и классифицировать», чтобы обновить лабораторию и эту таблицу.",des_lg_blind:"без меток: так видит метод",
-nav_designer:"Конструктор",ds_custom_short:"Свой",ds_custom_long:"Свой (конструктор)",
+nav_designer:"Конструктор",lb_left:"Левая колонка",lb_right:"Правая колонка",lb_off:"одна колонка",lb_swap:"⇄ Поменять",ds_custom_short:"Свой",ds_custom_long:"Свой (конструктор)",
 ds_hero_custom:"Свой датасет из конструктора",ds_note_custom:"Сгенерирован в браузере: {desc}. Все разделы ниже следуют этому переключателю.",ds_name_custom:"Датасет: свой ({desc})",
 prob_why_custom:"Распределения выбрали вы, поэтому известно и лучшее возможное правило: см. «Байесовский оптимум» в лаборатории.",
 stat_note_custom:"Если средние и разброс у классов совпадают (например, оба равномерные), глобальным методам не за что зацепиться. Если красные — компактное облако или кольцо, их найдут модели плотности и формы.",
@@ -679,12 +721,172 @@ repo_orig:"1 672 строки: X, Y, Color, Type. Type избыточен (cross
 take_h:"Выводы",
 take_list:"<li><b>Всегда приводите тривиальный базовый уровень.</b> На исходных данных «все красные» дают F1 = 0,239, и около половины результатов ноутбука лежат в пределах ±0,02 от него.</li><li><b>Методы «глобальных облаков» не работают, когда у классов одно распределение.</b> K-Means, GMM, FCM, спектральная и агломеративная кластеризация делят плоскость геометрически, а не по цвету.</li><li><b>Исходные данные: сигнал — локальная разреженность.</b> Простое расстояние k-NN (F1 0,39–0,46) лучше LOF и LNND, потому что их нормировка убирает сигнал.</li><li><b>Различимые данные: моделируйте форму.</b> Для кольца на равномерном фоне плотность k-NN даёт ≈ 0,62, а подходящая модель «кольцо + фон» (EM) приближается к байесовскому потолку (≈ 0,8). Двухкомпонентная GMM из README по-прежнему не работает, потому что это неверная модель.</li><li><b>t-SNE — чтобы смотреть, а не классифицировать.</b> Он сохраняет кольцо связным, но сглаживает разницу плотностей, а красный кластер можно выбрать только по меткам.</li><li><b>Следите за утечкой меток.</b> Соответствие «кластер → цвет», k в LNND, eps в DBSCAN и порог в quickstart выбирались по F1 на истинных метках.</li><li><b>Сравнивайте по PR-кривой, а не по одному F1.</b> Для редкого класса F1 в зависимости от доли отмеченных (как в лаборатории) показывает, действительно ли оценка ставит красные выше.</li>",
 footer:"ML-overlay-problem · <a href=\"https://github.com/D2718281828nis/ML-overlay-problem\">GitHub</a> · <a href=\"https://colab.research.google.com/github/D2718281828nis/ML-overlay-problem/blob/main/case_study-unsupervised-overlay-problem.ipynb\">Открыть ноутбук в Colab</a> · Все вычисления выполняются в браузере на встроенных CSV."
+},
+zh:{
+mn_hgcn:"图：双曲 GCN（庞加莱球）",ms_hgcn:"将节点特征提升到庞加莱球（曲率 −c）中的 GCN；来自 ML-MachineLearning-Graphs。5 折交叉验证。",p_logc_h:"log₁₀ c（庞加莱球曲率 −c）",note_hgcn:"c = {c} · {clip} 的隐藏向量在球边界处被截断 · 2 层，16 个隐藏单元，300 轮，类别平衡损失，5 折交叉验证",hgcn_wait:"双曲 GCN：正在浏览器中训练第 {f} / 5 折…",calc_hgcn:"双曲 GCN 训练完成（{ms} 毫秒）",md_hgcn:"<b>有监督的双曲图神经网络：</b>来自 <i>ML-MachineLearning-Graphs</i> 的 <code>HyperbolicGCN</code> 模型（healthcare_gnn/models/gnn.py）及其庞加莱球运算（models/hyperbolic.py）。节点特征（X、Y、它们的平方与乘积，以及 k-NN 距离的对数）经线性映射后被提升到曲率为 −c 的庞加莱球中（expmap0）。GCN 层在切空间（logmap0）中沿 k-NN 图聚合邻居，结果再次提升到球中，最后由线性层读出。训练：类别平衡损失和 Adam，在后台 worker 中运行；评分：5 折交叉验证。仓库的 notebook 在原始数据上运行此类模型时<i>没有</i>使用类别权重，结果一个红点都没有预测出来（召回率 0）；加上平衡后约为 0.40。<b>坦白说明：</b>除了向量被球边界截断的情况外，logmap0(expmap0(v)) = v，因此这里的曲率实际上起到了限制隐藏向量长度的作用。c → 0 就是普通 GCN（圆环上约 0.68），c ≈ 10 略有帮助（约 0.76），而非常大的 c 会变差。",
+calc_title:"计算",calc_idle:"空闲",calc_gen:"数据已生成：{n} 个点（{ms} 毫秒）",calc_build:"近邻 + 覆盖区域：{n} 个点（{ms} 毫秒）",calc_run:"{m}，数据“{ds}”：{ms} 毫秒",calc_tsne:"t-SNE 映射完成（{ms} 毫秒）",
+des_shape:"链的形状",d_walk:"游走",d_circle:"圆环",des_preset2:"图示例：圆环",dd_red_circles:"{c} 个大的红色圆环",dd_green_circles:"小的绿色圆环（12–20 个点）",des_circle_h:"圆环：每条链都是一个闭合圆（步长 12 px，彼此间距 ≥ 30 px）。红色圆环较大（约 38 个点），绿色圆环较小（12–20 个）。在 k = 2 和 k = 3 时图方法仍能得到 F1 ≈ 1.0，但小圆环很紧凑，因此 k-NN 稀疏度等局部方法也能捕捉到信号（≈ 0.5–0.8）。游走形状是更严格的测试。",
+mn_gcomp:"图：连通分量",ms_gcomp:"点所在 k-NN 图连通链的大小。当类别由连通性定义时最有效。",p_filt:"连接过滤",filt_off:"关闭（普通 k-NN 图）",filt_on:"开启",note_gcomp:"{nc} 个连通分量 · 最大：{big} 个点",note_gcomp_f:"检测到的链步长：{st} px · {nc} 条链 · 最长：{big} 个点 · 孤立点：{loose} → 红色 = 最长的链",note_gcomp_l:"检测到的链步长：{st} px · {nc} 条链 · 最长：{big} 个点 · 孤立点：{loose}，属于少数 → 红色 = 孤立点",note_gcomp_n:"未找到规则的链步长，因此使用普通 k-NN 图 · {nc} 个连通分量 · 最大：{big} 个点",md_gcomp:"<b>无监督图方法。</b>用较小的 k 构建 k-NN 图，并找出其连通分量（广度优先搜索）。每个点的得分是其所在分量的大小，最大的分量被判为红色。它看到的是一种<i>全局</i>性质——一个点所在的链能延伸多远——这是任何局部统计量都看不到的。在链示例中（红色 = 6 条长链，绿色 ≈ 95 条短链，密度和局部形状都相同），它达到 F1 ≈ 1.0，而密度、聚类和 t-SNE 方法都停留在基线或更低。<br><b>连接过滤</b>（默认开启），三步，不使用标签：(1) 找到链步长，即点对出现频率异常高的距离；(2) 只保留该长度的 k-NN 连接，并让每条连接只与其最直的延续相连；(3) 按所在链的大小为每个点评分。<b>哪一组是红色？</b>图无法知道颜色名称，因此使用一个假设：红色是少数类。如果孤立点（属于少于 6 个点的链）占数据的 3–50%，则多数点构成链，孤立点被判为红色；否则最长的链被判为红色。此时 k 只决定检查多少条候选连接，因此 k ≥ 3 不再把链合并；在随机（均匀或高斯）分布的绿点中也能找到红色链：k = 4 时 F1 ≈ 0.97。关闭过滤时，k = 2 是链数据唯一的好选择，随机绿点会合并成比红色链更大的分量。过滤需要等间距的链；如果找不到步长，就使用普通图。",d_chains_g:"短链",d_chains_r:"长链",des_rc:"红色链的数量",des_preset:"图示例：链",dd_red_chains:"{c} 条红色长链",dd_green_chains:"绿色短链（12–20 个点）",des_chain_h:"链：每个点都位于步长 12 px 的链上，链之间至少相距 30 px。红链长、绿链短，因此两种颜色只在连通性上不同，而在密度和位置上没有区别。试试“图：连通分量”。",
+g_graph:"图方法（k-NN 图）",g_gnn:"在带标签节点上的图学习",p_hops:"传播步数 K",p_alpha:"α：标签扩散的程度",lg_edges:"图的边（k-NN）",mn_gdens:"图：平滑密度",mn_gspec:"图：谱切分",mn_glp:"图：标签传播",mn_sgc:"图：SGC（简化 GCN）",ms_gdens:"在图邻居上取平均的 k-NN 密度（GCN 传播）。",ms_gspec:"沿最弱的连接把 k-NN 图一分为二（Fiedler 向量）。",ms_glp:"已知颜色沿图的边传播到未知节点；5 折交叉验证。",ms_sgc:"图卷积特征 + 逻辑回归，最简形式的 GNN；5 折交叉验证。",md_gdens:"<b>无监督图方法。</b>构建 k-NN 图（每个点是一个节点，与它的 k 个最近邻相连；边是对称的，只基于距离）。每个节点从自己的 k-NN 密度开始，然后用 GCN 消息传递算子 H′ = D̃<sup>−½</sup>ÃD̃<sup>−½</sup>H（来自 <i>ML-MachineLearning-Graphs</i> 的 graph_learning_basics）进行 K 步邻居平均。一步可以去除噪声：在区分数据上 F1 为 0.64，而原始密度为 0.62。步数过多会把圆环模糊到背景中。",md_gspec:"<b>无监督图聚类。</b>归一化 k-NN 图的第二特征向量（Fiedler 向量）把图切成两部分，使两部分之间的边尽可能少；较小的部分被判为红色。这是 <i>ML-MachineLearning-Graphs</i> 中谱聚类和 Gromov–Wasserstein 图聚类背后的思想。红点和绿点处处相连，因此最弱的切分是几何上的，而不是按颜色：在区分数据上 F1 ≈ 0.19。",md_glp:"<b>有监督（半监督）图方法。</b>标签扩散（Zhou 等，2004）：把训练节点的颜色注入 k-NN 图并反复传给邻居，F ← αSF + (1−α)Y₀，其中 S 与 GCN 中的归一化算子相同。每个节点的得分是到达它的红色比例。5 折交叉验证：被评分节点的颜色是隐藏的。原始数据：0.41，与 notebook 中的 SVM 相同。",md_sgc:"<b>有监督图神经网络（SGC，Wu 等，2019）。</b>去掉非线性的 GCN：节点特征（X、Y 的多项式特征和 k-NN 密度）在图上传播 K 次，H = S<sup>K</sup>X，然后在训练节点上训练逻辑回归（5 折交叉验证）。它是 <i>ML-MachineLearning-Graphs</i> 中图注意力和 GCN 模型的最简形式。在原始数据上它与 notebook 的 SVM 持平或更好（0.41–0.44，取决于交叉验证划分），在圆环上接近上限。",repo_graph:"本页的图方法改编自 <a href=\"https://github.com/D2718281828nis/ML-MachineLearning-Graphs\">ML-MachineLearning-Graphs</a>：k-NN 图来自 “Graph from DataFrame”，消息传递算子来自 graph_learning_basics，以及谱（GW 风格）图聚类。它的图还在相同 Type 的点之间添加了“基于类型的边”，而 Type 就是颜色，所以这些边会泄露答案；本页没有使用它们。",
+case_unsup:"无监督学习",case_sup:"有监督学习",case_unsup_h:"方法只看到 X、Y。颜色只用于给结果评分。",case_sup_h:"方法使用真实颜色：用于训练分类器（在留出的点上评分）、选择红色簇，或者（对贝叶斯最优而言）直接使用生成器本身。",g_clf:"用标签训练的分类器",g_lsel:"聚类，由标签选择簇",p_deg:"多项式次数",p_logc:"log₁₀ C（越大 = 正则化越弱）",mn_lr:"逻辑回归",mn_qda:"QDA（每种颜色一个高斯）",md_lr:"<b>有监督。</b>在 X、Y 直到所选次数的全部多项式特征上做逻辑回归，使用平衡的类别权重和少量 L2 正则化。用 5 折交叉验证评分：每个点都由一个从未见过它的模型来预测。1 次是一条直线，2 次是圆盘或椭圆；圆环需要 4 次（r⁴ 项）才能从内外两侧把它包住。<b>正则化很重要：</b>圆环很细，系数必须很大。使用 scikit-learn 默认的 C = 1（log₁₀ C = 0）时，区分数据上的 F1 约为 0.07；C = 10⁴ 时约为 0.76，接近贝叶斯上限。",md_qda:"<b>有监督。</b>二次判别分析：在训练折中对红点拟合一个高斯、对绿点拟合一个高斯，然后使用贝叶斯规则。这是教科书式的有监督方法，当两种颜色都是高斯团时它恰好正确。它无法描述圆环或平坦的背景，因此不是这份数据的正确模型。用 5 折交叉验证评分。",ms_base:"把每个点都标为红色。任何方法都必须超过的下限。",ms_km:"两个质心以及它们之间的一条直线切分。忽略形状。",ms_gmm:"用 EM 拟合两个高斯团；取其中一个的后验。",ms_ring:"用 EM 拟合带噪声的圆 + 均匀背景。圆环的正确模型。",ms_gu:"用 EM 拟合一个高斯团 + 均匀背景。团状分布的正确模型。",ms_fcm:"软 K-Means：对两个中心的模糊隶属度。",ms_db:"密度连通的簇；最大簇之外的一切都是红色。",ms_kdd:"邻域稠密 → 红色。当红色集中时有效。",ms_kd:"邻域稀疏 → 红色。原始数据上最好的无标签得分。",ms_lnnd:"比自己的邻居更稀疏 → 红色（相对 k-NN 距离）。",ms_lof:"局部离群因子：经典的局部密度离群得分。",ms_tsnek:"在 t-SNE 映射中而不是 X–Y 中测量密度。",ms_bayes:"知道真实的数据生成器（形状、参数）。是理论极限，而不是真正的方法。",ms_lr:"在颜色上训练的多项式逻辑回归；5 折交叉验证。",ms_qda:"每种颜色一个高斯，从标签中学习；5 折交叉验证。",ms_sup:"k 个最近邻中红色的比例（留一法）。",ms_tsne:"t-SNE 映射 + DBSCAN；由真实颜色选择哪个簇是红色。",
+des_sub:"<b>设计你自己的数据。</b>选择绿点和红点的分布方式，并<b>点击地图来放置</b>红色圆环或团的<b>中心</b>。整个页面都会跟随：地图、上方的数字、右侧的表格和<a href=\"#lab\">交互实验室</a>都会切换到你的自定义数据，每个分类器都会重新运行。在实验室中选择一种方法会在这里高亮它，点击这里的一行会在实验室中打开它。生成器与 <code>make_distinct_dataset.py</code> 相同；浏览器使用自己的随机数，因此单个点与 Python 输出不同，但分布完全一致。",des_map:"当前数据集 · 点击设置红色中心",des_res:"在“{ds}”上的分类结果",des_res_hint:"默认参数。高亮行 = 实验室中当前打开的方法。点击一行在实验室中打开它。",des_hint_switch:"页面当前显示“{ds}”。修改任何设置或点击地图都会把所有内容（包括实验室）切换到你的自定义数据。",des_unclassified:"设置已更改。按“生成并分类”来更新实验室和此表格。",des_lg_blind:"无标签：方法看到的样子",
+nav_designer:"设计器",lb_left:"左栏",lb_right:"右栏",lb_off:"单栏",lb_swap:"⇄ 交换",ds_custom_short:"自定义",ds_custom_long:"自定义（设计器）",
+ds_hero_custom:"来自设计器的自定义数据集",ds_note_custom:"在你的浏览器中生成：{desc}。下面的每个部分都会跟随此切换。",ds_name_custom:"数据集：自定义（{desc}）",
+prob_why_custom:"分布是你选择的，因此最佳可能规则也是已知的：见实验室中的“贝叶斯最优”。",
+stat_note_custom:"如果两类的均值和离散程度相同（例如都是均匀分布），全局方法就无从下手。如果红色是紧凑的团或圆环，密度和形状模型就能找到它。",
+sig_sub_custom:"<b>自定义数据集：</b>下面的近邻统计显示你的红色类别比绿色更稠密、更稀疏，还是相同。",
+sig_note_custom:"如果红色是集中的，它的近邻距离更短（稠密 = 红色）。如果红色像绿色一样分散，两条曲线就会重合，任何无标签方法都无法把它们分开。",
+sig_call_custom:"<b>自定义数据集：</b>选择与你的生成器匹配的方法：圆环用“圆环 + 均匀 EM”，团用“高斯 + 均匀 EM”，任何集中的分布用 k-NN 密度。设计器的表格会对它们全部排名。",
+res_ds_custom:"（自定义数据集，实时计算）",res_sub_custom:"实验室中每种方法在你的自定义数据集上使用默认参数的 F1，在浏览器中计算（notebook 没有在它上面运行）。虚线是全红基线（{base}）。",
+d_uniform:"均匀",d_gauss:"高斯",d_ring:"圆环",
+des_h:"数据集设计器",
+des_green:"绿点",des_red:"红点",des_n:"数量",des_gsig:"离散度 σ（px），以覆盖区域为中心",des_R:"半径 R（px）",des_rs_ring:"圆环宽度 σ（px）",des_rs_gauss:"离散度 σ（px）",
+des_center:"中心（px）",des_click:"点击地图上任意位置来移动它。",des_seed:"随机种子",des_auto:"自动重新运行分类",des_clip:"让红点也保持在绿色区域内（裁剪）",des_clip_h:"关闭：红点遵循自己的分布，也可以位于绿色区域之外。开启：位于绿色区域之外的红点会被重新抽取，这会把形状挤压到重叠区域中。",
+des_run:"生成并分类",des_reset:"恢复默认",des_cli:"Python 中相同的分布：",
+des_open:"在实验室中打开 →",des_gen:"生成中…",des_cls:"分类中 {i}/{n}…",des_done:"完成，用时 {s} 秒",
+des_th_f:"F1",des_lg_ring:"红色圆环 ±2σ",des_lg_blob:"红色 σ 和 2σ",des_lg_gblob:"绿色 σ",des_lg_c:"中心",
+dd_red_ring:"红色圆环 R = {R} px，σ = {s} px，位于 ({cx}, {cy})",dd_red_gauss:"红色高斯 σ = {s} px，位于 ({cx}, {cy})",dd_red_uniform:"均匀红色",
+dd_green_uniform:"均匀绿色",dd_green_gauss:"绿色高斯 σ = {s} px",
+note_bayes:"真实模型：{desc}",mn_gu:"高斯 + 均匀混合（EM）",cmp_c:"自定义",tsne_na:"t-SNE 映射只为原始和区分数据集预先计算",
+md_gu:"针对<b>一个高斯团加均匀背景</b>的 EM。当红色是高斯团时它是正确模型（在设计器中试试“高斯”）。它在圆环上失败，因为圆环不是团；在原始数据上也没有可以找到的凸起。",
+md_bayes:"<b>使用真实生成器。</b>由生成数据的精确密度（make_distinct_dataset.py 或设计器）得到的后验 P(红 | x)。平均而言没有方法能超过它，所以它的 F1 就是此数据集的上限。画出的形状是真实形状。",
+nav_problem:"问题与设计器",nav_trap:"基线陷阱",nav_lab:"实验室",nav_signal:"信号在哪里",nav_distinct:"区分数据",nav_results:"Notebook 结果",nav_repo:"仓库",nav_take:"结论",
+ds_orig_short:"原始",ds_dist_short:"区分",theme:"主题",computing:"计算中…",red:"红色",green:"绿色",
+hero_eyebrow:"ML-overlay-problem · 案例研究",
+hero_h1:"当红点和绿点位于同一处时，如何把它们分开",
+hero_lede:"同一平面上的红点和绿点。这个仓库尝试了十五种以上的聚类方法，在原始数据上，大多数方法得到的 F1 分数几乎完全相同。本页解释其中的原因，展示哪些简单的得分真正有效，并让你在浏览器中实时运行每一个想法。第二个<b>区分</b>数据集保留了相同的覆盖区域：绿色仍然均匀分布，而红色沿一个截面呈高斯分布的圆放置，因此两类确实不同。",
+ds_viewing:"当前查看",ds_orig_long:"原始重叠数据",ds_dist_long:"区分：红色圆环 / 均匀绿色",
+ds_hero_orig:"原始重叠数据集",ds_hero_dist:"区分数据集：红色圆环，均匀绿色",
+ds_note_orig:"<code>df_red_green_overlay.csv</code>：两种颜色共享同一个分布，因此大多数方法的得分都在 {base} 基线附近。下面的每个部分都会跟随此切换。",
+ds_note_dist:"<code>df_red_green_distinct.csv</code>：覆盖区域相同，但红色位于一个带噪声的圆上。密度模型和圆环模型现在有效了。下面的每个部分都会跟随此切换。",
+ds_name_orig:"数据集：原始重叠",ds_name_dist:"数据集：区分（红色圆环 · 均匀绿色）",
+prob_h:"问题与数据集设计器",
+prob_sub:"<code>{file}</code> 的每一行是一个带颜色的 (X, Y) 坐标。任务是在不使用颜色的情况下恢复颜色。{why}",
+prob_why_orig:"这很难，因为从整体分布来看，两种颜色的形状相同。",
+prob_why_dist:"这里两种颜色的形状不同（细的带噪声圆 vs. 平坦的背景），因此能感知密度和圆环的方法可以把它们分开。重叠仍然把 F1 限制在约 0.8。",
+tile_points:"点数",tile_points_n:"2 个特征：X、Y",tile_red:"红色（少数类）",tile_red_n:"占全部点的 {p}",tile_green:"绿色",tile_green_n:"不平衡 ≈ {r} : 1",
+tile_sep:"类别中心之间的距离",tile_sep_n:"以标准差为单位",
+stats_h:"每类的全局统计量",st_mx:"X 均值",st_sx:"X 标准差",st_my:"Y 均值",st_sy:"Y 标准差",
+stat_note_orig:"均值相差约 1–7% 个标准差，离散程度几乎相同。任何把每一类建模为一个全局团的方法（K-Means、GMM、模糊 C 均值、谱切分）都无从下手。",
+stat_note_dist:"均值仍然几乎重合，因为圆环位于点云中心，所以像 K-Means 这样的质心方法什么也看不到。红色的离散程度约为绿色的一半：红色集中在半径 350 px 的细圆上。两类的区别在于<b>形状</b>而非位置，只有密度模型或圆环模型才能利用这一点。",
+mini_h:"方法看到的 vs. 真实情况",mini_blind:"无标签",mini_truth:"显示颜色",
+trap_h:"基线陷阱",
+trap_sub:"把<em>每个</em>点都标为红色。精确率等于红色占比 <i>p</i> = {p}，召回率等于 1。在原始数据上，得到的 F1（0.239）恰好就是 notebook 中 DBSCAN、t-SNE + DBSCAN、ICA + DBSCAN 和密度比方法报告的数值。",
+trap_desc:"更一般地，如果一个方法<b>随机</b>标记比例为 <i>q</i> 的点，精确率保持为 <i>p</i>，召回率等于 <i>q</i>，因此 F1 = 2pq / (p + q)。每个随机猜测者都位于这条曲线上。一个方法必须在相同的 <i>q</i> 下超过它，才能声称学到了东西。",
+trap_slider:"随机标记：",m_prec:"精确率",m_rec:"召回率",trap_expF1:"期望 F1",
+trap_chart_h:"随机猜测的 F1 与标记比例的关系",
+trap_chart_desc:"这条曲线在很宽的范围内都很平坦，因此许多“标记大部分点”的超参数设置都会落在基线附近。这些分数看起来像是结果，但它们只是噪声。",
+trap_axis:"被（随机）标为红色的点的比例",trap_allred:"{base}：全部红色",
+lab_h:"交互实验室",
+lab_sub:"下面的每种方法都用纯 JavaScript 实现，并在你的浏览器中对所选数据集的每个点运行。标记形状表示真实情况，与 CSV 中一致：<b>× = 绿色（叉）</b>，<b>● = 红色（点）</b>。<b style=\"color:var(--err)\">◇ 黄色菱形</b>表示错误预测。对于基于得分的方法，在 F1 曲线上拖动可以选择标记多少个点。",
+view_outcome:"结果",view_truth:"真实",view_score:"得分",space_tsne:"t-SNE 映射",
+m_f1:"F1（红色）",m_lift:"相同 q 下与随机相比",cm_h:"混淆矩阵",cm_pr:"预测红",cm_pg:"预测绿",cm_tr:"真实红",cm_tg:"真实绿",
+curve_h:"F1 与标记比例的关系 <span style=\"font-weight:400\">（拖动设置）</span>",curve_x:"被标为红色的比例",
+lg_tp:"TP：找到的红点",lg_tn:"TN：保留的绿点",lg_err:"错误预测（内部：真实标签）",lg_shapes:"● 红色 · × 绿色",lg_ring:"拟合 / 真实圆",
+lg_truth_r:"红色（真实）",lg_truth_g:"绿色（真实）",lg_lo:"低分",lg_hi:"高分（更可能是红色）",
+flag_top:"标记前",pts:"个点",reset:"重置为 {p}（红色占比）",busy:"计算中…",
+desc_foot:"标记了 {q} 的点。以此比例随机猜测的 F1 为 {rf}。",
+tip_truth:"真实",tip_pred:"预测",tip_score:"得分",tip_wrong:"错误",
+g_ref:"参考",g_glob:"全局聚类",g_dens:"密度聚类",g_loc:"局部得分",g_emb:"嵌入",g_sup:"有监督上限",tag_labels:"标签",
+p_seed:"随机种子",p_m:"模糊指数 m",p_eps:"eps（标准差单位）",p_minpts:"min_samples",p_epst:"eps（t-SNE 单位）",p_perp:"困惑度",mn_tsnek:"t-SNE + k-NN 密度",note_tsnek:"{src}",tsne_src_sk:"映射：scikit-learn，预先计算（困惑度 30）",tsne_src_js:"映射：在你的浏览器中计算的精确 t-SNE（困惑度 {p}，1000 次迭代）",tsne_wait:"t-SNE：第 {i} / {n} 次迭代，正在浏览器中计算…",des_tsne:"t-SNE 映射…",tsne_calc:"正在计算 t-SNE 映射…",
+note_db:"{nc} 个簇 · {noise} 个噪声点",note_tsne:"{nc} 个簇 · {noise} 个噪声点 · 红色 = 第 {c} 号簇（按 F1 选择，使用了标签）· {src}",
+note_ring:"EM 拟合：中心 ({cx}, {cy}) px · R = {R} px · σ = {s} px · π<sub>红</sub> = {pi}",
+mn_base:"全部红色（基线）",mn_bayes:"贝叶斯最优（真实模型）",mn_km:"K-Means（k=2）",mn_gmm:"高斯混合（2，全协方差）",mn_ring:"圆环 + 均匀混合（EM）",mn_fcm:"模糊 C 均值",mn_db:"DBSCAN",mn_kdd:"k-NN 密度",mn_kd:"k-NN 稀疏度",mn_lnnd:"LNND",mn_lof:"局部离群因子",mn_tsne:"t-SNE + DBSCAN",mn_sup:"k-NN 分类器（留一法）",
+md_base:"把每个点都预测为红色。这是每个方法都必须超过的下限：F1 = 2p/(1+p)。在原始数据上为 0.239，正是许多 notebook 方法报告的数值。",
+md_km:"K-Means 用两个质心之间的一条直线切分平面。两类共享同一个中心（在区分数据上，圆环位于点云中心），因此切分是几何上的，每一半中的红点比例大致相同。与 notebook 一样，簇到颜色的映射是用标签选择的。",
+md_gmm:"README 的首要推荐。EM 拟合两个全协方差高斯。原始点云和圆环都不是“两个团”，所以它找到的是空间的两半。椭圆表示 1σ 和 2σ。F1 曲线始终靠近随机线。",
+md_ring:"在覆盖区域上针对<b>带噪声的圆加均匀背景</b>混合的 EM：与生成区分数据的模型相同。不使用标签。先用粗网格搜索选择起点，然后每一步用加权最小二乘（Kåsa 拟合）重新拟合圆，并更新 R、σ 和红色占比。图中画出了拟合的圆及其 ±2σ 带。在原始数据上不存在圆环，因此它会锁定到噪声上。",
+mn_sfz:"结构模糊聚类",ms_sfz:"在稀疏度、密度和链大小上（而不是 X、Y 上）学习的模糊集。",
+md_sfz:"<b>基于结构而非位置的模糊聚类。</b>每个点得到四个无标签特征：到第 5 和第 15 个近邻的距离、所在链的大小（k = 2 图的连通分量）以及其邻域有多像一条线。两个簇各自为每个特征拟合自己的<b>隶属函数</b>，以匹配其模糊加权分布（高斯、非对称三角形、梯形、钟形，或平滑后的直方图本身），并在每次迭代时重新拟合。特征权重根据各簇在每个特征上的分离程度在无标签情况下学习。<i>集合宽度</i>缩放每个集合，<i>m</i> 是 FCM 模糊指数，<i>β</i> 使特征权重更尖锐（0 = 等权）。红色 = 较小的簇。Python：<code>fuzzy_structural.py</code>。注意：默认宽度是参考 F1 选择的，因此并非完全无标签。",
+note_sfz:"特征权重：{w} · 红色簇 {pi} · 隶属度 > 0.5 标记 {q}（F1 {f}）",
+p_shape:"隶属函数形状",p_width:"集合宽度",p_beta:"特征权重 β",
+sh_gaussian:"高斯",sh_triangular:"三角形",sh_trapezoid:"梯形",sh_bell:"钟形",sh_empirical:"经验（直方图）",
+fz_sparse:"稀疏",fz_density:"密度",fz_chain:"链",fz_linear:"线性",
+repo_fz:"结构模糊聚类：每个簇的隶属函数（高斯、三角形、梯形、钟形、经验）拟合到稀疏度、密度、链大小和各向异性的模糊加权分布上，并使用无标签的特征权重。原始 0.43，圆环 0.49，链和圆环示例 1.000。<code>--sweep</code> 输出 形状 × 宽度 × m。",
+md_fcm:"软 K-Means，移植自 notebook 的 NumPy 版本。隶属度是到两个中心距离的平滑函数，因此存在同样的问题：中心与颜色无关。",
+md_db:"最大密度连通簇之外的点被标为红色。在原始数据上，较小的 eps 会让所有点都成为噪声（= 全红 = 0.239，即 notebook 的“最佳”设置）。在区分数据上圆环更稠密，但 DBSCAN 把稀疏的背景当作离群点，因此这条规则很少能把圆环单独分出来。",
+md_kdd:"得分 = 到第 k 个最近邻距离的相反数，因此<b>稠密的位置被视为红色</b>。这对区分数据是正确的方向，那里圆环的密度约为背景的 3.7 倍（无标签 F1 ≈ 0.62）。在原始数据上它毫无用处，因为那里红色是<i>稀疏</i>的一类。",
+md_kd:"得分 = 到第 k 个最近邻的距离，不使用标签，也不做归一化。在<i>原始</i>数据上，红点位于更空旷的区域，因此最稀疏的 13.6% 中红点要多得多：k = 10 时 F1 为 0.39，k = 5 时为 0.46，高于 notebook 中有监督的 SVM（0.41）。在区分数据上方向相反；那里请使用 k-NN 密度。",
+md_lnnd:"<b>局部最近邻距离</b>，原始 notebook 中最好的无标签方法（k = 10 时 F1 为 0.295）。得分 = d<sub>k</sub>(p) 除以 p 的各邻居的平均 d<sub>k</sub>：当一个点比周围更稀疏时得分高。按邻居归一化抵消了大部分全局密度信号。",
+md_lof:"LOF（Breunig 等）是 LNND 思想的教科书版本，使用可达距离和局部可达密度。overlay_advanced_tuning.py 把它用作 GMM 的权重。",
+md_tsne:"把 notebook 的 t-SNE 流程用作分类器。t-SNE 把点映射到二维（原始和区分数据在困惑度 30 下用 scikit-learn 预先计算；其他情况在你的浏览器中用相同算法实时计算），DBSCAN 对映射进行聚类，F1 最好的簇被判为红色。<b>选择这个簇使用了标签。</b>把空间切换到“t-SNE 映射”可以观察嵌入。t-SNE 保留局部邻域但会拉平密度，因此稠密的红色形状不会作为稠密簇凸显出来。",md_tsnek:"无标签的 t-SNE 分类器：计算 t-SNE 映射，按每个点<i>在映射中</i>的邻域密度（到第 k 个近邻距离的相反数）评分，并标记最稠密的点。与在原始 X–Y 上的“k-NN 密度”比较：t-SNE 的困惑度校准会拉平密度，因此大部分信号丢失了（区分数据：0.31 vs 0.62）。",
+md_sup:"<b>使用标签。</b>得分 = k 个最近邻中红色的比例，不包括该点自身。它显示了在已知颜色时局部信号能走多远。",
+sig_h:"信号究竟在哪里",
+sig_sub_orig:"<b>原始数据集：</b>从全局看，两类完全重叠。从局部看则不然。红点往往位于稍微空旷一些的地方，而且往往挨着其他红点。LNND（notebook 中最好的无标签方法）和有监督的 SVM 都利用了这一点。",
+sig_sub_dist:"<b>区分数据集：</b>红点位于一个比均匀背景稠密数倍的圆上，因此它们的近邻更近，而且大多是红色。",
+hist_h:"按类别统计的到第 k 个最近邻的距离",hist_x:"到第 {k} 个近邻的距离（σ 单位），类内占比",hist_note:"中位数：红 {r} vs 绿 {g}（×{x}）",
+hom_h:"k 个最近邻中红色的比例",hom_x:"{k} 个最近邻中红点的数量",
+hom_note:"平均而言，一个<b style=\"color:var(--red)\">红</b>点有 <b>{fr}</b> 的红色邻居，一个<b style=\"color:var(--green)\">绿</b>点有 <b>{fg}</b>。全局比例为 {p}。",
+sig_note_orig:"在原始数据上，红点更<b>稀疏</b>：它们的近邻距离更长。",
+sig_note_dist:"在区分数据上效果<b>反转</b>：红点位于稠密的圆环上，因此它们的近邻距离<b>更短</b>。",
+sig_call_orig:"<b>原始数据集：最简单的得分胜出。</b>按到第 k 个最近邻的距离对点排序，并标记最稀疏的 227 个。不使用任何标签，F1 在 <b>k = 10 时为 0.39</b>，在 <b>k = 5 时为 0.46</b>。这与 notebook 中有监督的 RBF-SVM（测试 F1 0.41）持平或更好，并且远高于 LNND（0.295）。在实验室中试试“k-NN 稀疏度”。",
+sig_call_dist:"<b>区分数据集：对形状建模。</b>k-NN 密度只利用了“红色更稠密”，无标签时达到 F1 ≈ 0.62。圆环 + 均匀 EM 还利用了“红色位于一个圆上”，因此它能恢复出这个圆（中心、R、σ），并接近贝叶斯上限（≈ 0.8）。在实验室中两者都试一试。",
+dist_h:"具有不同分布的数据集",
+dist_sub:"在<a href=\"#problem\">设计器</a>中构建你自己的变体。<code>make_distinct_dataset.py</code> 生成 <code>df_red_green_distinct.csv</code>。它保留原始的覆盖区域，只改变颜色的放置方式：<b style=\"color:var(--green)\">绿色</b>均匀分布，<b style=\"color:var(--red)\">红色</b>沿一个截面呈高斯分布的圆放置。两类仍然重叠，因为绿色也覆盖了圆环，所以即使是真实模型也无法达到 F1 = 1。",
+how_h:"数据集是如何创建的",
+chm_h:"链数据集是如何生成的（游走和圆环）",
+chm_body:"<p>用于 <code>--green chains --red chains</code> 以及设计器的<i>链</i>选项。每条链在覆盖区域 F（距原始点 ≤ 45 px）内用拒绝采样逐点生长。</p><div class=\"grid g2\"><div><b>游走（平滑随机游走）</b><div class=\"formula\">p<sub>0</sub> = P<sub>rand</sub> + N(0, 20²·I),&nbsp; θ<sub>0</sub> ~ U(0, 2π)</div><div class=\"formula\">θ<sub>k+1</sub> = θ<sub>k</sub> + ε<sub>k</sub>,&nbsp; ε<sub>k</sub> ~ N(0, τ²),&nbsp; τ = 0.35 rad</div><div class=\"formula\">p<sub>k+1</sub> = p<sub>k</sub> + s·(cos θ<sub>k+1</sub>, sin θ<sub>k+1</sub>),&nbsp; s = 12 px</div><p>步长固定，只有方向改变，每一步做一个小的高斯转向（相关随机游走）。每一步最多尝试 30 个方向。如果都不合适，链就在那里结束。</p></div><div><b>圆环（n 个点的闭合链）</b><div class=\"formula\">r = s / (2·sin(π/n)),&nbsp; φ<sub>i</sub> = 2πi / n</div><div class=\"formula\">p<sub>i</sub> = c + r·R(α)·(cos φ<sub>i</sub>, sin φ<sub>i</sub>)</div><p>相邻点之间的弦等于步长 s。中心 c 是一个原始点加上 N(0, 20²) 噪声，R(α) 是随机旋转。n = 38 时 r ≈ 73 px，n = 12–20 时 r ≈ 23–38 px。</p></div></div><p><b>拒绝规则。</b>候选点 q 只有在位于 F 内且满足以下条件时才被保留：</p><div class=\"formula\">‖q − p‖ ≥ g = 30 px&nbsp; 对其他链的每个点 p，或本链中 3 步以前的每个点</div><p><b>长度。</b>红色：6 条链，每条恰好 ⌊227/6⌋ 或 ⌊227/6⌋+1 ≈ 38 个点，先生长，并重试直到完整。绿色：长度 L ~ U{12,…,20}，在剩余空间中生长，直到约 1,445 个点。</p><p>由于 s &lt; g，一个点的 2 个最近邻总是属于它自己的链。在 k = 2 的图中，连通分量恰好就是这些链，只有它们的<b>大小</b>（≈ 38 vs. 12–20）能区分颜色。</p>",
+how_body:"<ol class=\"take\" style=\"font-size:14px\"><li><b>覆盖区域 F。</b>距原始 CSV 中任意点 45 px 以内的所有位置。这保留了整体的布局，包括其中的空洞。</li><li><b style=\"color:var(--green)\">绿色：均匀（泊松过程）。</b>数量 N<sub>g</sub> ~ Poisson(1445)（实际为 1,477）。每个点 x ~ Uniform(F)，因此密度是平坦的：<code>p<sub>g</sub>(x) = 1 / |F|</code>，其中 |F| ≈ 1.92 M px²。</li><li><b style=\"color:var(--red)\">红色：带噪声的圆。</b>227 个点，角度 θ ~ Uniform(0, 2π)，半径 r ~ Normal(R = 350, σ = 15) px，放置在 x = c + r·(cos θ, sin θ)，中心 c = (1046, 904)。红色<b>不</b>限制在 F 内：落在绿色区域之外的圆环点保留在原处（这里 227 个中有 17 个）。只有绿色被保持在 F 内。密度：<code>p<sub>r</sub>(x) = N(|x − c|; R, σ²) / (2π|x − c|)</code>。</li><li><b>最优规则。</b>P(红 | x) = π<sub>r</sub>p<sub>r</sub> / (π<sub>r</sub>p<sub>r</sub> + π<sub>g</sub>p<sub>g</sub>)。在 F 内的圆环上约为 0.79（每个绿点对应 3.7 个红点）；在 F 之外完全没有绿点，所以为 1；离开圆环几个 σ 后降到几乎为 0。种子为 42，因此文件可复现。</li></ol>",
+how_fig_h:"穿过圆的密度剖面",
+how_fig_desc:"每个宽 10 px 的环形区间中的期望点数，按到中心 c 的距离排列。绿色随半径线性增长（在更大的圆上密度均匀），而红色是 R = 350 px 处的一个窄高斯峰。在红色曲线高于绿色曲线的地方，“红色”是更好的猜测。",
+how_x:"到中心的距离 |x − c|（px）",how_y:"每 10 px 区间的点数",
+cmp_h:"相同的方法、默认参数、两个数据集",
+cmp_desc:"基于得分的方法标记与红点数量相同的点。带有 <span class=\"tag sup\">标签</span> 标记的方法使用了颜色。点击一行可在实验室中以区分数据打开该方法。",
+cmp_m:"方法",cmp_o:"原始",cmp_d:"区分",
+tsne_h:"t-SNE 现在有效吗？",
+tsne_body:"<p class=\"desc\" style=\"margin-top:0\"><b>只是部分有效。</b>t-SNE 保留局部邻域，因此圆环作为一条连通的带保留了下来（把实验室切换到“t-SNE 映射”）。但它并不适合用来把圆环分出来：</p><ol class=\"take\" style=\"font-size:13.5px;color:var(--muted)\"><li><b>t-SNE 会拉平密度。</b>困惑度让每个点拥有大致相同数量的有效邻居，而密度正是区分圆环与背景的主要因素。<i>在 t-SNE 映射上</i>计算的 k-NN 密度 F1 为 0.31，而在原始 X–Y 上同样的得分为 0.62。</li><li><b>选择红色簇需要标签。</b>DBSCAN 返回很多簇，只有标签才能告诉你哪一个是圆环。</li><li><b>它很脆弱。</b>即使由标签选择簇，最佳设置（eps = 2.75，min_samples = 10）也只能达到 F1 ≈ 0.39。其他设置为 0.33–0.37。</li></ol><p class=\"desc\">用 t-SNE 来<i>观察</i>结构。要<i>分类</i>，请直接对它建模：圆环 + 均匀 EM 可以在无标签的情况下恢复出这个圆。</p>",
+tsne_btn:"在区分数据上打开 t-SNE + DBSCAN →",
+res_h:"Notebook 报告的结果",res_ds_orig:"（原始数据集）",res_ds_dist:"（区分数据集，重新运行）",
+res_sub_orig:"F1 分数摘自 <code>case_study-unsupervised-overlay-problem.ipynb</code> 原始保存的输出。虚线是全红基线（{base}）。标记为“使用标签”的方法在拟合或调参时看到了颜色，因此并非真正的无监督。",
+res_sub_dist:"F1 分数来自在 <code>df_red_green_distinct.csv</code>（圆环数据集）上重新运行的 notebook；这些输出保存在 notebook 中。虚线是全红基线（{base}）。标记为“使用标签”的方法在拟合或调参时看到了颜色。",
+res_sort:"按 F1 排序",res_order:"Notebook 顺序",lg_free:"无标签",lg_beats:"无标签，超过基线",lg_new:"本页新增",lg_labels:"使用标签",
+repo_h:"仓库地图",repo_sub:"每个文件包含什么、修复了什么、还有什么未解决。",
+repo_nb:"主要研究，为 Colab 编写：DBSCAN、凝聚聚类、NumPy 模糊 C 均值、t-SNE、谱聚类、ICA + 多项式特征、KDE 密度比、庞加莱圆盘双曲图和 GCN、带阈值和代价调优的有监督 LogReg/RF/GB/SVM、OCSVM 和 LNND。",
+repo_nb_fix:"现在读取 df_red_green_distinct.csv，并能从头到尾无错误运行。已修复：TSNE max_iter、单元格顺序（OCSVM 在使用它的单元格之前）、matplotlib 颜色映射、带种子的 GCN。删除了一个损坏的重复 GCN 单元格。",
+repo_gen:"生成区分数据集（种子 42）：相同的覆盖区域、均匀的绿色、一个带噪声的红色圆。原始和区分数据在困惑度 30 下的 t-SNE 映射来自在标准化 X、Y 上运行的 TSNE(perplexity=30, init=\"pca\", random_state=42)；其他所有映射（自定义数据、其他困惑度）都在浏览器中用相同的精确算法计算。",
+repo_adv:"一个脚本中的七种方法：GMM、RBF 谱聚类、核 K-Means、两阶段孤立森林、带空间约束的 EM、基于密度的软分配和投票集成。",
+repo_adv_fix:"读取区分 CSV（设置 OVERLAY_DATA 可切换回来）。红色 = 少数簇，因此结果不会在多次运行之间翻转。",
+repo_tune:"调参工具：GMM 的 BIC/AIC、谱聚类的 gamma 搜索、LOF 加权、多度量谱聚类、KDE 混合、bootstrap 共识和坐标特征。",
+repo_tune_fix:"已修复：一个卡住的谱聚类步骤（现已缩放）、一个 1.45 亿步的 Python 循环（已向量化）、缺失的 LOF 拟合、RBF 核和 fit_predict_proba。运行约 8 秒，每次输出相同。",
+repo_qs:"一个可直接复制粘贴的 Colab 模板：GMM（全协方差）、用 minimize_scalar 搜索阈值、绘图和 CSV 导出。",
+repo_qs_issue:"阈值是针对 true_labels 调的（这是有监督的），并且它假设 GMM 的第 1 个分量是红色。",
+repo_readme:"重叠簇方法指南：GMM、RBF 谱聚类、阈值调优、LOF + GMM、集成。",
+repo_readme_issue:"它承诺 F1 达到 0.6–0.8+，而仓库中没有任何方法在原始数据上达到这个水平；它还在调用 fit_predict_proba，而这并不是 scikit-learn 的方法。",
+repo_orig:"1,672 行：X、Y、Color、Type。Type 是冗余的（cross = light_green，point = red）。它是生成器所用覆盖区域的来源。",
+take_h:"结论",
+take_list:"<li><b>始终报告平凡基线。</b>在原始数据上，“全部是红色”的 F1 = 0.239，notebook 中约一半的结果与它相差不到 ±0.02。</li><li><b>当两类共享同一分布时，全局团方法不可能有效。</b>K-Means、GMM、FCM、谱聚类和凝聚聚类都是按几何而不是按颜色切分平面。</li><li><b>原始数据：局部稀疏度就是信号。</b>原始的 k-NN 距离（F1 0.39–0.46）胜过 LOF 和 LNND，因为它们的归一化去掉了信号。</li><li><b>区分数据：对形状建模。</b>对于均匀背景上的圆环，k-NN 密度约为 0.62，而匹配的圆环 + 均匀 EM 接近贝叶斯上限（≈ 0.8）。README 中的双分量 GMM 仍然失败，因为它是错误的模型。</li><li><b>t-SNE 用来观察，而不是分类。</b>它保持圆环连通，但抹平了密度差异，而且只有借助标签才能选出红色簇。</li><li><b>警惕标签泄漏。</b>簇到颜色的映射、LNND 的 k、DBSCAN 的 eps 和 quickstart 的阈值，都是根据真实标签上的 F1 选择的。</li><li><b>用 PR 曲线比较，而不是单个 F1。</b>对于稀有类别，F1 与标记比例的关系（如实验室中所示）能显示一个得分是否真的把红点排在前面。</li>",
+footer:"ML-overlay-problem · <a href=\"https://github.com/D2718281828nis/ML-overlay-problem\">GitHub</a> · <a href=\"https://colab.research.google.com/github/D2718281828nis/ML-overlay-problem/blob/main/case_study-unsupervised-overlay-problem.ipynb\">在 Colab 中打开 notebook</a> · 本页所有计算都在客户端基于内嵌的 CSV 运行。"
 }};
-let LANG=(()=>{try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ru")return q;const s=localStorage.getItem("lang");if(s==="en"||s==="ru")return s}catch(e){}return (navigator.language||"en").toLowerCase().startsWith("ru")?"ru":"en"})();
+const LANGS=["en","ru","zh"],okL=l=>LANGS.includes(l),LOC={en:"en-US",ru:"ru-RU",zh:"zh-CN"},TITLE={en:"Overlay Clustering Lab",ru:"Лаборатория наложения",zh:"重叠聚类实验室"};
+const qpar=k=>{try{return new URLSearchParams(location.search).get(k)}catch(e){return null}},lget=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let LANG=(()=>{for(const v of [qpar("lang"),lget("lang")])if(okL(v))return v;const n=(navigator.language||"en").toLowerCase();return n.startsWith("ru")?"ru":n.startsWith("zh")?"zh":"en"})();
+// second (right-hand) text column: another language, or "off" for one column
+let LANG2=(()=>{for(const v of [qpar("lang2"),lget("lang2")])if(okL(v)||v==="off")return v;return LANG==="zh"?"en":"zh"})();
 function T(k,v){let s=I18N[LANG][k];if(s===undefined)s=I18N.en[k];if(s===undefined)return k;if(v)s=s.replace(/\{(\w+)\}/g,(m,n)=>v[n]!==undefined?v[n]:m);return s}
 const num=(v,d=3)=>{const s=(+v).toFixed(d);return LANG==="ru"?s.replace(".",","):s};
 const f3=v=>isFinite(v)?num(v,3):"–", pct=v=>num(v*100,1)+"%";
-const intf=v=>LANG==="ru"?(+v).toLocaleString("ru-RU"):(+v).toLocaleString("en-US");
+const intf=v=>(+v).toLocaleString(LOC[LANG]);
+/* ---- two-language text: left column = LANG, right column = LANG2 ---- */
+const dual=()=>LANG2!=="off"&&LANG2!==LANG;
+function inL(l,fn){const o=LANG;LANG=l;try{return fn()}finally{LANG=o}}
+// short labels (sliders, options, buttons): "primary / second language"
+const B2=fn=>{const a=fn();if(!dual())return a;const b=inL(LANG2,fn);return b===a?a:a+`<span class="alt" lang="${LANG2}">${b}</span>`};
+const TB=(k,v)=>B2(()=>T(k,v));
+const stackHTML=fn=>{const a=fn();if(!dual())return a;return a+`<div class="alt2" lang="${LANG2}">${inL(LANG2,fn)}</div>`};
+// split two translations of the same text into matching blocks (paragraphs, list items, grid columns), so each row lines up across the columns
+function splitRows(a,b){const ka=[...a.children],kb=[...b.children],loose=e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+  if(!ka.length||ka.length!==kb.length||loose(a)||loose(b)||ka.some((e,i)=>e.tagName!==kb[i].tagName))return[[a.innerHTML,b.innerHTML]];
+  const out=[];ka.forEach((ea,i)=>{const eb=kb[i];
+    if((ea.tagName==="OL"||ea.tagName==="UL")&&ea.children.length>1&&ea.children.length===eb.children.length){
+      const one=(l,li,j)=>{const c=l.cloneNode(false);if(l.tagName==="OL")c.setAttribute("start",(+(l.getAttribute("start")||1))+j);c.appendChild(li.cloneNode(true));return c.outerHTML};
+      [...ea.children].forEach((li,j)=>out.push([one(ea,li,j),one(eb,eb.children[j],j)]))}
+    else if(ea.classList.contains("grid")&&ea.children.length===eb.children.length)out.push(...splitRows(ea,eb));
+    else out.push([ea.outerHTML,eb.outerHTML])});
+  return out}
+function pairHTML(fn,wrap){const w=s=>wrap?`<${wrap} class="take">${s}</${wrap}>`:s,a=w(fn());if(!dual())return a;
+  const x=document.createElement("div"),y=document.createElement("div");x.innerHTML=a;y.innerHTML=w(inL(LANG2,fn));
+  return splitRows(x,y).map(([p,q])=>`<div class="bi"><div class="bc" lang="${LANG}">${p}</div><div class="bc" lang="${LANG2}">${q}</div></div>`).join("")}
+function setBi(el,fn,wrap){if(el)el.innerHTML=pairHTML(fn,wrap)}
 
 /* ======================= data ======================= */
 const DATASETS={
@@ -990,7 +1192,7 @@ function getEmb(perp){const D=buildDataset(DS),e=embOf(D,perp);if(e)return e;sta
 const curPerp=()=>state.params.tsne.perp;
 function tsneStatus(){const D=buildDataset(DS),L=D.embLive&&D.embLive[curPerp()];return T("tsne_wait",{i:L?L.it:0,n:TSNE_ITERS})}
 function onEmbProgress(D,perp){if(D!==buildDataset(DS)||perp!==curPerp())return;busyText(tsneStatus());
-  if(state.space==="tsne")drawScatter();if(state.res&&state.res.pending)$("mDesc").innerHTML=T("md_"+state.m)+`<br><span class="mono">${tsneStatus()}</span>`}
+  if(state.space==="tsne")drawScatter();if(state.res&&state.res.pending)setBi($("mDesc"),()=>T("md_"+state.m)+`<br><span class="mono">${tsneStatus()}</span>`)}
 function onEmbDone(D){const k=dsName(D);if(!k)return;for(const c in cache)if(c.startsWith(k+"tsne"))delete cache[c];
   if(D===buildDataset(DS)){busy(false);renderMethods();update()}}
 function busyText(s){document.getElementById("busy").textContent=s}
@@ -1174,23 +1376,23 @@ function predOf(r){if(r.pending)return new Uint8Array(N);if(r.pred)return r.pred
 const mEl=document.getElementById("methods");
 function bestF1(id){const r=runMethod(id);if(r.pending)return NaN;if(r.pred)return confusion(r.pred).f;return r.curve.f[Math.round(PR*N)]}
 function renderMethods(){const cur=METHODS.find(x=>x.id===state.m),cs=caseOf(cur),keep=mEl.scrollTop;
-  mEl.innerHTML=`<div class="seg caseSeg">${["unsup","sup"].map(c=>`<button data-c="${c}" class="${c===cs?"on":""}">${T("case_"+c)}</button>`).join("")}</div><div class="hint casehint">${T("case_"+cs+"_h")}</div>`;
+  mEl.innerHTML=`<div class="seg caseSeg">${["unsup","sup"].map(c=>`<button data-c="${c}" class="${c===cs?"on":""}">${TB("case_"+c)}</button>`).join("")}</div><div class="hint casehint">${pairHTML(()=>T("case_"+cs+"_h"))}</div>`;
   mEl.querySelectorAll(".caseSeg button").forEach(b=>b.onclick=()=>{if(b.dataset.c===cs)return;state.m=b.dataset.c==="sup"?"lr":defaultMethod(DS);const m=METHODS.find(x=>x.id===state.m);if(m.type==="score")state.frac=PR;renderMethods();renderControls();update()});
   let g="";
-  METHODS.filter(m=>avail(m,DS)&&caseOf(m)===cs).forEach(m=>{if(m.grp!==g){g=m.grp;const d=document.createElement("div");d.className="grp";d.textContent=T(g);mEl.appendChild(d)}
+  METHODS.filter(m=>avail(m,DS)&&caseOf(m)===cs).forEach(m=>{if(m.grp!==g){g=m.grp;const d=document.createElement("div");d.className="grp";d.innerHTML=TB(g);mEl.appendChild(d)}
     const b=document.createElement("button");b.className="mbtn"+(m.id===state.m?" on":"");
-    b.innerHTML=`<span class="mt"><span>${mname(m)}</span><span class="f" id="mf_${m.id}"></span></span><span class="ms">${T("ms_"+m.id)}</span>`;
+    b.innerHTML=`<span class="mt"><span>${B2(()=>mname(m))}</span><span class="f" id="mf_${m.id}"></span></span><span class="ms">${T("ms_"+m.id)}</span>`;
     b.onclick=()=>{state.m=m.id;if(m.type==="score")state.frac=PR;renderMethods();renderControls();update()};mEl.appendChild(b)});
   METHODS.forEach(m=>{const k=DS+m.id+JSON.stringify(state.params[m.id]);if(cache[k]){const el=document.getElementById("mf_"+m.id);if(el)el.textContent=f3(bestF1(m.id))}});
   mEl.scrollTop=keep;if(mEl.dataset.sel!==state.m){mEl.dataset.sel=state.m;   // reveal a newly selected method after the sliders below have been drawn
     requestAnimationFrame(()=>{const on=mEl.querySelector(".mbtn.on");if(!on)return;const a=on.offsetTop-mEl.offsetTop,b=a+on.offsetHeight;if(a<mEl.scrollTop)mEl.scrollTop=a-8;else if(b>mEl.scrollTop+mEl.clientHeight)mEl.scrollTop=b-mEl.clientHeight+8})}}
 function renderControls(){const m=METHODS.find(x=>x.id===state.m),c=document.getElementById("controls");c.innerHTML="";
   m.params.forEach(p=>{const d=document.createElement("div");d.className="ctl";const v=state.params[m.id][p.k];
-    d.innerHTML=`<label>${T(p.l)} <b>${p.names?T(p.names[v]):v}</b></label><input type="range" min="${p.min}" max="${p.max}" step="${p.step||1}" value="${v}">`;
+    d.innerHTML=`<label><span>${TB(p.l)}</span> <b>${p.names?T(p.names[v]):v}</b></label><input type="range" min="${p.min}" max="${p.max}" step="${p.step||1}" value="${v}">`;
     const inp=d.querySelector("input"),lb=d.querySelector("b");let tmr;
     inp.oninput=()=>{const val=+inp.value;lb.textContent=p.names?T(p.names[val]):val;state.params[m.id][p.k]=val;if(p.k==="perp"){state.params.tsne.perp=state.params.tsnek.perp=val}clearTimeout(tmr);busy(true);tmr=setTimeout(()=>{update();renderMethods()},m.id==="db"||m.id==="tsne"||m.id==="tsnek"||m.id==="sfz"?150:30)};
     c.appendChild(d)});
-  if(m.type==="score"){const d=document.createElement("div");d.className="ctl";d.innerHTML=`<label>${T("flag_top")} <b id="fracLbl"></b></label><input id="fracSl" type="range" min="0.005" max="1" step="0.005" value="${state.frac}">`;
+  if(m.type==="score"){const d=document.createElement("div");d.className="ctl";d.innerHTML=`<label><span>${TB("flag_top")}</span> <b id="fracLbl"></b></label><input id="fracSl" type="range" min="0.005" max="1" step="0.005" value="${state.frac}">`;
     c.appendChild(d);d.querySelector("input").oninput=e=>{state.frac=+e.target.value;update(true)};
     const b=document.createElement("button");b.className="themebtn";b.style.marginTop="8px";b.textContent=T("reset",{p:pct(PR)});b.onclick=()=>{state.frac=PR;update(true)};c.appendChild(b)}}
 function busy(on){document.getElementById("busy").textContent=on?T("busy"):""}
@@ -1269,13 +1471,13 @@ function drawCurve(){const box=document.getElementById("curveBox"),r=state.res;b
 /* ======================= lab update ======================= */
 function update(){const m=METHODS.find(x=>x.id===state.m);state.res=runMethod(state.m);busy(false);
   if(state.res.pending){["mF1","mP","mR","mLift"].forEach(id=>document.getElementById(id).textContent="…");document.getElementById("cm").innerHTML="";document.getElementById("curveBox").style.display="none";
-    const ps=state.res.wait==="hgcn"?hgStatus():tsneStatus();document.getElementById("mDesc").innerHTML=T("md_"+m.id)+`<br><span class="mono">${ps}</span>`;busyText(ps);drawScatter();renderDesTable();return}
+    const pst=()=>state.res.wait==="hgcn"?hgStatus():tsneStatus(),ps=pst();setBi(document.getElementById("mDesc"),()=>T("md_"+m.id)+`<br><span class="mono">${pst()}</span>`);busyText(ps);drawScatter();renderDesTable();return}
   const pred=predOf(state.res),c=confusion(pred);
   document.getElementById("mF1").textContent=f3(c.f);document.getElementById("mP").textContent=f3(c.p);document.getElementById("mR").textContent=f3(c.r);
   const rf=randF1(c.q),li=document.getElementById("mLift"),d=c.f-rf;li.textContent=(d>=0?"+":"")+num(d,3);li.className="v lift "+(d>0.01?"up":"dn");
   document.getElementById("cm").innerHTML=`<div class="h"></div><div class="h">${T("cm_pr")}</div><div class="h">${T("cm_pg")}</div><div class="h">${T("cm_tr")}</div><div style="color:var(--tp);font-weight:600">${c.tp}</div><div style="color:var(--err);font-weight:600">◇ ${c.fn}</div><div class="h">${T("cm_tg")}</div><div style="color:var(--err);font-weight:600">◇ ${c.fp}</div><div>${c.tn}</div>`;
   const fl=document.getElementById("fracLbl");if(fl){fl.textContent=`${pct(state.frac)} (${Math.round(state.frac*N)} ${T("pts")})`;document.getElementById("fracSl").value=state.frac}
-  const r=state.res;document.getElementById("mDesc").innerHTML=T("md_"+m.id)+(r.noteK?`<br><span class="mono">${T(r.noteK,r.noteV)}</span>`:"")+`<br><span style="color:var(--faint)">${T("desc_foot",{q:pct(c.q),rf:num(rf,3)})}</span>`;
+  const r=state.res;setBi(document.getElementById("mDesc"),()=>T("md_"+m.id)+(r.noteK?`<br><span class="mono">${T(r.noteK,r.noteV)}</span>`:"")+`<br><span style="color:var(--faint)">${T("desc_foot",{q:pct(c.q),rf:num(rf,3)})}</span>`);
   document.querySelector('#viewSeg [data-v="score"]').disabled=!r.score;if(!r.score&&state.view==="score")setView("outcome");
   drawScatter();drawCurve();renderDesTable();const el=document.getElementById("mf_"+m.id);if(el)el.textContent=f3(bestF1(m.id))}
 function setView(v){state.view=v;document.querySelectorAll("#viewSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
@@ -1284,9 +1486,9 @@ function setSpace(s){state.space=s;document.querySelectorAll("#spaceSeg button")
 document.querySelectorAll("#spaceSeg button").forEach(b=>b.onclick=()=>{setSpace(b.dataset.s);drawScatter()});
 
 /* ======================= problem / trap / signal ======================= */
-function problem(){const D=DATASETS[DS];document.getElementById("dsName").textContent=T("ds_name_"+DS,{desc:DS==="custom"?customDesc(DATASETS.custom.params):""});
-  document.getElementById("probSub").innerHTML=T("prob_sub",{file:D.file,why:T("prob_why_"+DS)});
-  document.getElementById("statNote").innerHTML=T("stat_note_"+DS);
+function problem(){const D=DATASETS[DS];
+  setBi(document.getElementById("probSub"),()=>`<p><b>${T("ds_name_"+DS,{desc:DS==="custom"?customDesc(DATASETS.custom.params):""})}</b></p><p>${T("prob_sub",{file:D.file,why:T("prob_why_"+DS)})}</p>`);
+  setBi(document.getElementById("statNote"),()=>T("stat_note_"+DS));
   document.getElementById("tN").textContent=intf(N);document.getElementById("tR").textContent=intf(NR);document.getElementById("tG").textContent=intf(N-NR);
   document.getElementById("tRp").textContent=T("tile_red_n",{p:pct(PR)});document.getElementById("tGn").textContent=T("tile_green_n",{r:num((N-NR)/NR,1)});
   const sel=(a,c)=>Array.from(a).filter((_,i)=>Y[i]===c);const rows=[["st_mx",mean,RX],["st_sx",std,RX],["st_my",mean,RY],["st_sy",std,RY]];
@@ -1294,7 +1496,7 @@ function problem(){const D=DATASETS[DS];document.getElementById("dsName").textCo
   rows.forEach(([n,f,a])=>{const r=f(sel(a,1)),g=f(sel(a,0)),s=std(a);h+=`<tr><td>${T(n)}</td><td>${num(r,1)}</td><td>${num(g,1)}</td><td>${num(Math.abs(r-g)/s,3)}</td></tr>`});
   document.getElementById("classStats").innerHTML=h;
   const zr=[mean(sel(ZX,1)),mean(sel(ZY,1))],zg=[mean(sel(ZX,0)),mean(sel(ZY,0))];document.getElementById("tSep").textContent=num(Math.hypot(zr[0]-zg[0],zr[1]-zg[1]),3)+" σ";
-  document.getElementById("bF1").textContent=num(BASE,4);document.getElementById("trapSub").innerHTML=T("trap_sub",{p:num(PR,3)})}
+  document.getElementById("bF1").textContent=num(BASE,4);setBi(document.getElementById("trapSub"),()=>T("trap_sub",{p:num(PR,3)}))}
 let mapMode="truth";
 function trap(){const q=+document.getElementById("qSl").value/100;document.getElementById("qLbl").textContent=Math.round(q*100)+"%";
   document.getElementById("qP").textContent=num(PR,3);document.getElementById("qR").textContent=num(q,3);document.getElementById("qF").textContent=num(randF1(q),3);
@@ -1306,7 +1508,7 @@ function trap(){const q=+document.getElementById("qSl").value/100;document.getEl
 document.getElementById("qSl").oninput=trap;
 const median=a=>{const s=a.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)]};
 function signal(){const k=+document.getElementById("kSig").value;document.getElementById("kSigLbl").textContent=k;
-  document.getElementById("sigSub").innerHTML=T("sig_sub_"+DS);document.getElementById("sigCallout").innerHTML=T("sig_call_"+DS);
+  setBi(document.getElementById("sigSub"),()=>T("sig_sub_"+DS));setBi(document.getElementById("sigCallout"),()=>T("sig_call_"+DS));
   const r=[],g=[];for(let i=0;i<N;i++)(Y[i]?r:g).push(dk(i,k));
   const all=r.concat(g).sort((a,b)=>a-b),hi=all[Math.floor(N*.99)],B=28,bw=hi/B;
   const hr=new Array(B).fill(0),hg=new Array(B).fill(0);r.forEach(v=>hr[Math.min(B-1,Math.floor(v/bw))]++);g.forEach(v=>hg[Math.min(B-1,Math.floor(v/bw))]++);
@@ -1321,8 +1523,8 @@ function signal(){const k=+document.getElementById("kSig").value;document.getEle
   for(let j=0;j<H;j++){[[cg[j]/fg.length,css("--green"),0],[cr[j]/fr.length,css("--red"),1]].forEach(([v,c,o])=>{const hgt=(Hh-Tt-Bb)*v/ym2;svg2.appendChild(svgEl("rect",{x:L+j*cw+cw*(.1+o*.4),y:Hh-Bb-hgt,width:cw*.38,height:hgt,fill:c,rx:1.5}))});
     if(H<=21||j%2===0){const t=svgEl("text",{x:L+j*cw+cw/2,y:Hh-Bb+14,"text-anchor":"middle"});t.textContent=j;svg2.appendChild(t)}}
   const t=svgEl("text",{x:(L+W-Rr)/2,y:Hh-2,"text-anchor":"middle"});t.textContent=T("hom_x",{k});svg2.appendChild(t);
-  document.getElementById("sigNote").innerHTML=T("sig_note_"+DS);
-  document.getElementById("homNote").innerHTML=T("hom_note",{fr:pct(mean(fr)),fg:pct(mean(fg)),p:pct(PR)})}
+  setBi(document.getElementById("sigNote"),()=>T("sig_note_"+DS));
+  setBi(document.getElementById("homNote"),()=>T("hom_note",{fr:pct(mean(fr)),fg:pct(mean(fg)),p:pct(PR)}))}
 document.getElementById("kSig").oninput=signal;
 
 /* ======================= dataset illustration ======================= */
@@ -1335,20 +1537,22 @@ function drawHow(){const svg=document.getElementById("howSvg"),{R,s}=TRUE_RING,A
 
 /* ======================= notebook results ======================= */
 const NB_ORIG=[
- ["DBSCAN",.2391,0,{en:"= all-red: everything became noise",ru:"= все красные: всё стало шумом"}],["Agglomerative",.2220,0],["Fuzzy C-Means",.2183,0],["t-SNE + DBSCAN",.2391,0,{en:"= all-red",ru:"= все красные"}],
- ["Spectral (kNN affinity)",.2166,0],["ICA + DBSCAN",.2391,0,{en:"= all-red",ru:"= все красные"}],["ICA + Agglomerative",.2216,0],["ICA + GMM",.2490,0],["ICA + Spectral",.2159,0],["ICA + K-Means",.2515,0],
- ["KDE density ratio",.2391,1,{en:"fits a KDE per colour; = all-red",ru:"KDE по каждому цвету; = все красные"}],["Hyperbolic graph (Poincaré)",.2187,0],["Hyperbolic GCN (t-SNE edges)",.2600,0,{en:"gradient errors: untrained",ru:"ошибки градиента: не обучен"}],
- ["Logistic regression (balanced)",.2334,1,{en:"supervised, test split",ru:"с учителем, тестовая выборка"}],["SVM RBF, tuned threshold",.4149,1,{en:"supervised, test split; CV 0.376",ru:"с учителем, тест; CV 0,376"}],
- ["One-Class SVM",.2373,1,{en:"trained on green only",ru:"обучен только на зелёных"}],["LNND (k=10)",.2952,0,{en:"k chosen by F1 against labels",ru:"k выбран по F1 на метках"}],["OCSVM + LNND combined",.2261,1],
- ["k-NN sparsity, k=10 (this page)",.3877,0,{en:"no labels, flag top 13.6%; k=5 gives 0.458",ru:"без меток, топ 13,6%; при k=5 — 0,458"}]];
-const NB_DIST=[["DBSCAN", 0.7087, 0, {"en": "eps / min_samples picked by F1 against labels", "ru": "eps / min_samples выбраны по F1 на метках"}], ["Agglomerative", 0.2853, 0], ["Fuzzy C-Means", 0.2296, 0], ["t-SNE + DBSCAN", 0.2351, 0, {"en": "= all-red: the notebook's eps grid misses the ring", "ru": "= все красные: сетка eps в ноутбуке не находит кольцо"}], ["Spectral (kNN affinity)", 0.2304, 0], ["ICA + DBSCAN", 0.2351, 0, {"en": "= all-red", "ru": "= все красные"}], ["ICA + Agglomerative", 0.2623, 0], ["ICA + GMM", 0.3446, 0], ["ICA + Spectral", 0.227, 0], ["ICA + K-Means", 0.266, 0], ["KDE density ratio", 0.2371, 1, {"en": "fits a KDE per colour", "ru": "KDE по каждому цвету"}], ["Hyperbolic graph (Poincaré)", 0.2285, 0], ["Hyperbolic GCN (t-SNE edges)", 0.2321, 0, {"en": "trains now; seeded", "ru": "теперь обучается; зерно фиксировано"}], ["Logistic regression (balanced)", 0.2095, 1, {"en": "supervised, test split: a line can't enclose a ring", "ru": "с учителем, тест: прямая не может охватить кольцо"}], ["Random forest (balanced)", 0.6994, 1, {"en": "supervised, test split", "ru": "с учителем, тестовая выборка"}], ["Gradient boosting", 0.5865, 1, {"en": "supervised, test split", "ru": "с учителем, тестовая выборка"}], ["SVM RBF, tuned threshold", 0.5639, 1, {"en": "supervised, test split; CV 0.494", "ru": "с учителем, тест; CV 0,494"}], ["One-Class SVM", 0.265, 1, {"en": "trained on green only", "ru": "обучен только на зелёных"}], ["LNND (best k=30)", 0.2641, 0, {"en": "k chosen by F1 against labels", "ru": "k выбран по F1 на метках"}], ["OCSVM + LNND combined", 0.2664, 1], ["k-NN density, k=10 (this page)", 0.621, 0, {"en": "no labels, flag top 13.3%", "ru": "без меток, топ 13,3%"}], ["Ring + uniform EM (this page)", 0.722, 0, {"en": "no labels; recovers the circle", "ru": "без меток; находит окружность"}]];
+ ["DBSCAN",.2391,0,{en:"= all-red: everything became noise",ru:"= все красные: всё стало шумом",zh:"= 全部红色：所有点都成了噪声"}],["Agglomerative",.2220,0],["Fuzzy C-Means",.2183,0],["t-SNE + DBSCAN",.2391,0,{en:"= all-red",ru:"= все красные",zh:"= 全部红色"}],
+ ["Spectral (kNN affinity)",.2166,0],["ICA + DBSCAN",.2391,0,{en:"= all-red",ru:"= все красные",zh:"= 全部红色"}],["ICA + Agglomerative",.2216,0],["ICA + GMM",.2490,0],["ICA + Spectral",.2159,0],["ICA + K-Means",.2515,0],
+ ["KDE density ratio",.2391,1,{en:"fits a KDE per colour; = all-red",ru:"KDE по каждому цвету; = все красные",zh:"每种颜色拟合一个 KDE；= 全部红色"}],["Hyperbolic graph (Poincaré)",.2187,0],["Hyperbolic GCN (t-SNE edges)",.2600,0,{en:"gradient errors: untrained",ru:"ошибки градиента: не обучен",zh:"梯度错误：未训练"}],
+ ["Logistic regression (balanced)",.2334,1,{en:"supervised, test split",ru:"с учителем, тестовая выборка",zh:"有监督，测试集"}],["SVM RBF, tuned threshold",.4149,1,{en:"supervised, test split; CV 0.376",ru:"с учителем, тест; CV 0,376",zh:"有监督，测试集；CV 0.376"}],
+ ["One-Class SVM",.2373,1,{en:"trained on green only",ru:"обучен только на зелёных",zh:"只用绿点训练"}],["LNND (k=10)",.2952,0,{en:"k chosen by F1 against labels",ru:"k выбран по F1 на метках",zh:"k 按标签上的 F1 选择"}],["OCSVM + LNND combined",.2261,1],
+ ["k-NN sparsity, k=10 (this page)",.3877,0,{en:"no labels, flag top 13.6%; k=5 gives 0.458",ru:"без меток, топ 13,6%; при k=5 — 0,458",zh:"无标签，标记前 13.6%；k=5 时为 0.458"}]];
+const NB_DIST=[["DBSCAN", 0.7087, 0, {"en": "eps / min_samples picked by F1 against labels", "ru": "eps / min_samples выбраны по F1 на метках", "zh": "eps / min_samples 按标签上的 F1 选择"}], ["Agglomerative", 0.2853, 0], ["Fuzzy C-Means", 0.2296, 0], ["t-SNE + DBSCAN", 0.2351, 0, {"en": "= all-red: the notebook's eps grid misses the ring", "ru": "= все красные: сетка eps в ноутбуке не находит кольцо", "zh": "= 全部红色：notebook 的 eps 网格没有找到圆环"}], ["Spectral (kNN affinity)", 0.2304, 0], ["ICA + DBSCAN", 0.2351, 0, {"en": "= all-red", "ru": "= все красные", "zh": "= 全部红色"}], ["ICA + Agglomerative", 0.2623, 0], ["ICA + GMM", 0.3446, 0], ["ICA + Spectral", 0.227, 0], ["ICA + K-Means", 0.266, 0], ["KDE density ratio", 0.2371, 1, {"en": "fits a KDE per colour", "ru": "KDE по каждому цвету", "zh": "每种颜色拟合一个 KDE"}], ["Hyperbolic graph (Poincaré)", 0.2285, 0], ["Hyperbolic GCN (t-SNE edges)", 0.2321, 0, {"en": "trains now; seeded", "ru": "теперь обучается; зерно фиксировано", "zh": "现在可以训练；已固定种子"}], ["Logistic regression (balanced)", 0.2095, 1, {"en": "supervised, test split: a line can't enclose a ring", "ru": "с учителем, тест: прямая не может охватить кольцо", "zh": "有监督，测试集：直线无法包围圆环"}], ["Random forest (balanced)", 0.6994, 1, {"en": "supervised, test split", "ru": "с учителем, тестовая выборка", "zh": "有监督，测试集"}], ["Gradient boosting", 0.5865, 1, {"en": "supervised, test split", "ru": "с учителем, тестовая выборка", "zh": "有监督，测试集"}], ["SVM RBF, tuned threshold", 0.5639, 1, {"en": "supervised, test split; CV 0.494", "ru": "с учителем, тест; CV 0,494", "zh": "有监督，测试集；CV 0.494"}], ["One-Class SVM", 0.265, 1, {"en": "trained on green only", "ru": "обучен только на зелёных", "zh": "只用绿点训练"}], ["LNND (best k=30)", 0.2641, 0, {"en": "k chosen by F1 against labels", "ru": "k выбран по F1 на метках", "zh": "k 按标签上的 F1 选择"}], ["OCSVM + LNND combined", 0.2664, 1], ["k-NN density, k=10 (this page)", 0.621, 0, {"en": "no labels, flag top 13.3%", "ru": "без меток, топ 13,3%", "zh": "无标签，标记前 13.3%"}], ["Ring + uniform EM (this page)", 0.722, 0, {"en": "no labels; recovers the circle", "ru": "без меток; находит окружность", "zh": "无标签；恢复出圆"}]];
 let resMode="score";
+const NEWNAMES={ru:[["(this page)","(эта страница)"],["k-NN sparsity","Разреженность k-NN"],["k-NN density","Плотность k-NN"],["Ring + uniform EM","EM «кольцо + фон»"]],
+  zh:[["(this page)","（本页）"],["k-NN sparsity","k-NN 稀疏度"],["k-NN density","k-NN 密度"],["Ring + uniform EM","圆环 + 均匀 EM"]]};
 function results(mode){resMode=mode=mode||resMode;const NB=DS==="dist"?NB_DIST:DS==="custom"?METHODS.filter(m=>isFinite(DES[m.id])).map(m=>[mname(m),DES[m.id],m.sup?1:0]):NB_ORIG;
-  document.getElementById("resDs").textContent=T("res_ds_"+DS);document.getElementById("resSub").innerHTML=T("res_sub_"+DS,{base:num(BASE,3)});
-  const el=document.getElementById("bars"),rows=NB.map((r,i)=>({n:r[0],f:r[1],sup:r[2],note:r[3]?r[3][LANG]:"",i}));if(mode==="score")rows.sort((a,b)=>b.f-a.f);
+  document.getElementById("resDs").textContent=T("res_ds_"+DS);setBi(document.getElementById("resSub"),()=>T("res_sub_"+DS,{base:num(BASE,3)}));
+  const el=document.getElementById("bars"),rows=NB.map((r,i)=>({n:r[0],f:r[1],sup:r[2],note:r[3]?r[3][LANG]||r[3].en:"",i}));if(mode==="score")rows.sort((a,b)=>b.f-a.f);
   const xm=Math.max(.5,Math.ceil(Math.max(...rows.map(r=>r.f))*10)/10);el.innerHTML="";
   rows.forEach(r=>{const isNew=r.n.includes("this page")||DS==="custom"&&!r.sup,col=isNew?"var(--good)":r.sup?"var(--warn)":(r.f>BASE+.005?"var(--accent)":"var(--base)");
-    const name=isNew&&LANG==="ru"?r.n.replace("(this page)","(эта страница)").replace("k-NN sparsity","Разреженность k-NN").replace("k-NN density","Плотность k-NN").replace("Ring + uniform EM","EM «кольцо + фон»"):r.n;
+    const name=isNew&&NEWNAMES[LANG]?NEWNAMES[LANG].reduce((s,[a,b])=>s.replace(a,b),r.n):r.n;
     const d=document.createElement("div");d.className="row";d.title=r.note||"";
     d.innerHTML=`<div>${name}${r.note?`<div style="font-size:11.5px;color:var(--faint);line-height:1.3">${r.note}</div>`:""}</div><div class="track"><div class="fill" style="width:${r.f/xm*100}%;background:${col}"></div><div class="bl" style="left:${BASE/xm*100}%"></div></div><div class="num">${num(r.f,3)}</div>`;el.appendChild(d)})}
 document.querySelectorAll("#resSeg button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#resSeg button").forEach(x=>x.classList.toggle("on",x===b));results(b.dataset.v)});
@@ -1368,17 +1572,30 @@ function compareTable(){if(!CMP){const cur=DS;CMP={};for(const d of ["orig","dis
 /* ======================= switches ======================= */
 function setUrl(k,v){try{const u=new URL(location.href);u.searchParams.set(k,v);history.replaceState(null,"",u)}catch(e){}}
 function syncDs(){document.querySelectorAll(".dsSeg button").forEach(b=>b.classList.toggle("on",b.dataset.ds===DS));
-  document.getElementById("dsHero").textContent=T("ds_hero_"+DS);document.getElementById("dsHeroNote").innerHTML=T("ds_note_"+DS,{base:num(BASE,3),desc:DS==="custom"?customDesc(DATASETS.custom.params):""});setUrl("data",DS);if(DS!=="custom"&&$("desBusy"))$("desBusy").textContent="";const sn=$("desSwitchNote");if(sn){sn.innerHTML=DS==="custom"?"":T("des_hint_switch",{ds:T("ds_"+DS+"_short")});sn.style.display=DS==="custom"?"none":""}if(typeof renderDesTable==="function")renderDesTable()}
+  document.getElementById("dsHero").innerHTML=TB("ds_hero_"+DS);setBi(document.getElementById("dsHeroNote"),()=>T("ds_note_"+DS,{base:num(BASE,3),desc:DS==="custom"?customDesc(DATASETS.custom.params):""}));setUrl("data",DS);if(DS!=="custom"&&$("desBusy"))$("desBusy").textContent="";const sn=$("desSwitchNote");if(sn){if(DS==="custom")sn.innerHTML="";else setBi(sn,()=>T("des_hint_switch",{ds:T("ds_"+DS+"_short")}));sn.style.display=DS==="custom"?"none":""}if(typeof renderDesTable==="function")renderDesTable()}
 function redraw(){trap();signal();drawHow();update();drawDes()}
 function defaultMethod(key){const P=key==="custom"?DATASETS.custom.params:null;return key==="orig"?"kd":key==="dist"?"ring":P.red==="chains"?"gcomp":P.red==="ring"?"ring":P.red==="gaussian"?"gu":"kdd"}
 function switchDataset(key,force){if(key===DS&&!force)return;if(key==="custom"&&(!DATASETS.custom||!Object.keys(DES).length)){desRun(!!DATASETS.custom,true);return}desStale=false;useDataset(key);
   state.m=defaultMethod(key);
   state.frac=PR;syncDs();results();problem();renderMethods();renderControls();redraw();setTimeout(()=>{METHODS.forEach(m=>{if(avail(m,DS))runMethod(m.id)});renderMethods()},30)}
 document.querySelectorAll(".dsSeg button").forEach(b=>b.onclick=()=>switchDataset(b.dataset.ds));
-function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll("[data-t]").forEach(el=>el.innerHTML=T(el.dataset.t));
-  document.querySelectorAll(".langSeg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===LANG));document.title=LANG==="ru"?"Лаборатория наложения":"Overlay Clustering Lab"}
-function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem("lang",l)}catch(e){}setUrl("lang",l);applyLang();syncDs();problem();results();renderMethods();renderControls();redraw();if(CMP)compareTable();desUI();renderDesTable()}
-document.querySelectorAll(".langSeg button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const INLINE_T=".ctlgrid [data-t],.seg button[data-t],.btn[data-t],h3[data-t],.metric .k[data-t],.tile .k[data-t],.toolbar b[data-t]";
+function applyLang(){document.documentElement.lang=LANG;document.body.classList.toggle("dual",dual());
+  document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t,f=()=>T(k);
+    if(el.classList.contains("bt"))setBi(el,f,el.dataset.wrap);
+    else if(el.classList.contains("bs"))el.innerHTML=stackHTML(f);
+    else if(!el.closest("nav")&&el.matches(INLINE_T))el.innerHTML=B2(f);
+    else el.innerHTML=f()});
+  document.querySelectorAll(".langSeg").forEach(s=>{const cur=s.dataset.side==="2"?LANG2:LANG;s.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.lang===cur))});
+  document.getElementById("swapBtn").disabled=!dual();document.title=TITLE[LANG]}
+// side 1 = left column (main language), side 2 = right column; picking the language of the other column swaps them
+function setLang(side,l){const o1=LANG,o2=LANG2;
+  if(side===1){if(l===LANG2)LANG2=LANG;LANG=l}else if(l===LANG&&LANG2!=="off"){LANG=LANG2;LANG2=l}else LANG2=l;
+  if(LANG===o1&&LANG2===o2)return;
+  try{localStorage.setItem("lang",LANG);localStorage.setItem("lang2",LANG2)}catch(e){}setUrl("lang",LANG);setUrl("lang2",LANG2);
+  applyLang();syncDs();problem();results();renderMethods();renderControls();redraw();if(CMP)compareTable();desUI();renderDesTable()}
+document.querySelectorAll(".langSeg button").forEach(b=>b.onclick=()=>setLang(+b.closest(".langSeg").dataset.side,b.dataset.lang));
+document.getElementById("swapBtn").onclick=()=>{if(dual())setLang(1,LANG2)};
 document.getElementById("goTsne").onclick=()=>{switchDataset("dist");state.m="tsne";setSpace("tsne");setView("outcome");renderMethods();renderControls();update();location.hash="#lab"};
 document.getElementById("themeBtn").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}redraw()};
 try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -1390,7 +1607,7 @@ let DES={},desTok=0,desTimer=null,desT0=0;
 const $=id=>document.getElementById(id);
 function desUI(){$("v_ng").textContent=intf(CP.ng);$("v_gs").textContent=CP.gs;$("v_nr").textContent=CP.nr;$("v_R").textContent=CP.R;$("v_rs").textContent=CP.rs;$("v_seed").textContent=CP.seed;$("v_rc").textContent=CP.rc;$("s_rc").value=CP.rc;
   $("ctl_rc").style.display=CP.red==="chains"?"":"none";$("chainHint").style.display=isChains(CP)&&CP.shape!=="circle"?"":"none";$("circleHint").style.display=isChains(CP)&&CP.shape==="circle"?"":"none";$("ctl_shape").style.display=isChains(CP)?"":"none";document.querySelectorAll("#shapeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===(CP.shape||"walk")));
-  $("v_c").textContent=`(${CP.cx}, ${CP.cy})`;$("clipRed").checked=!!CP.clip;$("clipLbl").style.display=hasCentre(CP)?"":"none";$("clipHint").style.display=hasCentre(CP)?"":"none";$("l_rs").textContent=T(CP.red==="ring"?"des_rs_ring":"des_rs_gauss");
+  $("v_c").textContent=`(${CP.cx}, ${CP.cy})`;$("clipRed").checked=!!CP.clip;$("clipLbl").style.display=hasCentre(CP)?"":"none";$("clipHint").style.display=hasCentre(CP)?"":"none";$("l_rs").innerHTML=TB(CP.red==="ring"?"des_rs_ring":"des_rs_gauss");
   $("ctl_gs").style.display=CP.green==="gaussian"?"":"none";$("ctl_R").style.display=CP.red==="ring"?"":"none";$("ctl_rs").style.display=hasCentre(CP)?"":"none";$("ctl_c").style.display=hasCentre(CP)?"":"none";
   ["s_ng","s_gs","s_nr","s_R","s_rs","s_seed"].forEach((id,i)=>$(id).value=[CP.ng,CP.gs,CP.nr,CP.R,CP.rs,CP.seed][i]);
   document.querySelectorAll("#gDist button").forEach(b=>b.classList.toggle("on",b.dataset.v===CP.green));document.querySelectorAll("#rDist button").forEach(b=>b.classList.toggle("on",b.dataset.v===CP.red));
@@ -1424,7 +1641,7 @@ function drawDes(){const cv=$("desCanvas");if(!cv)return;const{ctx,w,h}=setupCan
   $("desLegend").innerHTML=(blind?`<span><i style="background:var(--faint)"></i>${T("des_lg_blind")}</span>`:`<span><i style="background:var(--red)"></i>${T("red")}</span><span><i style="background:var(--green)"></i>${T("green")}</span>`)+(!showShape()?"":`${CP.red==="ring"?`<span>◯ ${T("des_lg_ring")}</span>`:CP.red==="gaussian"?`<span>◯ ${T("des_lg_blob")}</span>`:""}${CP.green==="gaussian"?`<span style="color:var(--green)">◌ ${T("des_lg_gblob")}</span>`:""}${hasCentre(CP)?`<span style="color:var(--accent)">✛ ${T("des_lg_c")}</span>`:""}`)}
 document.querySelectorAll("#mapSeg button").forEach(b=>b.onclick=()=>{mapMode=b.dataset.v;document.querySelectorAll("#mapSeg button").forEach(x=>x.classList.toggle("on",x===b));drawDes()});
 function renderDesTable(){if(!$("desTable"))return;const src=DS==="custom"?DES:(CMP&&CMP[DS])||{},rows=METHODS.filter(m=>avail(m,DS));
-  $("desResH").textContent=T("des_res",{ds:T("ds_"+DS+"_short")});
+  $("desResH").innerHTML=B2(()=>T("des_res",{ds:T("ds_"+DS+"_short")}));
   let h=(desStale&&!$("autoRun").checked)?`<tr><td colspan="2" class="hint" style="color:var(--warn)">${T("des_unclassified")}</td></tr>`:"";
   h+=`<tr><th>${T("cmp_m")}</th><th>${T("des_th_f")}</th></tr>`;
   for(const cs of ["unsup","sup"]){const rs=rows.filter(m=>caseOf(m)===cs);
