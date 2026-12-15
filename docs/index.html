@@ -201,6 +201,50 @@ nav.top .langbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
 .dsCard .n{max-width:none;width:100%;text-align:left}
 .sub{margin-bottom:18px}
 .desc+.desc,.desc+.callout{margin-top:14px}
+/* ---- left control panel + figure ---- */
+.split{display:grid;grid-template-columns:clamp(250px,19vw,310px) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>.figure,.split .figrow{margin-top:0}
+.panel{padding:12px 14px;font-size:13px}
+@media(min-width:901px){.panel{position:sticky;top:var(--navh,100px);max-height:calc(100vh - var(--navh,100px) - 12px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
+.panel h3{font-size:13px;margin:12px 0 6px}.panel h3:first-child{margin-top:0}
+.panel .ctl{margin-top:8px}.panel .ctl label{font-size:12.5px;margin-bottom:2px}
+.panel .chk{margin-top:8px;font-size:12.5px;align-items:flex-start}
+.panel .hint{font-size:11.5px;margin-top:4px}
+.panel .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));width:100%}
+.panel .seg button{white-space:normal;line-height:1.2;padding:5px 6px;font-size:12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 -1px -1px 0}
+.panel .metric{padding:8px 10px}.panel .metric .v{font-size:19px}
+.panel #curveBox{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+.panel #controls>.themebtn{margin-top:8px}
+.btngrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.btngrid.three{grid-template-columns:1fr 1fr 1fr}
+.btngrid .btn{padding:6px 8px;font-size:12.5px;line-height:1.25}
+.metrics.one{grid-template-columns:1fr;gap:6px;margin-top:12px}
+.metrics.two{grid-template-columns:1fr 1fr;gap:6px;margin-top:0}
+.figbox{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.figbox>.fig{width:max(320px,min(100% - 276px,calc((100vh - var(--navh,100px) - 120px)/.86)));margin:0;flex:none}
+.figside{flex:1 1 240px;min-width:240px;font-size:13px}
+.legend.col{flex-direction:column;gap:5px;margin-top:10px}
+.legend.col .alt::before{content:"/ "}
+.figsvg{margin:0;width:100%;max-width:min(100%,900px);max-height:calc(100vh - var(--navh,100px) - 140px)}
+.tables{max-width:none;margin-left:0;margin-right:0}
+.top3{margin-top:14px;border-top:1px solid var(--border);padding-top:10px}
+.t3t{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.t3c+.t3c{margin-top:8px}
+.t3h{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin-bottom:3px}
+.t3{display:grid;grid-template-columns:18px 1fr auto;gap:6px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:none;color:var(--text);border-radius:7px;padding:4px 6px;font-size:12.5px;cursor:pointer}
+.t3:hover{border-color:var(--accent)}.t3.on{background:var(--accent-soft)}
+.t3 .t3i{font-weight:700;color:var(--accent)}.t3 b{font-variant-numeric:tabular-nums}
+.t3 .alt{display:block;margin-left:0;font-size:.85em}.t3 .alt::before{content:none}
+.steplist{display:flex;flex-direction:column;gap:4px}
+.stepb{text-align:left;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 9px;font-size:12.5px;cursor:pointer;line-height:1.3}
+.stepb:hover{border-color:var(--accent)}.stepb.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.stepb .alt{display:block;margin-left:0;font-size:.85em;font-weight:400}.stepb .alt::before{content:none}
+.gsnum table{margin-top:8px}.gsnum td{text-align:right}.gsnum td:first-child{text-align:left;color:var(--muted)}
+.gsnum td .alt{display:block;margin-left:0;font-size:.85em}.gsnum td .alt::before{content:none}
+.formbox{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5;min-height:180px}
+.formbox .fh{font-weight:600;margin-bottom:6px}.formbox .fh .alt{font-weight:400}
+.formbox .fm{font-family:ui-serif,Georgia,serif;font-size:14px;padding:2px 0;font-variant-numeric:tabular-nums}
+.formbox .verdict{margin-top:6px;font-weight:600;font-size:12.5px}.verdict.ok{color:var(--good)}.verdict.bad{color:var(--red)}
 footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px solid var(--border)}
 /* ---- layout fixes: option groups wrap inside their card instead of overflowing ---- */
 .dsSeg.big{flex-wrap:wrap;max-width:100%}
@@ -227,9 +271,11 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
   <span class="brand">Overlay Lab</span>
   <a class="l" href="#problem" data-t="nav_problem"></a>
   <a class="l" href="#lab" data-t="nav_lab"></a>
+  <a class="l" href="#graph" data-t="nav_graph"></a>
   <a class="l" href="#trap" data-t="nav_trap"></a>
   <a class="l" href="#signal" data-t="nav_signal"></a>
   <a class="l" href="#distinct" data-t="nav_distinct"></a>
+  <a class="l" href="#chainAnim" data-t="nav_chain"></a>
   <a class="l" href="#results" data-t="nav_results"></a>
   <a class="l" href="#repo" data-t="nav_repo"></a>
   <a class="l" href="#takeaways" data-t="nav_take"></a>
@@ -265,39 +311,39 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
   <div class="sub bt" style="margin-top:26px" data-t="des_sub"></div>
   <div class="swnote" id="desSwitchNote"></div>
 
-  <div class="card figure">
-    <div class="toolbar center"><b style="font-size:14px" data-t="des_map"></b><div class="seg" id="mapSeg"><button data-v="truth" class="on" data-t="mini_truth"></button><button data-v="blind" data-t="mini_blind"></button></div><span class="busy" id="desBusy"></span></div>
-    <div class="plot fig"><canvas id="desCanvas" style="cursor:crosshair"></canvas></div>
-    <div class="legend center" id="desLegend"></div>
-  </div>
-
-  <div class="card ctlgrid designer">
-    <div class="ctlcol">
+  <div class="split">
+    <aside class="card panel">
       <h3 style="color:var(--green)" data-t="des_green"></h3>
       <div class="seg" id="gDist"><button data-v="uniform" class="on" data-t="d_uniform"></button><button data-v="gaussian" data-t="d_gauss"></button><button data-v="chains" data-t="d_chains_g"></button></div>
       <div class="ctl"><label><span data-t="des_n"></span> <b id="v_ng"></b></label><input type="range" id="s_ng" min="200" max="3000" step="25" value="1445"></div>
       <div class="ctl" id="ctl_gs"><label><span data-t="des_gsig"></span> <b id="v_gs"></b></label><input type="range" id="s_gs" min="100" max="900" step="10" value="400"></div>
-      <div class="ctl"><label><span data-t="des_seed"></span> <b id="v_seed"></b></label><input type="range" id="s_seed" min="1" max="200" value="42"></div>
-      <label class="chk"><input type="checkbox" id="autoRun" checked> <span data-t="des_auto"></span></label>
-    </div>
-    <div class="ctlcol">
       <h3 style="color:var(--red)" data-t="des_red"></h3>
       <div class="seg" id="rDist"><button data-v="ring" class="on" data-t="d_ring"></button><button data-v="gaussian" data-t="d_gauss"></button><button data-v="uniform" data-t="d_uniform"></button><button data-v="chains" data-t="d_chains_r"></button></div>
       <div class="ctl"><label><span data-t="des_n"></span> <b id="v_nr"></b></label><input type="range" id="s_nr" min="20" max="800" step="1" value="227"></div>
       <div class="ctl" id="ctl_rc"><label><span data-t="des_rc"></span> <b id="v_rc"></b></label><input type="range" id="s_rc" min="1" max="12" step="1" value="6"></div>
       <div class="ctl" id="ctl_shape"><label><span data-t="des_shape"></span></label><div class="seg" id="shapeSeg"><button data-v="walk" class="on" data-t="d_walk"></button><button data-v="circle" data-t="d_circle"></button></div></div>
+      <div class="hint bs" id="chainHint" data-t="des_chain_h"></div>
+      <div class="hint bs" id="circleHint" data-t="des_circle_h"></div>
       <div class="ctl" id="ctl_R"><label><span data-t="des_R"></span> <b id="v_R"></b></label><input type="range" id="s_R" min="40" max="700" step="5" value="350"></div>
       <div class="ctl" id="ctl_rs"><label><span id="l_rs"></span> <b id="v_rs"></b></label><input type="range" id="s_rs" min="3" max="300" step="1" value="15"></div>
       <div class="ctl" id="ctl_c"><label><span data-t="des_center"></span> <b id="v_c"></b></label><div class="hint bs" data-t="des_click"></div></div>
       <label class="chk" id="clipLbl"><input type="checkbox" id="clipRed"> <span data-t="des_clip"></span></label>
+      <div class="hint bs" id="clipHint" data-t="des_clip_h"></div>
+      <div class="ctl"><label><span data-t="des_seed"></span> <b id="v_seed"></b></label><input type="range" id="s_seed" min="1" max="200" value="42"></div>
+      <label class="chk"><input type="checkbox" id="autoRun" checked> <span data-t="des_auto"></span></label>
+      <div class="btngrid"><button class="btn primary" id="desRun" data-t="des_run"></button><button class="btn" id="desReset" data-t="des_reset"></button><button class="btn" id="desPreset" data-t="des_preset"></button><button class="btn" id="desPreset2" data-t="des_preset2"></button></div>
+    </aside>
+    <div class="card figure">
+      <div class="toolbar"><b style="font-size:14px" data-t="des_map"></b><div class="seg" id="mapSeg"><button data-v="truth" class="on" data-t="mini_truth"></button><button data-v="blind" data-t="mini_blind"></button></div><span class="busy" id="desBusy"></span></div>
+      <div class="figbox">
+        <div class="plot fig"><canvas id="desCanvas" style="cursor:crosshair"></canvas></div>
+        <div class="figside">
+          <div class="legend col" id="desLegend"></div>
+          <div class="top3" data-top3></div>
+        </div>
+      </div>
+      <div class="hint" style="margin-top:10px"><span data-t="des_cli"></span><code id="desCli" class="cli"></code></div>
     </div>
-    <div class="span2">
-      <div class="hint bt" id="chainHint" data-t="des_chain_h"></div>
-      <div class="hint bt" id="circleHint" data-t="des_circle_h"></div>
-      <div class="hint bt" id="clipHint" data-t="des_clip_h"></div>
-    </div>
-    <div class="span2 btnrow"><button class="btn primary" id="desRun" data-t="des_run"></button><button class="btn" id="desReset" data-t="des_reset"></button><button class="btn" id="desPreset" data-t="des_preset"></button><button class="btn" id="desPreset2" data-t="des_preset2"></button></div>
-    <div class="span2 hint"><span data-t="des_cli"></span><code id="desCli" class="cli"></code></div>
   </div>
 
   <div class="grid g2 tables">
@@ -319,51 +365,85 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
   <h2 class="bt" data-t="lab_h"></h2>
   <div class="sub bt" data-t="lab_sub"></div>
   <div class="card methodsCard"><div class="methods" id="methods"></div></div>
-  <div class="card figure">
-    <div class="toolbar center">
-      <div class="seg" id="viewSeg"><button data-v="outcome" class="on" data-t="view_outcome"></button><button data-v="truth" data-t="view_truth"></button><button data-v="score" data-t="view_score"></button></div>
-      <div class="seg" id="spaceSeg"><button data-s="xy" class="on">X–Y</button><button data-s="tsne" data-t="space_tsne" id="tsneBtn"></button></div>
-      <span class="busy" id="busy"></span>
-    </div>
-    <div class="plot fig" id="plotWrap"><canvas id="canvas"></canvas><div class="tip" id="tip"></div></div>
-    <div class="legend center" id="legend"></div>
-  </div>
-  <div class="card ctlgrid" id="controls"></div>
-  <div class="labStats">
-    <div class="metrics">
-      <div class="metric"><div class="k" data-t="m_f1"></div><div class="v" id="mF1">–</div></div>
-      <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="mP">–</div></div>
-      <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="mR">–</div></div>
-      <div class="metric"><div class="k" data-t="m_lift"></div><div class="v lift" id="mLift">–</div></div>
-    </div>
-    <div class="grid g2" style="margin-top:14px;gap:14px">
-      <div class="card">
-        <h3 style="font-size:13px;color:var(--muted)" data-t="cm_h"></h3>
-        <div class="cm" id="cm"></div>
-      </div>
-      <div class="card" id="curveBox">
-        <h3 style="font-size:13px;color:var(--muted)" data-t="curve_h"></h3>
+  <div class="split">
+    <aside class="card panel">
+      <div id="controls"></div>
+      <div id="curveBox">
+        <h3 data-t="curve_h"></h3>
         <svg id="curveSvg" viewBox="0 0 360 170" width="100%" style="cursor:ew-resize;touch-action:none"></svg>
+      </div>
+    </aside>
+    <div class="card figure">
+      <div class="toolbar">
+        <div class="seg" id="viewSeg"><button data-v="outcome" class="on" data-t="view_outcome"></button><button data-v="truth" data-t="view_truth"></button><button data-v="score" data-t="view_score"></button></div>
+        <div class="seg" id="spaceSeg"><button data-s="xy" class="on">X–Y</button><button data-s="tsne" data-t="space_tsne" id="tsneBtn"></button></div>
+        <span class="busy" id="busy"></span>
+      </div>
+      <div class="figbox">
+        <div class="plot fig" id="plotWrap"><canvas id="canvas"></canvas><div class="tip" id="tip"></div></div>
+        <div class="figside">
+          <div class="metrics two">
+            <div class="metric"><div class="k" data-t="m_f1"></div><div class="v" id="mF1">–</div></div>
+            <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="mP">–</div></div>
+            <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="mR">–</div></div>
+            <div class="metric"><div class="k" data-t="m_lift"></div><div class="v lift" id="mLift">–</div></div>
+          </div>
+          <h3 style="font-size:13px;color:var(--muted);margin-top:12px" data-t="cm_h"></h3>
+          <div class="cm" id="cm"></div>
+          <div class="legend col" id="legend"></div>
+          <div class="top3" data-top3></div>
+        </div>
       </div>
     </div>
   </div>
   <div class="desc" id="mDesc"></div>
 </div></section>
 
+<section id="graph"><div class="wrap">
+  <h2 class="bt" data-t="gs_h"></h2>
+  <div class="sub bt" data-t="gs_sub"></div>
+  <div class="split">
+    <aside class="card panel">
+      <h3 data-t="gs_steps"></h3>
+      <div class="steplist" id="gsSteps"></div>
+      <div class="btngrid three"><button class="btn" id="gsPrev" data-t="gs_prev"></button><button class="btn primary" id="gsPlay"></button><button class="btn" id="gsNext" data-t="gs_next"></button></div>
+      <div class="ctl"><label><span data-t="gs_k"></span> <b id="gsKv"></b></label><input type="range" id="gsK" min="1" max="10" value="4"></div>
+      <div class="ctl"><label><span data-t="gs_zoom"></span> <b id="gsZv"></b></label><input type="range" id="gsZ" min="0" max="5" step="0.1" value="0"></div>
+      <label class="chk"><input type="checkbox" id="gsTruth"> <span data-t="gs_truth"></span></label>
+      <div class="hint bs" data-t="gs_zoom_h"></div>
+      <div class="btngrid"><button class="btn" id="gsLoad" data-t="gs_load"></button><button class="btn" id="gsOpen" data-t="gs_open"></button></div>
+    </aside>
+    <div class="card figure">
+      <div class="toolbar"><b style="font-size:14px" id="gsTitle"></b><span class="busy" id="gsInfo"></span></div>
+      <div class="figbox">
+        <div class="plot fig"><canvas id="gsCanvas" style="cursor:grab;touch-action:none"></canvas></div>
+        <div class="figside">
+          <div class="legend col" id="gsLegend"></div>
+          <svg id="gsSvg" viewBox="0 0 360 200" width="100%"></svg>
+          <div class="gsnum" id="gsNum"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="desc" id="gsText"></div>
+</div></section>
+
 <section id="trap"><div class="wrap">
   <h2 class="bt" data-t="trap_h"></h2>
   <div class="sub" id="trapSub"></div>
-  <div class="card figure">
-    <div class="formula center">F1<sub>all red</sub> = 2p / (1 + p) = <b id="bF1">0.2391</b></div>
-    <h3 class="center" data-t="trap_chart_h"></h3>
-    <svg id="trapSvg" class="figsvg" viewBox="0 0 460 250" width="100%"></svg>
-  </div>
-  <div class="card ctlgrid">
-    <div class="ctl" style="margin-top:0"><label><span data-t="trap_slider"></span> <b id="qLbl">100%</b></label><input type="range" id="qSl" min="1" max="100" value="100"></div>
-    <div class="metrics" style="grid-template-columns:repeat(3,1fr);margin-top:0">
-      <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="qP">–</div></div>
-      <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="qR">–</div></div>
-      <div class="metric"><div class="k" data-t="trap_expF1"></div><div class="v" id="qF">–</div></div>
+  <div class="split">
+    <aside class="card panel">
+      <div class="ctl" style="margin-top:0"><label><span data-t="trap_slider"></span> <b id="qLbl">100%</b></label><input type="range" id="qSl" min="1" max="100" value="100"></div>
+      <div class="metrics one">
+        <div class="metric"><div class="k" data-t="m_prec"></div><div class="v" id="qP">–</div></div>
+        <div class="metric"><div class="k" data-t="m_rec"></div><div class="v" id="qR">–</div></div>
+        <div class="metric"><div class="k" data-t="trap_expF1"></div><div class="v" id="qF">–</div></div>
+      </div>
+    </aside>
+    <div class="card figure">
+      <div class="formula">F1<sub>all red</sub> = 2p / (1 + p) = <b id="bF1">0.2391</b></div>
+      <h3 data-t="trap_chart_h"></h3>
+      <svg id="trapSvg" class="figsvg" viewBox="0 0 460 250" width="100%"></svg>
     </div>
   </div>
   <div class="desc bt" data-t="trap_desc"></div>
@@ -373,16 +453,20 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
 <section id="signal"><div class="wrap">
   <h2 class="bt" data-t="sig_h"></h2>
   <div class="sub" id="sigSub"></div>
-  <div class="card ctlgrid one"><div class="ctl" style="margin-top:0"><label>k <b id="kSigLbl">10</b></label><input type="range" id="kSig" min="1" max="40" value="10"></div></div>
-  <div class="figrow">
-    <div class="card figure">
-      <h3 class="center" data-t="hist_h"></h3>
-      <svg id="histSvg" class="figsvg" viewBox="0 0 460 230" width="100%"></svg>
-      <div class="legend center"><span><i style="background:var(--red)"></i><span data-t="red"></span></span><span><i style="background:var(--green)"></i><span data-t="green"></span></span><span id="histNote"></span></div>
-    </div>
-    <div class="card figure">
-      <h3 class="center" data-t="hom_h"></h3>
-      <svg id="homSvg" class="figsvg" viewBox="0 0 460 230" width="100%"></svg>
+  <div class="split">
+    <aside class="card panel">
+      <div class="ctl" style="margin-top:0"><label>k <b id="kSigLbl">10</b></label><input type="range" id="kSig" min="1" max="40" value="10"></div>
+      <div class="legend col"><span><i style="background:var(--red)"></i><span data-t="red"></span></span><span><i style="background:var(--green)"></i><span data-t="green"></span></span><span id="histNote"></span></div>
+    </aside>
+    <div class="figrow">
+      <div class="card figure">
+        <h3 data-t="hist_h"></h3>
+        <svg id="histSvg" class="figsvg" viewBox="0 0 460 230" width="100%"></svg>
+      </div>
+      <div class="card figure">
+        <h3 data-t="hom_h"></h3>
+        <svg id="homSvg" class="figsvg" viewBox="0 0 460 230" width="100%"></svg>
+      </div>
     </div>
   </div>
   <div class="desc" id="sigNote"></div>
@@ -402,6 +486,38 @@ footer{padding:36px 0 56px;color:var(--faint);font-size:13px;border-top:1px soli
   <div class="desc bt" data-t="how_fig_desc"></div>
   <h3 class="subh bt" data-t="chm_h"></h3>
   <div class="how chainMath bt" data-t="chm_body"></div>
+  <h3 class="subh bt" id="chainAnim" data-t="ca_h"></h3>
+  <div class="bt" data-t="ca_sub"></div>
+  <div class="split">
+    <aside class="card panel">
+      <div class="ctl" style="margin-top:0"><label><span data-t="des_shape"></span></label><div class="seg" id="caShape"><button data-v="walk" class="on" data-t="d_walk"></button><button data-v="circle" data-t="d_circle"></button></div></div>
+      <div class="ctl"><label><span data-t="ca_s"></span> <b id="caSv"></b></label><input type="range" id="caS" min="6" max="30" step="1" value="12"></div>
+      <div class="ctl" id="caTauC"><label><span data-t="ca_tau"></span> <b id="caTauv"></b></label><input type="range" id="caTau" min="0" max="1.2" step="0.05" value="0.35"></div>
+      <div class="ctl"><label><span data-t="ca_g"></span> <b id="caGv"></b></label><input type="range" id="caG" min="8" max="60" step="1" value="30"></div>
+      <div class="ctl"><label><span data-t="ca_n"></span> <b id="caNv"></b></label><input type="range" id="caN" min="6" max="60" step="1" value="38"></div>
+      <div class="ctl"><label><span data-t="ca_bg"></span> <b id="caBgv"></b></label><input type="range" id="caBg" min="0" max="40" step="1" value="16"></div>
+      <div class="ctl"><label><span data-t="des_seed"></span> <b id="caSeedv"></b></label><input type="range" id="caSeed" min="1" max="200" step="1" value="7"></div>
+      <div class="ctl"><label><span data-t="ca_speed"></span> <b id="caSpv"></b></label><input type="range" id="caSp" min="1" max="30" step="1" value="3"></div>
+      <div class="ctl"><label><span data-t="gs_zoom"></span> <b id="caZv"></b></label><input type="range" id="caZ" min="0" max="5" step="0.1" value="1.6"></div>
+      <label class="chk"><input type="checkbox" id="caFollow" checked> <span data-t="ca_follow"></span></label>
+      <label class="chk"><input type="checkbox" id="caCand" checked> <span data-t="ca_cand"></span></label>
+      <label class="chk"><input type="checkbox" id="caDisk" checked> <span data-t="ca_disk"></span></label>
+      <div class="btngrid three"><button class="btn primary" id="caPlay"></button><button class="btn" id="caStep" data-t="ca_step"></button><button class="btn" id="caReset" data-t="ca_reset"></button></div>
+    </aside>
+    <div class="card figure">
+      <div class="toolbar"><b style="font-size:14px" data-t="ca_view"></b><span class="busy" id="caStatus"></span></div>
+      <div class="figbox">
+        <div class="plot fig"><canvas id="caCanvas" style="cursor:grab;touch-action:none"></canvas></div>
+        <div class="figside">
+          <div class="formbox" id="caFormula"></div>
+          <h3 style="margin-top:12px" data-t="ca_theta_h"></h3>
+          <svg id="caSvg" viewBox="0 0 360 170" width="100%"></svg>
+          <div class="legend col" id="caLegend"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="desc bt" data-t="ca_note"></div>
   <div class="card figure narrow">
     <h3 class="center" data-t="cmp_h"></h3>
     <table id="cmpTable"><tr><td data-t="computing"></td></tr></table>
@@ -458,7 +574,7 @@ mn_gcomp:"Graph: connected components",ms_gcomp:"Size of the point's connected c
 g_graph:"Graph methods (k-NN graph)",g_gnn:"Graph learning on labelled nodes",p_hops:"propagation steps K",p_alpha:"α: how far labels spread",lg_edges:"graph edges (k-NN)",mn_gdens:"Graph: smoothed density",mn_gspec:"Graph: spectral cut",mn_glp:"Graph: label propagation",mn_sgc:"Graph: SGC (simplified GCN)",ms_gdens:"k-NN density averaged over graph neighbours (GCN propagation).",ms_gspec:"Splits the k-NN graph in two along its weakest links (Fiedler vector).",ms_glp:"Known colours spread along graph edges to unknown nodes; 5-fold CV.",ms_sgc:"Graph-convolved features + logistic regression, a minimal GNN; 5-fold CV.",md_gdens:"<b>Unsupervised graph method.</b> Build the k-NN graph (each point is a node, linked to its k nearest neighbours; edges are symmetric and distance-based only). Each node starts with its k-NN density, then K steps of the GCN message-passing operator H′ = D̃<sup>−½</sup>ÃD̃<sup>−½</sup>H (from <i>ML-MachineLearning-Graphs</i>, graph_learning_basics) average it over the neighbours. One step removes noise: F1 0.64 vs 0.62 for raw density on the distinct data. Many steps blur the ring into the background.",md_gspec:"<b>Unsupervised graph clustering.</b> The second eigenvector of the normalised k-NN graph (Fiedler vector) cuts the graph into two parts with as few edges between them as possible; the smaller part is called red. It is the idea behind spectral and Gromov–Wasserstein graph clustering in <i>ML-MachineLearning-Graphs</i>. Red and green are linked everywhere, so the weakest cut is geometric, not by colour: F1 ≈ 0.19 on the distinct data.",md_glp:"<b>Supervised (semi-supervised) graph method.</b> Label spreading (Zhou et al. 2004): the colours of the training nodes are injected into the k-NN graph and repeatedly passed to neighbours, F ← αSF + (1−α)Y₀, with the same normalised operator S as a GCN. Each node is scored by the share of red that reaches it. 5-fold CV: the colours of the scored nodes are hidden. Original data: 0.41, the same as the notebook's SVM.",md_sgc:"<b>Supervised graph neural network (SGC, Wu et al. 2019).</b> A GCN without the non-linearities: node features (polynomial features of X, Y and the k-NN density) are propagated K times over the graph, H = S<sup>K</sup>X, and a logistic regression is trained on the training nodes (5-fold CV). It is the minimal form of the graph-attention and GCN models in <i>ML-MachineLearning-Graphs</i>. On the original data it ties or beats the notebook's SVM (0.41–0.44, depending on the CV split) and on the ring it is close to the ceiling.",repo_graph:"Graph methods on this page are adapted from <a href=\"https://github.com/D2718281828nis/ML-MachineLearning-Graphs\">ML-MachineLearning-Graphs</a>: the k-NN graph from “Graph from DataFrame”, the message-passing operator from graph_learning_basics, and spectral (GW-style) graph clustering. Its graph also adds “type-based edges” between points of the same Type, and Type is the colour, so those edges leak the answer; they are not used here.",
 case_unsup:"Unsupervised learning",case_sup:"Supervised learning",case_unsup_h:"The method sees only X, Y. The colours are used only to score the result.",case_sup_h:"The method uses the true colours: to train a classifier (scored on held-out points), to choose the red cluster, or, for the Bayes optimum, the generator itself.",g_clf:"Classifiers trained on labels",g_lsel:"Clustering, labels pick the cluster",p_deg:"polynomial degree",p_logc:"log₁₀ C (higher = weaker regularisation)",mn_lr:"Logistic regression",mn_qda:"QDA (Gaussian per colour)",md_lr:"<b>Supervised.</b> Logistic regression on all polynomial features of X, Y up to the chosen degree, with balanced class weights and a little L2 regularisation. Scored by 5-fold cross-validation: every point is predicted by a model that never saw it. Degree 1 is a straight line and degree 2 a disk or ellipse; a ring needs degree 4 (r⁴ terms) to be enclosed from inside and outside. <b>Regularisation matters:</b> the ring is thin, so the coefficients must be large. With scikit-learn's default C = 1 (log₁₀ C = 0) F1 on the distinct data is about 0.07; with C = 10⁴ it is about 0.76, close to the Bayes ceiling.",md_qda:"<b>Supervised.</b> Quadratic discriminant analysis: fit one Gaussian to the red points and one to the green points of the training folds, then use Bayes' rule. It is the textbook supervised method, and exactly right when both colours are Gaussian blobs. It cannot describe a ring or a flat background, so it is not the right model for this data. Scored by 5-fold cross-validation.",ms_base:"Flags every point red. The floor any method must beat.",ms_km:"Two centroids and a straight cut between them. Ignores shape.",ms_gmm:"Two Gaussian blobs fitted by EM; posterior of one of them.",ms_ring:"EM fit of a noisy circle + uniform background. The right model for a ring.",ms_gu:"EM fit of one Gaussian blob + uniform background. The right model for a blob.",ms_fcm:"Soft K-Means: fuzzy membership in two centres.",ms_db:"Density-connected clusters; everything outside the largest one is red.",ms_kdd:"Dense neighbourhood → red. Works when red is concentrated.",ms_kd:"Sparse neighbourhood → red. Best label-free score on the original data.",ms_lnnd:"Sparser than its own neighbours → red (relative k-NN distance).",ms_lof:"Local Outlier Factor: the classic local-density outlier score.",ms_tsnek:"Density measured in the t-SNE map instead of X–Y.",ms_bayes:"Knows the true data generator (shape, parameters). A theoretical limit, not a real method.",ms_lr:"Polynomial logistic regression trained on the colours; 5-fold CV.",ms_qda:"One Gaussian per colour, learned from labels; 5-fold CV.",ms_sup:"Share of red among the k nearest neighbours (leave-one-out).",ms_tsne:"t-SNE map + DBSCAN; the true colours choose which cluster is red.",
 des_sub:"<b>Design your own data.</b> Choose how green and red points are distributed, and <b>click the map to place the centre</b> of the red circle or blob. The whole page follows: the map, the numbers above, the table on the right and the <a href=\"#lab\">interactive lab</a> switch to your custom data, and every classifier reruns. Choosing a method in the lab highlights it here, and clicking a row here opens it in the lab. The generator is the same as <code>make_distinct_dataset.py</code>; the browser uses its own random numbers, so individual points differ from the Python output, but the distributions are identical.",des_map:"Current dataset · click to set the red centre",des_res:"Classification on “{ds}”",des_res_hint:"Default parameters. Highlighted row = method open in the lab. Click a row to open it there.",des_hint_switch:"The page currently shows “{ds}”. Changing any setting or clicking the map switches everything, the lab included, to your custom data.",des_unclassified:"Settings changed. Press “Generate & classify” to update the lab and this table.",des_lg_blind:"unlabelled: what a method sees",
-nav_designer:"Designer",lb_left:"Left column",lb_right:"Right column",lb_off:"one column",lb_swap:"⇄ Swap",ds_custom_short:"Custom",ds_custom_long:"Custom (designer)",
+nav_designer:"Designer",lb_left:"Left column",lb_right:"Right column",lb_off:"one column",lb_swap:"⇄ Swap",nav_graph:"Graph step by step",nav_chain:"Chain growth",top3_h:"Top-3 methods on “{ds}”",top3_unsup:"Unsupervised",top3_sup:"Supervised (labels)",top3_wait:"computing…",gs_h:"How a graph classifies the current dataset, step by step",gs_sub:"This walks through the unsupervised method <b>Graph: connected components</b> (link filter on) on the dataset selected at the top of the page. Each step adds one idea, with the real numbers of this dataset. Drag the map to move it, use the mouse wheel or the zoom slider to look closely, double-click to reset. It works best on the chains example: press “Load the chains example”.",gs_steps:"Steps",gs_prev:"← Back",gs_next:"Next →",gs_play:"▶ Play",gs_pause:"❚❚ Pause",gs_k:"k nearest neighbours",gs_zoom:"Zoom",gs_zoom_h:"Wheel = zoom at the cursor, drag = move, double-click = reset.",gs_truth:"Show the true colours",gs_load:"Load the chains example",gs_open:"Open in the lab →",gs_t1:"1 · Points without colours",gs_t2:"2 · k-NN graph",gs_t3:"3 · Find the chain step s",gs_t4:"4 · Keep only chain-like links",gs_t5:"5 · Connected components = chains",gs_t6:"6 · Which group is red? Score and classify",gs_d1:"The method receives only the {n} positions (X, Y). The colours are hidden; they are used only at the very end, to score the result. Nothing about a single point tells its colour: the information is in how points are connected.",gs_d2:"Each point is linked to its k = {k} nearest neighbours, and links are made symmetric, so the graph has {e} links. Inside a chain the nearest neighbours are the previous and next points, but where chains or random points come close, links jump across. The chart shows the lengths of all links.",gs_d3_ok:"Count all pairs of points by their distance (chart). For random points this count grows smoothly with distance, so it is divided by the circumference 2πr. Chains are drawn with a fixed step, so one distance is unusually frequent: the first strong peak is the chain step, s = {s} px. Links of length s ± 1.5 px are highlighted on the map.",gs_d3_no:"Count all pairs of points by their distance (chart). No distance stands out, so this dataset has no regular chain step: its points do not lie on chains. The method falls back to the plain k-NN graph, and the next steps show why that rarely helps here.",gs_d4:"Keep only the k-NN links whose length is s ± 1.5 px: {kept} of {e} links survive. Then, at every point, a link is joined only to its straightest continuation (turn ≤ 100°), and only when the choice is mutual. Links that cross from one chain to another, or to a random neighbour, are cut (dashed red).",gs_d4_no:"Without a chain step there is nothing to filter: all {e} links of the k-NN graph are kept.",gs_d5:"Links that were joined form chains (union–find over links). There are {nc} chains; the longest has {big} points. Each chain gets its own colour. Grey points are loose: they belong to a chain of fewer than 6 points. The chart counts chains by size.",gs_d5_plain:"Breadth-first search splits the k-NN graph into {nc} connected components; the largest has {big} points. Each component gets its own colour. The chart counts components by size.",gs_d6_long:"Score = size of the point's chain. The graph does not know colour names, so it assumes that red is the minority. Loose points are {loose} of the data: not a minority between 3% and 50%, so the <b>longest chains</b> are called red. Flagging the top {q} points (the red share) gives <b>F1 = {f}</b> (precision {p}, recall {r}).",gs_d6_loose:"Score = size of the point's chain. The graph does not know colour names, so it assumes that red is the minority. Loose points are {loose} of the data, a minority between 3% and 50%, so the majority forms the chains and the <b>loose points</b> are called red. Flagging the top {q} points (the red share) gives <b>F1 = {f}</b> (precision {p}, recall {r}).",gs_d6_plain:"Score = size of the point's component; the largest components are called red. Flagging the top {q} points (the red share) gives <b>F1 = {f}</b> (precision {p}, recall {r}). Without real chains, component size says little about colour.",gs_hist_x:"distance between two points (px)",gs_len_x:"length of a k-NN link (px)",gs_size_x:"chain size (points)",gs_y_pairs:"pairs / 2πr",gs_y_links:"links",gs_y_chains:"chains",gs_lg_pt:"point (colour unknown)",gs_lg_link:"k-NN link",gs_lg_step:"link of length s ± 1.5 px",gs_lg_cut:"cut link",gs_lg_chain:"one colour = one chain",gs_lg_loose:"loose point (chain < 6)",gs_lg_red:"flagged red",gs_lg_green:"kept green",gs_lg_err:"wrong (inside: true colour)",gs_n_pts:"points",gs_n_links:"k-NN links",gs_n_step:"chain step s",gs_n_kept:"links of length s",gs_n_chains:"chains / components",gs_n_loose:"loose points",gs_n_f1:"F1 (red)",gs_none:"none",ca_h:"How a chain grows: random, but every point follows a formula",ca_sub:"A chain is a random object, yet each point is computed by exact formulas. Press ▶ and watch one chain (blue) grow among existing chains (grey). Each tick is one attempt: a random turn ε is drawn, the new point is placed exactly s pixels away, and it is kept only if it is at least g pixels from other chains. The panel on the right shows the real numbers of the current attempt. Rejected candidates are red crosses.",ca_s:"Step s (px)",ca_tau:"Turn spread τ (rad)",ca_g:"Gap g (px)",ca_n:"Points in the chain n",ca_bg:"Other chains",ca_speed:"Speed (attempts / s)",ca_follow:"Camera follows the chain head",ca_cand:"Show rejected candidates",ca_disk:"Show gap discs (radius g)",ca_step:"+1 step",ca_reset:"Restart",ca_view:"Growing chain (zoomed)",ca_theta_h:"Heading θ<sub>k</sub>: a random walk of the angle",ca_theta_x:"point k",ca_note:"<p><b>Why it is stochastic.</b> Only the direction is random: each turn ε<sub>k</sub> ~ N(0, τ²) is made from two uniform numbers u₁, u₂ by the Box–Muller transform, ε = τ·√(−2 ln u₁)·cos(2πu₂). The heading θ<sub>k</sub> therefore performs a random walk (chart), and the chain bends smoothly; with τ = 0 it is a straight line, with large τ it curls.</p><p><b>Why it is exact.</b> The step is fixed: |p<sub>k+1</sub> − p<sub>k</sub>| = s for every k, and every kept point is at least g from other chains. With s &lt; g, the 2 nearest neighbours of a point are always its own neighbours in the chain, so in the k = 2 graph the chains are exactly the connected components. This is the structure the graph method above recovers.</p><p><b>Circle.</b> n points at angles φ<sub>i</sub> = α + 2πi/n on radius r = s / (2 sin(π/n)), so neighbouring points are again exactly s apart. Only the centre c and the rotation α are random; if one point breaks the gap rule, the whole circle is redrawn.</p>",ca_ready:"ready: press ▶ or +1 step",ca_start:"start point",ca_start_rej:"start point rejected: closer than g to another chain",ca_acc:"accepted",ca_rej_gap:"rejected: {d} px < g = {g} px from {who}",ca_rej_box:"rejected: outside the area F",ca_other:"another chain",ca_self:"its own chain",ca_end:"no heading fits after 30 attempts: the chain ends with {n} points",ca_done:"chain complete: {n} points",ca_try:"attempt {a} / {m}",ca_circ_ok:"circle placed: all n points respect the gap",ca_circ_rej:"circle rejected: a point is closer than g to another chain",ca_point:"point {i} of {n}",ca_lg_other:"other chains",ca_lg_cur:"growing chain",ca_lg_fan:"possible next points: circle of radius s, likely directions θ ± 2τ",ca_lg_rej:"rejected candidate",ca_lg_disk:"forbidden zone (closer than g)",ds_custom_short:"Custom",ds_custom_long:"Custom (designer)",
 ds_hero_custom:"Custom dataset from the designer",ds_note_custom:"Generated in your browser: {desc}. Every section below follows this switch.",ds_name_custom:"Dataset: custom ({desc})",
 prob_why_custom:"You chose the distributions, so the best possible rule is known too: see “Bayes optimal” in the lab.",
 stat_note_custom:"If the class means and spreads match (for example, both uniform), global methods have nothing to work with. If red is a compact blob or a ring, density and shape models can find it.",
@@ -594,7 +710,7 @@ mn_gcomp:"Граф: компоненты связности",ms_gcomp:"Разм�
 g_graph:"Методы на графах (граф k-NN)",g_gnn:"Обучение на графе с размеченными узлами",p_hops:"шаги распространения K",p_alpha:"α: как далеко расходятся метки",lg_edges:"рёбра графа (k-NN)",mn_gdens:"Граф: сглаженная плотность",mn_gspec:"Граф: спектральный разрез",mn_glp:"Граф: распространение меток",mn_sgc:"Граф: SGC (упрощённая GCN)",ms_gdens:"Плотность k-NN, усреднённая по соседям в графе (распространение GCN).",ms_gspec:"Делит граф k-NN надвое по самым слабым связям (вектор Фидлера).",ms_glp:"Известные цвета растекаются по рёбрам графа к неизвестным узлам; 5-кратная CV.",ms_sgc:"Признаки после свёртки на графе + логистическая регрессия, минимальная GNN; 5-кратная CV.",md_gdens:"<b>Метод на графе без учителя.</b> Строим граф k-NN (каждая точка — узел, связанный с k ближайшими соседями; рёбра симметричные и только по расстоянию). Каждый узел начинает со своей плотности k-NN, затем K шагов оператора передачи сообщений GCN H′ = D̃<sup>−½</sup>ÃD̃<sup>−½</sup>H (из <i>ML-MachineLearning-Graphs</i>, graph_learning_basics) усредняют её по соседям. Один шаг убирает шум: F1 0,64 против 0,62 у простой плотности на различимых данных. Много шагов размывают кольцо в фон.",md_gspec:"<b>Кластеризация графа без учителя.</b> Второй собственный вектор нормированного графа k-NN (вектор Фидлера) делит граф на две части с минимумом рёбер между ними; меньшая часть считается красной. На этой идее основана спектральная и Громова–Вассерштейна кластеризация графов в <i>ML-MachineLearning-Graphs</i>. Красные и зелёные связаны повсюду, поэтому самый слабый разрез геометрический, а не по цвету: F1 ≈ 0,19 на различимых данных.",md_glp:"<b>Метод на графе с учителем (частичным).</b> Распространение меток (Zhou и др., 2004): цвета обучающих узлов вводятся в граф k-NN и многократно передаются соседям, F ← αSF + (1−α)Y₀, тем же нормированным оператором S, что и в GCN. Узел оценивается долей дошедшего до него красного. 5-кратная CV: цвета оцениваемых узлов скрыты. Исходные данные: 0,41 — как у SVM из ноутбука.",md_sgc:"<b>Графовая нейросеть с учителем (SGC, Wu и др., 2019).</b> GCN без нелинейностей: признаки узлов (полиномиальные признаки X, Y и плотность k-NN) K раз распространяются по графу, H = S<sup>K</sup>X, и на обучающих узлах обучается логистическая регрессия (5-кратная CV). Это минимальная форма моделей GCN и графового внимания из <i>ML-MachineLearning-Graphs</i>. На исходных данных не хуже SVM из ноутбука (0,41–0,44 в зависимости от разбиения CV), на кольце почти потолок.",repo_graph:"Методы на графах на этой странице адаптированы из <a href=\"https://github.com/D2718281828nis/ML-MachineLearning-Graphs\">ML-MachineLearning-Graphs</a>: граф k-NN из «Graph from DataFrame», оператор передачи сообщений из graph_learning_basics и спектральная (в духе GW) кластеризация графа. Там к графу добавляются ещё «рёбра по Type» между точками одного Type, а Type — это и есть цвет, поэтому такие рёбра выдают ответ; здесь они не используются.",
 case_unsup:"Обучение без учителя",case_sup:"Обучение с учителем",case_unsup_h:"Метод видит только X, Y. Цвета используются только для оценки результата.",case_sup_h:"Метод использует истинные цвета: чтобы обучить классификатор (оценка на отложенных точках), чтобы выбрать красный кластер или, как байесовский оптимум, знает сам генератор.",g_clf:"Классификаторы, обученные на метках",g_lsel:"Кластеризация, кластер выбирают метки",p_deg:"степень полинома",p_logc:"log₁₀ C (больше = слабее регуляризация)",mn_lr:"Логистическая регрессия",mn_qda:"QDA (гауссиана на цвет)",md_lr:"<b>С учителем.</b> Логистическая регрессия на всех полиномиальных признаках X, Y до выбранной степени, со сбалансированными весами классов и небольшой L2-регуляризацией. Оценка 5-кратной кросс-валидацией: каждую точку предсказывает модель, которая её не видела. Степень 1 — прямая, степень 2 — круг или эллипс; чтобы охватить кольцо изнутри и снаружи, нужна степень 4 (члены r⁴). <b>Регуляризация важна:</b> кольцо тонкое, поэтому коэффициенты должны быть большими. При C = 1 по умолчанию в scikit-learn (log₁₀ C = 0) F1 на различимых данных около 0,07, при C = 10⁴ — около 0,76, почти байесовский потолок.",md_qda:"<b>С учителем.</b> Квадратичный дискриминантный анализ: по одной гауссиане для красных и для зелёных точек обучающих фолдов, затем правило Байеса. Классический метод обучения с учителем, точный, когда оба цвета — гауссовы облака. Кольцо и равномерный фон он описать не может, поэтому для этих данных модель неверная. Оценка 5-кратной кросс-валидацией.",ms_base:"Все точки — красные. Нижняя планка, которую должен превзойти любой метод.",ms_km:"Два центроида и прямой разрез между ними. Форму не учитывает.",ms_gmm:"Две гауссианы, подобранные EM; вероятность одной из них.",ms_ring:"EM-подгонка зашумлённой окружности и равномерного фона. Верная модель для кольца.",ms_gu:"EM-подгонка одного гауссова облака и фона. Верная модель для облака.",ms_fcm:"Мягкий K-Means: нечёткая принадлежность к двум центрам.",ms_db:"Связные по плотности кластеры; всё вне самого большого — красное.",ms_kdd:"Плотная окрестность → красный. Работает, когда красные сосредоточены.",ms_kd:"Разреженная окрестность → красный. Лучшая оценка без меток на исходных данных.",ms_lnnd:"Разреженнее своих соседей → красный (относительное расстояние k-NN).",ms_lof:"Local Outlier Factor: классическая оценка выбросов по локальной плотности.",ms_tsnek:"Плотность, измеренная на карте t-SNE, а не в X–Y.",ms_bayes:"Знает истинный генератор данных (форму, параметры). Теоретический предел, а не реальный метод.",ms_lr:"Полиномиальная логистическая регрессия, обученная на цветах; 5-кратная CV.",ms_qda:"По одной гауссиане на цвет, обученной по меткам; 5-кратная CV.",ms_sup:"Доля красных среди k ближайших соседей (без самой точки).",ms_tsne:"Карта t-SNE + DBSCAN; какой кластер красный, решают истинные цвета.",
 des_sub:"<b>Создайте свои данные.</b> Выберите, как распределены зелёные и красные точки, и <b>щёлкните по карте, чтобы задать центр</b> красной окружности или облака. Вся страница следует за этим: карта, числа выше, таблица справа и <a href=\"#lab\">интерактивная лаборатория</a> переключаются на ваш датасет, и все классификаторы перезапускаются. Выбор метода в лаборатории подсвечивает его здесь, а щелчок по строке здесь открывает его в лаборатории. Генератор тот же, что и <code>make_distinct_dataset.py</code>; браузер использует свой генератор случайных чисел, поэтому отдельные точки отличаются от результата Python, но распределения те же.",des_map:"Текущий датасет · щёлкните, чтобы задать центр красных",des_res:"Классификация на «{ds}»",des_res_hint:"Параметры по умолчанию. Подсвеченная строка — метод, открытый в лаборатории. Щёлкните строку, чтобы открыть его там.",des_hint_switch:"Сейчас на странице «{ds}». Любое изменение настроек или щелчок по карте переключит всё, включая лабораторию, на ваш датасет.",des_unclassified:"Настройки изменены. Нажмите «Сгенерировать и классифицировать», чтобы обновить лабораторию и эту таблицу.",des_lg_blind:"без меток: так видит метод",
-nav_designer:"Конструктор",lb_left:"Левая колонка",lb_right:"Правая колонка",lb_off:"одна колонка",lb_swap:"⇄ Поменять",ds_custom_short:"Свой",ds_custom_long:"Свой (конструктор)",
+nav_designer:"Конструктор",lb_left:"Левая колонка",lb_right:"Правая колонка",lb_off:"одна колонка",lb_swap:"⇄ Поменять",nav_graph:"Граф по шагам",nav_chain:"Рост цепочки",top3_h:"Топ-3 метода на «{ds}»",top3_unsup:"Без учителя",top3_sup:"С учителем (метки)",top3_wait:"вычисляется…",gs_h:"Как граф классифицирует текущий датасет: шаг за шагом",gs_sub:"Здесь по шагам разобран метод без учителя <b>«Граф: компоненты связности»</b> (фильтр рёбер включён) на датасете, выбранном вверху страницы. Каждый шаг добавляет одну идею с настоящими числами этого датасета. Карту можно тащить мышью, колесо или ползунок масштаба приближают, двойной щелчок сбрасывает вид. Лучше всего на примере с цепочками: нажмите «Загрузить пример с цепочками».",gs_steps:"Шаги",gs_prev:"← Назад",gs_next:"Далее →",gs_play:"▶ Запуск",gs_pause:"❚❚ Пауза",gs_k:"k ближайших соседей",gs_zoom:"Масштаб",gs_zoom_h:"Колесо — масштаб у курсора, перетаскивание — сдвиг, двойной щелчок — сброс.",gs_truth:"Показать настоящие цвета",gs_load:"Загрузить пример с цепочками",gs_open:"Открыть в лаборатории →",gs_t1:"1 · Точки без цветов",gs_t2:"2 · Граф k-NN",gs_t3:"3 · Находим шаг цепочки s",gs_t4:"4 · Оставляем рёбра, похожие на цепочку",gs_t5:"5 · Компоненты связности = цепочки",gs_t6:"6 · Какая группа красная? Оценка и классификация",gs_d1:"Метод получает только {n} положений (X, Y). Цвета скрыты; они используются лишь в самом конце, чтобы оценить результат. По одной точке её цвет не определить: информация в том, как точки связаны.",gs_d2:"Каждая точка соединяется с k = {k} ближайшими соседями, рёбра делаются симметричными, всего в графе {e} рёбер. Внутри цепочки ближайшие соседи — предыдущая и следующая точки, но там, где цепочки или случайные точки сближаются, рёбра перескакивают между ними. На графике — длины всех рёбер.",gs_d3_ok:"Посчитаем все пары точек по расстоянию (график). Для случайных точек это число плавно растёт с расстоянием, поэтому оно делится на длину окружности 2πr. Цепочки строятся с фиксированным шагом, и одно расстояние встречается необычно часто: первый сильный пик — это шаг цепочки, s = {s} px. Рёбра длины s ± 1,5 px выделены на карте.",gs_d3_no:"Посчитаем все пары точек по расстоянию (график). Ни одно расстояние не выделяется, значит у датасета нет регулярного шага: точки не лежат на цепочках. Метод возвращается к обычному графу k-NN, и следующие шаги показывают, почему здесь это мало помогает.",gs_d4:"Оставляем только рёбра k-NN длиной s ± 1,5 px: остаётся {kept} из {e}. Затем в каждой точке ребро соединяется только со своим самым прямым продолжением (поворот ≤ 100°), и только если выбор взаимный. Рёбра, перескакивающие на другую цепочку или к случайному соседу, отрезаются (красный пунктир).",gs_d4_no:"Без шага цепочки фильтровать нечего: остаются все {e} рёбер графа k-NN.",gs_d5:"Соединённые рёбра образуют цепочки (union–find по рёбрам). Найдено {nc} цепочек; самая длинная — {big} точек. У каждой цепочки свой цвет. Серые точки — одиночные: они в цепочке меньше чем из 6 точек. На графике — число цепочек каждого размера.",gs_d5_plain:"Поиск в ширину делит граф k-NN на {nc} компонент связности; самая большая — {big} точек. У каждой компоненты свой цвет. На графике — число компонент каждого размера.",gs_d6_long:"Оценка = размер цепочки точки. Граф не знает названий цветов, поэтому предполагается, что красных меньшинство. Одиночные точки составляют {loose} данных — это не меньшинство от 3% до 50%, поэтому красными называются <b>самые длинные цепочки</b>. Отметив {q} лучших точек (долю красных), получаем <b>F1 = {f}</b> (точность {p}, полнота {r}).",gs_d6_loose:"Оценка = размер цепочки точки. Граф не знает названий цветов, поэтому предполагается, что красных меньшинство. Одиночные точки составляют {loose} данных — меньшинство от 3% до 50%, значит большинство образует цепочки, а красными называются <b>одиночные точки</b>. Отметив {q} лучших точек (долю красных), получаем <b>F1 = {f}</b> (точность {p}, полнота {r}).",gs_d6_plain:"Оценка = размер компоненты точки; самые большие компоненты называются красными. Отметив {q} лучших точек (долю красных), получаем <b>F1 = {f}</b> (точность {p}, полнота {r}). Без настоящих цепочек размер компоненты мало говорит о цвете.",gs_hist_x:"расстояние между двумя точками (px)",gs_len_x:"длина ребра k-NN (px)",gs_size_x:"размер цепочки (точек)",gs_y_pairs:"пары / 2πr",gs_y_links:"рёбра",gs_y_chains:"цепочки",gs_lg_pt:"точка (цвет неизвестен)",gs_lg_link:"ребро k-NN",gs_lg_step:"ребро длины s ± 1,5 px",gs_lg_cut:"отрезанное ребро",gs_lg_chain:"один цвет = одна цепочка",gs_lg_loose:"одиночная точка (цепочка < 6)",gs_lg_red:"отмечена красной",gs_lg_green:"оставлена зелёной",gs_lg_err:"ошибка (внутри — настоящий цвет)",gs_n_pts:"точек",gs_n_links:"рёбер k-NN",gs_n_step:"шаг цепочки s",gs_n_kept:"рёбер длины s",gs_n_chains:"цепочек / компонент",gs_n_loose:"одиночных точек",gs_n_f1:"F1 (красные)",gs_none:"нет",ca_h:"Как растёт цепочка: случайно, но каждая точка — по формуле",ca_sub:"Цепочка — случайный объект, но каждая её точка вычисляется по точным формулам. Нажмите ▶ и смотрите, как одна цепочка (синяя) растёт среди уже готовых (серых). Каждый такт — одна попытка: выбирается случайный поворот ε, новая точка ставится ровно в s пикселях и сохраняется, только если она не ближе g пикселей к другим цепочкам. Справа — настоящие числа текущей попытки. Отклонённые кандидаты — красные крестики.",ca_s:"Шаг s (px)",ca_tau:"Разброс поворота τ (рад)",ca_g:"Зазор g (px)",ca_n:"Точек в цепочке n",ca_bg:"Другие цепочки",ca_speed:"Скорость (попыток / с)",ca_follow:"Камера следует за концом цепочки",ca_cand:"Показывать отклонённых кандидатов",ca_disk:"Показывать зоны зазора (радиус g)",ca_step:"+1 шаг",ca_reset:"Заново",ca_view:"Растущая цепочка (крупно)",ca_theta_h:"Направление θ<sub>k</sub>: случайное блуждание угла",ca_theta_x:"точка k",ca_note:"<p><b>Почему это случайно.</b> Случайно только направление: каждый поворот ε<sub>k</sub> ~ N(0, τ²) получается из двух равномерных чисел u₁, u₂ преобразованием Бокса–Мюллера, ε = τ·√(−2 ln u₁)·cos(2πu₂). Поэтому направление θ<sub>k</sub> совершает случайное блуждание (график), и цепочка плавно изгибается; при τ = 0 это прямая, при большом τ она закручивается.</p><p><b>Почему это точно.</b> Шаг фиксирован: |p<sub>k+1</sub> − p<sub>k</sub>| = s для любого k, и каждая сохранённая точка отстоит от других цепочек не меньше чем на g. При s &lt; g два ближайших соседа точки — всегда её соседи по цепочке, поэтому в графе с k = 2 цепочки в точности совпадают с компонентами связности. Именно эту структуру восстанавливает графовый метод выше.</p><p><b>Окружность.</b> n точек под углами φ<sub>i</sub> = α + 2πi/n на радиусе r = s / (2 sin(π/n)), так что соседние точки снова ровно в s друг от друга. Случайны только центр c и поворот α; если хоть одна точка нарушает зазор, вся окружность строится заново.</p>",ca_ready:"готово: нажмите ▶ или +1 шаг",ca_start:"начальная точка",ca_start_rej:"начальная точка отклонена: ближе g к другой цепочке",ca_acc:"принято",ca_rej_gap:"отклонено: {d} px < g = {g} px до {who}",ca_rej_box:"отклонено: вне области F",ca_other:"другой цепочки",ca_self:"своей же цепочки",ca_end:"за 30 попыток направление не найдено: цепочка заканчивается на {n} точках",ca_done:"цепочка готова: {n} точек",ca_try:"попытка {a} / {m}",ca_circ_ok:"окружность поставлена: все n точек соблюдают зазор",ca_circ_rej:"окружность отклонена: точка ближе g к другой цепочке",ca_point:"точка {i} из {n}",ca_lg_other:"другие цепочки",ca_lg_cur:"растущая цепочка",ca_lg_fan:"возможные следующие точки: окружность радиуса s, вероятные направления θ ± 2τ",ca_lg_rej:"отклонённый кандидат",ca_lg_disk:"запретная зона (ближе g)",ds_custom_short:"Свой",ds_custom_long:"Свой (конструктор)",
 ds_hero_custom:"Свой датасет из конструктора",ds_note_custom:"Сгенерирован в браузере: {desc}. Все разделы ниже следуют этому переключателю.",ds_name_custom:"Датасет: свой ({desc})",
 prob_why_custom:"Распределения выбрали вы, поэтому известно и лучшее возможное правило: см. «Байесовский оптимум» в лаборатории.",
 stat_note_custom:"Если средние и разброс у классов совпадают (например, оба равномерные), глобальным методам не за что зацепиться. Если красные — компактное облако или кольцо, их найдут модели плотности и формы.",
@@ -730,7 +846,7 @@ mn_gcomp:"图：连通分量",ms_gcomp:"点所在 k-NN 图连通链的大小。�
 g_graph:"图方法（k-NN 图）",g_gnn:"在带标签节点上的图学习",p_hops:"传播步数 K",p_alpha:"α：标签扩散的程度",lg_edges:"图的边（k-NN）",mn_gdens:"图：平滑密度",mn_gspec:"图：谱切分",mn_glp:"图：标签传播",mn_sgc:"图：SGC（简化 GCN）",ms_gdens:"在图邻居上取平均的 k-NN 密度（GCN 传播）。",ms_gspec:"沿最弱的连接把 k-NN 图一分为二（Fiedler 向量）。",ms_glp:"已知颜色沿图的边传播到未知节点；5 折交叉验证。",ms_sgc:"图卷积特征 + 逻辑回归，最简形式的 GNN；5 折交叉验证。",md_gdens:"<b>无监督图方法。</b>构建 k-NN 图（每个点是一个节点，与它的 k 个最近邻相连；边是对称的，只基于距离）。每个节点从自己的 k-NN 密度开始，然后用 GCN 消息传递算子 H′ = D̃<sup>−½</sup>ÃD̃<sup>−½</sup>H（来自 <i>ML-MachineLearning-Graphs</i> 的 graph_learning_basics）进行 K 步邻居平均。一步可以去除噪声：在区分数据上 F1 为 0.64，而原始密度为 0.62。步数过多会把圆环模糊到背景中。",md_gspec:"<b>无监督图聚类。</b>归一化 k-NN 图的第二特征向量（Fiedler 向量）把图切成两部分，使两部分之间的边尽可能少；较小的部分被判为红色。这是 <i>ML-MachineLearning-Graphs</i> 中谱聚类和 Gromov–Wasserstein 图聚类背后的思想。红点和绿点处处相连，因此最弱的切分是几何上的，而不是按颜色：在区分数据上 F1 ≈ 0.19。",md_glp:"<b>有监督（半监督）图方法。</b>标签扩散（Zhou 等，2004）：把训练节点的颜色注入 k-NN 图并反复传给邻居，F ← αSF + (1−α)Y₀，其中 S 与 GCN 中的归一化算子相同。每个节点的得分是到达它的红色比例。5 折交叉验证：被评分节点的颜色是隐藏的。原始数据：0.41，与 notebook 中的 SVM 相同。",md_sgc:"<b>有监督图神经网络（SGC，Wu 等，2019）。</b>去掉非线性的 GCN：节点特征（X、Y 的多项式特征和 k-NN 密度）在图上传播 K 次，H = S<sup>K</sup>X，然后在训练节点上训练逻辑回归（5 折交叉验证）。它是 <i>ML-MachineLearning-Graphs</i> 中图注意力和 GCN 模型的最简形式。在原始数据上它与 notebook 的 SVM 持平或更好（0.41–0.44，取决于交叉验证划分），在圆环上接近上限。",repo_graph:"本页的图方法改编自 <a href=\"https://github.com/D2718281828nis/ML-MachineLearning-Graphs\">ML-MachineLearning-Graphs</a>：k-NN 图来自 “Graph from DataFrame”，消息传递算子来自 graph_learning_basics，以及谱（GW 风格）图聚类。它的图还在相同 Type 的点之间添加了“基于类型的边”，而 Type 就是颜色，所以这些边会泄露答案；本页没有使用它们。",
 case_unsup:"无监督学习",case_sup:"有监督学习",case_unsup_h:"方法只看到 X、Y。颜色只用于给结果评分。",case_sup_h:"方法使用真实颜色：用于训练分类器（在留出的点上评分）、选择红色簇，或者（对贝叶斯最优而言）直接使用生成器本身。",g_clf:"用标签训练的分类器",g_lsel:"聚类，由标签选择簇",p_deg:"多项式次数",p_logc:"log₁₀ C（越大 = 正则化越弱）",mn_lr:"逻辑回归",mn_qda:"QDA（每种颜色一个高斯）",md_lr:"<b>有监督。</b>在 X、Y 直到所选次数的全部多项式特征上做逻辑回归，使用平衡的类别权重和少量 L2 正则化。用 5 折交叉验证评分：每个点都由一个从未见过它的模型来预测。1 次是一条直线，2 次是圆盘或椭圆；圆环需要 4 次（r⁴ 项）才能从内外两侧把它包住。<b>正则化很重要：</b>圆环很细，系数必须很大。使用 scikit-learn 默认的 C = 1（log₁₀ C = 0）时，区分数据上的 F1 约为 0.07；C = 10⁴ 时约为 0.76，接近贝叶斯上限。",md_qda:"<b>有监督。</b>二次判别分析：在训练折中对红点拟合一个高斯、对绿点拟合一个高斯，然后使用贝叶斯规则。这是教科书式的有监督方法，当两种颜色都是高斯团时它恰好正确。它无法描述圆环或平坦的背景，因此不是这份数据的正确模型。用 5 折交叉验证评分。",ms_base:"把每个点都标为红色。任何方法都必须超过的下限。",ms_km:"两个质心以及它们之间的一条直线切分。忽略形状。",ms_gmm:"用 EM 拟合两个高斯团；取其中一个的后验。",ms_ring:"用 EM 拟合带噪声的圆 + 均匀背景。圆环的正确模型。",ms_gu:"用 EM 拟合一个高斯团 + 均匀背景。团状分布的正确模型。",ms_fcm:"软 K-Means：对两个中心的模糊隶属度。",ms_db:"密度连通的簇；最大簇之外的一切都是红色。",ms_kdd:"邻域稠密 → 红色。当红色集中时有效。",ms_kd:"邻域稀疏 → 红色。原始数据上最好的无标签得分。",ms_lnnd:"比自己的邻居更稀疏 → 红色（相对 k-NN 距离）。",ms_lof:"局部离群因子：经典的局部密度离群得分。",ms_tsnek:"在 t-SNE 映射中而不是 X–Y 中测量密度。",ms_bayes:"知道真实的数据生成器（形状、参数）。是理论极限，而不是真正的方法。",ms_lr:"在颜色上训练的多项式逻辑回归；5 折交叉验证。",ms_qda:"每种颜色一个高斯，从标签中学习；5 折交叉验证。",ms_sup:"k 个最近邻中红色的比例（留一法）。",ms_tsne:"t-SNE 映射 + DBSCAN；由真实颜色选择哪个簇是红色。",
 des_sub:"<b>设计你自己的数据。</b>选择绿点和红点的分布方式，并<b>点击地图来放置</b>红色圆环或团的<b>中心</b>。整个页面都会跟随：地图、上方的数字、右侧的表格和<a href=\"#lab\">交互实验室</a>都会切换到你的自定义数据，每个分类器都会重新运行。在实验室中选择一种方法会在这里高亮它，点击这里的一行会在实验室中打开它。生成器与 <code>make_distinct_dataset.py</code> 相同；浏览器使用自己的随机数，因此单个点与 Python 输出不同，但分布完全一致。",des_map:"当前数据集 · 点击设置红色中心",des_res:"在“{ds}”上的分类结果",des_res_hint:"默认参数。高亮行 = 实验室中当前打开的方法。点击一行在实验室中打开它。",des_hint_switch:"页面当前显示“{ds}”。修改任何设置或点击地图都会把所有内容（包括实验室）切换到你的自定义数据。",des_unclassified:"设置已更改。按“生成并分类”来更新实验室和此表格。",des_lg_blind:"无标签：方法看到的样子",
-nav_designer:"设计器",lb_left:"左栏",lb_right:"右栏",lb_off:"单栏",lb_swap:"⇄ 交换",ds_custom_short:"自定义",ds_custom_long:"自定义（设计器）",
+nav_designer:"设计器",lb_left:"左栏",lb_right:"右栏",lb_off:"单栏",lb_swap:"⇄ 交换",nav_graph:"图方法分步",nav_chain:"链的生长",top3_h:"“{ds}”上的前三名方法",top3_unsup:"无监督",top3_sup:"有监督（标签）",top3_wait:"计算中…",gs_h:"图如何对当前数据集进行分类：分步讲解",gs_sub:"这里在页面顶部所选的数据集上逐步演示无监督方法<b>“图：连通分量”</b>（开启连接过滤）。每一步加入一个想法，并给出该数据集的真实数字。拖动地图可以移动，用鼠标滚轮或缩放滑块放大细看，双击可以复位。在链示例上效果最好：按“加载链示例”。",gs_steps:"步骤",gs_prev:"← 上一步",gs_next:"下一步 →",gs_play:"▶ 播放",gs_pause:"❚❚ 暂停",gs_k:"k 个最近邻",gs_zoom:"缩放",gs_zoom_h:"滚轮 = 以光标为中心缩放，拖动 = 移动，双击 = 复位。",gs_truth:"显示真实颜色",gs_load:"加载链示例",gs_open:"在实验室中打开 →",gs_t1:"1 · 没有颜色的点",gs_t2:"2 · k-NN 图",gs_t3:"3 · 找到链步长 s",gs_t4:"4 · 只保留像链的连接",gs_t5:"5 · 连通分量 = 链",gs_t6:"6 · 哪一组是红色？评分并分类",gs_d1:"方法只得到 {n} 个位置 (X, Y)。颜色是隐藏的，只在最后用于给结果评分。单个点本身看不出颜色：信息在于点与点如何相连。",gs_d2:"每个点与它的 k = {k} 个最近邻相连，并把连接对称化，因此图中共有 {e} 条连接。在一条链内部，最近邻是前一个和后一个点；但在链与链或随机点彼此靠近的地方，连接会跨过去。图表显示所有连接的长度。",gs_d3_ok:"按距离统计所有点对（图表）。对随机点而言，这个数目随距离平滑增长，所以除以周长 2πr。链是按固定步长画出的，因此某一个距离出现得异常频繁：第一个强峰就是链步长，s = {s} px。地图上高亮了长度为 s ± 1.5 px 的连接。",gs_d3_no:"按距离统计所有点对（图表）。没有任何距离突出，所以此数据集没有规则的链步长：它的点并不位于链上。方法退回到普通 k-NN 图，接下来的步骤会说明为什么这在这里帮助不大。",gs_d4:"只保留长度为 s ± 1.5 px 的 k-NN 连接：{e} 条中保留 {kept} 条。然后在每个点上，一条连接只与它最直的延续相接（转角 ≤ 100°），并且只有在双方互相选择时才相接。跨到另一条链或随机邻居的连接被切断（红色虚线）。",gs_d4_no:"没有链步长就无从过滤：k-NN 图的全部 {e} 条连接都被保留。",gs_d5:"相接的连接构成链（对连接做并查集）。共找到 {nc} 条链；最长的有 {big} 个点。每条链有自己的颜色。灰色点是孤立点：它们所在的链少于 6 个点。图表统计了各种长度的链的数量。",gs_d5_plain:"广度优先搜索把 k-NN 图分成 {nc} 个连通分量；最大的有 {big} 个点。每个分量有自己的颜色。图表统计了各种大小的分量的数量。",gs_d6_long:"得分 = 点所在链的大小。图不知道颜色的名称，所以假设红色是少数类。孤立点占数据的 {loose}：不是 3% 到 50% 之间的少数，因此<b>最长的链</b>被判为红色。标记得分最高的 {q} 个点（红色占比）得到 <b>F1 = {f}</b>（精确率 {p}，召回率 {r}）。",gs_d6_loose:"得分 = 点所在链的大小。图不知道颜色的名称，所以假设红色是少数类。孤立点占数据的 {loose}，是 3% 到 50% 之间的少数，因此多数点构成链，<b>孤立点</b>被判为红色。标记得分最高的 {q} 个点（红色占比）得到 <b>F1 = {f}</b>（精确率 {p}，召回率 {r}）。",gs_d6_plain:"得分 = 点所在分量的大小；最大的分量被判为红色。标记得分最高的 {q} 个点（红色占比）得到 <b>F1 = {f}</b>（精确率 {p}，召回率 {r}）。没有真正的链时，分量大小几乎说明不了颜色。",gs_hist_x:"两点之间的距离（px）",gs_len_x:"k-NN 连接的长度（px）",gs_size_x:"链的大小（点数）",gs_y_pairs:"点对 / 2πr",gs_y_links:"连接",gs_y_chains:"链",gs_lg_pt:"点（颜色未知）",gs_lg_link:"k-NN 连接",gs_lg_step:"长度为 s ± 1.5 px 的连接",gs_lg_cut:"被切断的连接",gs_lg_chain:"一种颜色 = 一条链",gs_lg_loose:"孤立点（链 < 6）",gs_lg_red:"标为红色",gs_lg_green:"保留为绿色",gs_lg_err:"错误（内部：真实颜色）",gs_n_pts:"点数",gs_n_links:"k-NN 连接",gs_n_step:"链步长 s",gs_n_kept:"长度为 s 的连接",gs_n_chains:"链 / 分量",gs_n_loose:"孤立点",gs_n_f1:"F1（红色）",gs_none:"无",ca_h:"链如何生长：随机，但每个点都遵循公式",ca_sub:"链是一个随机对象，但它的每个点都由精确的公式算出。按 ▶，观察一条链（蓝色）在已有的链（灰色）之间生长。每一拍是一次尝试：抽取一个随机转角 ε，新点被放在恰好 s 像素远的地方，只有当它与其他链的距离至少为 g 像素时才被保留。右侧面板显示当前尝试的真实数字。被拒绝的候选点是红色叉号。",ca_s:"步长 s（px）",ca_tau:"转角离散度 τ（弧度）",ca_g:"间隙 g（px）",ca_n:"链中的点数 n",ca_bg:"其他链",ca_speed:"速度（次尝试 / 秒）",ca_follow:"镜头跟随链头",ca_cand:"显示被拒绝的候选点",ca_disk:"显示间隙圆盘（半径 g）",ca_step:"+1 步",ca_reset:"重新开始",ca_view:"生长中的链（放大）",ca_theta_h:"方向 θ<sub>k</sub>：角度的随机游走",ca_theta_x:"点 k",ca_note:"<p><b>为什么是随机的。</b>只有方向是随机的：每个转角 ε<sub>k</sub> ~ N(0, τ²) 由两个均匀随机数 u₁、u₂ 经 Box–Muller 变换得到，ε = τ·√(−2 ln u₁)·cos(2πu₂)。因此方向 θ<sub>k</sub> 做随机游走（图表），链平滑地弯曲；τ = 0 时是直线，τ 很大时会打卷。</p><p><b>为什么是精确的。</b>步长固定：对每个 k 都有 |p<sub>k+1</sub> − p<sub>k</sub>| = s，并且每个保留的点与其他链的距离至少为 g。当 s &lt; g 时，一个点的 2 个最近邻总是它在链上的邻居，因此在 k = 2 的图中，链恰好就是连通分量。上面的图方法恢复的正是这种结构。</p><p><b>圆环。</b>n 个点位于角度 φ<sub>i</sub> = α + 2πi/n、半径 r = s / (2 sin(π/n)) 的圆上，因此相邻点之间同样恰好相距 s。只有中心 c 和旋转角 α 是随机的；只要有一个点违反间隙规则，整个圆就重新抽取。</p>",ca_ready:"就绪：按 ▶ 或 +1 步",ca_start:"起点",ca_start_rej:"起点被拒绝：与另一条链的距离小于 g",ca_acc:"接受",ca_rej_gap:"拒绝：距{who} {d} px < g = {g} px",ca_rej_box:"拒绝：位于区域 F 之外",ca_other:"另一条链",ca_self:"自身的链",ca_end:"30 次尝试后仍没有合适的方向：链在 {n} 个点处结束",ca_done:"链完成：{n} 个点",ca_try:"第 {a} / {m} 次尝试",ca_circ_ok:"圆已放置：所有 n 个点都满足间隙",ca_circ_rej:"圆被拒绝：有一个点与另一条链的距离小于 g",ca_point:"第 {i} / {n} 个点",ca_lg_other:"其他链",ca_lg_cur:"生长中的链",ca_lg_fan:"可能的下一个点：半径为 s 的圆，可能方向 θ ± 2τ",ca_lg_rej:"被拒绝的候选点",ca_lg_disk:"禁区（距离小于 g）",ds_custom_short:"自定义",ds_custom_long:"自定义（设计器）",
 ds_hero_custom:"来自设计器的自定义数据集",ds_note_custom:"在你的浏览器中生成：{desc}。下面的每个部分都会跟随此切换。",ds_name_custom:"数据集：自定义（{desc}）",
 prob_why_custom:"分布是你选择的，因此最佳可能规则也是已知的：见实验室中的“贝叶斯最优”。",
 stat_note_custom:"如果两类的均值和离散程度相同（例如都是均匀分布），全局方法就无从下手。如果红色是紧凑的团或圆环，密度和形状模型就能找到它。",
@@ -1216,7 +1332,7 @@ function gcnOp(nb){const deg=Float64Array.from(nb,s=>s.length+1),ptr=new Int32Ar
   return x=>{const y=new Float64Array(N);for(let i=0;i<N;i++){let a=x[i]*self[i];for(let q=ptr[i];q<ptr[i+1];q++)a+=x[col[q]]*w[q];y[i]=a}return y}}
 function graphComponents(k){const nb=knnGraph(k),lab=new Int32Array(N).fill(-1),size=[];let c=0;
   for(let i=0;i<N;i++){if(lab[i]>=0)continue;const q=[i];lab[i]=c;for(let h=0;h<q.length;h++)for(const j of nb[q[h]])if(lab[j]<0){lab[j]=c;q.push(j)}size.push(q.length);c++}
-  return{score:Float64Array.from(lab,(l,i)=>size[l]-1e-6*dk(i,1)),nc:c,big:Math.max(...size)}}
+  return{score:Float64Array.from(lab,(l,i)=>size[l]-1e-6*dk(i,1)),nc:c,big:Math.max(...size),lab,size}}
 // Link filter for connected components (no labels): 1) find the regular chain step, 2) keep k-NN links of that length and
 // join each link only to its straightest continuation, 3) score a point by the size of its chain. Distances are in px.
 const STEP_TOL=1.5,MAX_TURN=100,LOOSE_SIZE=6,LOOSE_MIN=.03; // loose = in a chain of fewer than LOOSE_SIZE points
@@ -1235,10 +1351,10 @@ function chainComponents(k,step){const nb=knnGraph(k),links=[],inc=Array.from({l
       if(co>bc[a]){bc[a]=co;best[a]=b}if(co>bc[b]){bc[b]=co;best[b]=a}}
     best.forEach((b,a)=>{if(b>a&&best[b]===a)par[find(L[a][0])]=find(L[b][0])})}
   const pts=new Map(),size=new Float64Array(N).fill(1);links.forEach((e,q)=>{const r=find(q);if(!pts.has(r))pts.set(r,new Set());pts.get(r).add(e[0]).add(e[1])});
-  for(const c of pts.values())for(const i of c)size[i]=Math.max(size[i],c.size);
+  const comp=new Int32Array(N).fill(-1);for(const [r,c] of pts)for(const i of c)if(comp[i]<0||c.size>size[i]){size[i]=Math.max(size[i],c.size);comp[i]=r}
   // which group is red? Red is the minority: if loose points are a real minority, the majority forms the chains and red = loose; otherwise red = longest chains
   const loose=size.reduce((a,v)=>a+(v<LOOSE_SIZE),0)/N,looseRed=loose>=LOOSE_MIN&&loose<.5,sg=looseRed?-1:1;
-  return{score:size.map((v,i)=>sg*(v-1e-6*dk(i,1))),nc:pts.size,big:Math.max(...size),links,loose,looseRed}}
+  return{score:size.map((v,i)=>sg*(v-1e-6*dk(i,1))),nc:pts.size,big:Math.max(...size),links,loose,looseRed,comp,size,lroot:links.map((_,q)=>find(q)),csizes:[...pts.values()].map(c=>c.size)}}
 function graphDensity(k,K){const S=gcnOp(knnGraph(k));let s=Float64Array.from({length:N},(_,i)=>-dk(i,k));for(let h=0;h<K;h++)s=S(s);return s}
 function graphSpectral(k){const nb=knnGraph(k),S=gcnOp(nb),u=Float64Array.from(nb,s=>Math.sqrt(s.length+1)),R=rng(5);let un=0;for(const v of u)un+=v*v;un=Math.sqrt(un);for(let i=0;i<N;i++)u[i]/=un;
   let v=Float64Array.from({length:N},()=>R()-.5);
@@ -1573,13 +1689,13 @@ function compareTable(){if(!CMP){const cur=DS;CMP={};for(const d of ["orig","dis
 function setUrl(k,v){try{const u=new URL(location.href);u.searchParams.set(k,v);history.replaceState(null,"",u)}catch(e){}}
 function syncDs(){document.querySelectorAll(".dsSeg button").forEach(b=>b.classList.toggle("on",b.dataset.ds===DS));
   document.getElementById("dsHero").innerHTML=TB("ds_hero_"+DS);setBi(document.getElementById("dsHeroNote"),()=>T("ds_note_"+DS,{base:num(BASE,3),desc:DS==="custom"?customDesc(DATASETS.custom.params):""}));setUrl("data",DS);if(DS!=="custom"&&$("desBusy"))$("desBusy").textContent="";const sn=$("desSwitchNote");if(sn){if(DS==="custom")sn.innerHTML="";else setBi(sn,()=>T("des_hint_switch",{ds:T("ds_"+DS+"_short")}));sn.style.display=DS==="custom"?"none":""}if(typeof renderDesTable==="function")renderDesTable()}
-function redraw(){trap();signal();drawHow();update();drawDes()}
+function redraw(){trap();signal();drawHow();update();drawDes();if(typeof gsRefresh==="function"){gsRefresh();caDraw()}}
 function defaultMethod(key){const P=key==="custom"?DATASETS.custom.params:null;return key==="orig"?"kd":key==="dist"?"ring":P.red==="chains"?"gcomp":P.red==="ring"?"ring":P.red==="gaussian"?"gu":"kdd"}
 function switchDataset(key,force){if(key===DS&&!force)return;if(key==="custom"&&(!DATASETS.custom||!Object.keys(DES).length)){desRun(!!DATASETS.custom,true);return}desStale=false;useDataset(key);
   state.m=defaultMethod(key);
   state.frac=PR;syncDs();results();problem();renderMethods();renderControls();redraw();setTimeout(()=>{METHODS.forEach(m=>{if(avail(m,DS))runMethod(m.id)});renderMethods()},30)}
 document.querySelectorAll(".dsSeg button").forEach(b=>b.onclick=()=>switchDataset(b.dataset.ds));
-const INLINE_T=".ctlgrid [data-t],.seg button[data-t],.btn[data-t],h3[data-t],.metric .k[data-t],.tile .k[data-t],.toolbar b[data-t]";
+const INLINE_T=".panel [data-t],.figside [data-t],.ctlgrid [data-t],.seg button[data-t],.btn[data-t],h3[data-t],.metric .k[data-t],.tile .k[data-t],.toolbar b[data-t]";
 function applyLang(){document.documentElement.lang=LANG;document.body.classList.toggle("dual",dual());
   document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t,f=()=>T(k);
     if(el.classList.contains("bt"))setBi(el,f,el.dataset.wrap);
@@ -1600,7 +1716,7 @@ document.getElementById("goTsne").onclick=()=>{switchDataset("dist");state.m="ts
 document.getElementById("themeBtn").onclick=()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}redraw()};
 try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>redraw());
-let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScatter();drawDes()},120)});
+let rz;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScatter();drawDes();if(typeof gsDraw==="function"){gsDraw();caDraw()}},120)});
 
 /* ======================= designer UI ======================= */
 let DES={},desTok=0,desTimer=null,desT0=0;
@@ -1651,7 +1767,7 @@ function renderDesTable(){if(!$("desTable"))return;const src=DS==="custom"?DES:(
     done.forEach(m=>{const f=src[m.id],hl=best&&m.id===best.id,cur=m.id===state.m;
       h+=`<tr data-m="${m.id}" title="${T("ms_"+m.id)}" class="${cur?"cur":""}" style="cursor:pointer${hl?";color:var(--good);font-weight:650":""}"><td>${cur?"▸ ":""}${mname(m)}</td><td>${f3(f)}</td></tr>`});
     pend.forEach(m=>h+=`<tr data-m="${m.id}" title="${T("ms_"+m.id)}" class="${m.id===state.m?"cur":""}" style="cursor:pointer"><td>${mname(m)}</td><td style="color:var(--faint)">…</td></tr>`)}
-  const tb=$("desTable");tb.innerHTML=h;tb.querySelectorAll("tr[data-m]").forEach(tr=>tr.onclick=()=>selectInLab(tr.dataset.m))}
+  const tb=$("desTable");tb.innerHTML=h;tb.querySelectorAll("tr[data-m]").forEach(tr=>tr.onclick=()=>selectInLab(tr.dataset.m));renderTop3()}
 function selectInLab(mid){state.m=mid;const m=METHODS.find(x=>x.id===mid);if(m.type==="score")state.frac=PR;renderMethods();renderControls();update();location.hash="#lab"}
 function openCustom(){if(DS!=="custom")switchDataset("custom",true);location.hash="#lab"}
 let pendingMethod=null;
@@ -1697,6 +1813,211 @@ const dsLabel=k=>T("ds_"+k+"_short");
   if(!had&&!r.pending){const ms=Math.round(performance.now()-t0);if(ms>=5)calc.log(T("calc_run",{m:mname(METHODS.find(x=>x.id===id)),ds:dsLabel(DS),ms}))}return r}}
 {const _prog=onEmbProgress;onEmbProgress=function(D,perp){const L=D.embLive&&D.embLive[perp];if(L){if(!D._t0)D._t0=performance.now();calc.status(T("tsne_wait",{i:L.it,n:TSNE_ITERS}),L.it/TSNE_ITERS)}return _prog(D,perp)}}
 {const _done=onEmbDone;onEmbDone=function(D){calc.log(T("calc_tsne",{ms:D._t0?Math.round(performance.now()-D._t0):"–"}));D._t0=null;return _done(D)}}
+
+/* ======================= top-3 legend ======================= */
+function renderTop3(){const els=document.querySelectorAll("[data-top3]");if(!els.length)return;
+  const src=DS==="custom"?DES:(CMP&&CMP[DS])||{},rows=METHODS.filter(m=>avail(m,DS)&&m.id!=="base"&&m.id!=="bayes"&&isFinite(src[m.id]));
+  const blk=cs=>{const r=rows.filter(m=>caseOf(m)===cs).sort((a,b)=>src[b.id]-src[a.id]).slice(0,3);
+    return `<div class="t3c"><div class="t3h">${TB(cs==="unsup"?"top3_unsup":"top3_sup")}</div>`+(r.length?r.map((m,i)=>`<button class="t3" data-m="${m.id}"><span class="t3i">${i+1}</span><span class="t3n">${B2(()=>mname(m))}</span><b>${f3(src[m.id])}</b></button>`).join(""):`<div class="hint">${T("top3_wait")}</div>`)+`</div>`};
+  const h=`<div class="t3t">${B2(()=>T("top3_h",{ds:T("ds_"+DS+"_short")}))}</div>${blk("unsup")}${blk("sup")}`;
+  els.forEach(el=>{el.innerHTML=h;el.querySelectorAll(".t3").forEach(b=>{b.classList.toggle("on",b.dataset.m===state.m);b.onclick=()=>selectInLab(b.dataset.m)})})}
+
+/* ======================= zoomable canvas (wheel = zoom at cursor, drag = pan, double-click = reset) ======================= */
+function zoomView(cv,o){const V={z:1,cx:null,cy:null,last:null};
+  V.map=(w,h)=>{const[a,b,c,d]=o.bounds();if(V.cx===null||!isFinite(V.cx)){V.cx=(a+c)/2;V.cy=(b+d)/2}const s=Math.min((w-28)/(c-a),(h-28)/(d-b))*V.z;
+    const m={sc:s,w,h,px:x=>w/2+(x-V.cx)*s,py:y=>h/2-(y-V.cy)*s,inv:(X,Y)=>[V.cx+(X-w/2)/s,V.cy-(Y-h/2)/s]};V.last=m;return m};
+  V.setZ=(z,X,Y)=>{z=Math.max(1,Math.min(64,z));const m=V.last;if(m&&X!=null){const[wx,wy]=m.inv(X,Y),s2=m.sc*z/V.z;V.cx=wx-(X-m.w/2)/s2;V.cy=wy+(Y-m.h/2)/s2}V.z=z;if(o.onZoom)o.onZoom(z);o.draw()};
+  V.reset=()=>{V.z=1;V.cx=null;if(o.onZoom)o.onZoom(1)};
+  cv.addEventListener("wheel",e=>{e.preventDefault();const b=cv.getBoundingClientRect();V.setZ(V.z*Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+  let drag=null;cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing"});
+  cv.addEventListener("pointermove",e=>{if(!drag||!V.last)return;V.cx-=(e.clientX-drag[0])/V.last.sc;V.cy+=(e.clientY-drag[1])/V.last.sc;drag=[e.clientX,e.clientY];if(o.onPan)o.onPan();o.draw()});
+  const up=()=>{drag=null;cv.style.cursor="grab"};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("dblclick",()=>{V.reset();o.draw()});
+  return V}
+// small SVG chart: bars [[x0,x1,y,colour]] and/or a line [[x,y]], vertical marks [{x,label,colour}]
+function miniChart(svg,o){svg.innerHTML="";const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,L=40,Rr=10,Tp=12,B=32,y0=o.ymin||0,
+    X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*(W-L-Rr),Y=y=>H-B-(y-y0)/((o.ymax-y0)||1)*(H-Tp-B),fy=v=>Math.abs(o.ymax)>=10?Math.round(v):num(v,Math.abs(o.ymax)>=1?1:2);
+  for(let g=0;g<=4;g++){const v=y0+(o.ymax-y0)*g/4;svg.appendChild(svgEl("line",{x1:L,x2:W-Rr,y1:Y(v),y2:Y(v),class:"ax"}));const t=svgEl("text",{x:L-5,y:Y(v)+4,"text-anchor":"end"});t.textContent=fy(v);svg.appendChild(t)}
+  for(let g=0;g<=4;g++){const v=o.xmin+(o.xmax-o.xmin)*g/4,t=svgEl("text",{x:X(v),y:H-B+14,"text-anchor":"middle"});t.textContent=o.xfmt?o.xfmt(v):Math.round(v);svg.appendChild(t)}
+  (o.bars||[]).forEach(([a,b,y,c])=>svg.appendChild(svgEl("rect",{x:X(a),y:Y(Math.max(y,y0)),width:Math.max(.8,X(b)-X(a)-.6),height:Math.max(0,Y(y0)-Y(Math.max(y,y0))),fill:c})));
+  if(o.line&&o.line.length)svg.appendChild(svgEl("polyline",{points:o.line.map(([x,y])=>X(x)+","+Y(y)).join(" "),fill:"none",stroke:o.lc||css("--accent"),"stroke-width":1.8}));
+  (o.marks||[]).forEach(mk=>{svg.appendChild(svgEl("line",{x1:X(mk.x),x2:X(mk.x),y1:Tp,y2:H-B,stroke:mk.c||css("--text"),"stroke-dasharray":"4 3",opacity:.7}));const t=svgEl("text",{x:X(mk.x)+4,y:Tp+10});t.textContent=mk.label;t.style.fill=mk.c||"";svg.appendChild(t)});
+  if(o.xlabel){const t=svgEl("text",{x:(L+W-Rr)/2,y:H-2,"text-anchor":"middle"});t.textContent=o.xlabel;svg.appendChild(t)}
+  if(o.ylabel){const t=svgEl("text",{x:L+4,y:Tp-2});t.textContent=o.ylabel;svg.appendChild(t)}}
+const hueOf=c=>`hsl(${Math.round((c*137.508)%360)} 68% 46%)`;
+
+/* ======================= graph classification, step by step ======================= */
+const GS={step:1,timer:null,V:null,NSTEP:6};
+function gsData(){const D=DATASETS[DS],k=+$("gsK").value;D._gs=D._gs||{};if(D._gs[k])return D._gs[k];
+  const nb=knnGraph(k),edges=[];for(let i=0;i<N;i++)for(const j of nb[i])if(j>i)edges.push([i,j]);
+  if(!D._ph){const B=.5,h=new Float64Array(90);for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const q=(RX[i]-RX[j])**2+(RY[i]-RY[j])**2;if(q<2025)h[Math.floor(Math.sqrt(q)/B)]++}D._ph=h}
+  const st=chainStep(),d={k,edges,st,plain:!st};
+  if(st){const r=chainComponents(k,st);Object.assign(d,{score:r.score,comp:r.comp,psize:r.size,csizes:r.csizes,links:r.links,lroot:r.lroot,nc:r.nc,big:r.big,loose:r.loose,looseRed:r.looseRed})}
+  else{const r=graphComponents(k);Object.assign(d,{score:r.score,comp:r.lab,psize:Float64Array.from(r.lab,l=>r.size[l]),csizes:r.size,nc:r.nc,big:r.big})}
+  const o=Array.from({length:N},(_,i)=>i).sort((a,b)=>d.score[b]-d.score[a]),pred=new Uint8Array(N);for(let t=0;t<NR;t++)pred[o[t]]=1;d.pred=pred;d.conf=confusion(pred);
+  return D._gs[k]=d}
+function gsDraw(){const cv=$("gsCanvas");if(!cv||!GS.V||cv.parentElement.clientWidth<40)return;const{ctx,w,h}=setupCanvas(cv,.86),d=gsData(),m=GS.V.map(w,h),PX=m.px,PY=m.py,s=GS.step,showT=$("gsTruth").checked;
+  const pr=Math.min(6,1.6+.45*GS.V.z),lw=Math.min(2.6,.7+.2*GS.V.z),tol=1.5,len=(i,j)=>Math.hypot(RX[i]-RX[j],RY[i]-RY[j]);
+  const line=(i,j,c,a,dash)=>{ctx.strokeStyle=c;ctx.globalAlpha=a;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(PX(RX[i]),PY(RY[i]));ctx.lineTo(PX(RX[j]),PY(RY[j]));ctx.stroke()};
+  ctx.lineWidth=lw;const fa=css("--faint"),ac=css("--accent"),er=css("--err");
+  if(s===2)d.edges.forEach(([i,j])=>line(i,j,fa,.55));
+  if(s===3)d.edges.forEach(([i,j])=>{const ok=d.st&&Math.abs(len(i,j)-d.st)<=tol;line(i,j,ok?ac:fa,ok?.95:.3)});
+  if(s===4){if(d.plain)d.edges.forEach(([i,j])=>line(i,j,ac,.8));else{const keep=new Set(d.links.map(([i,j])=>i*N+j));d.edges.forEach(([i,j])=>{if(!keep.has(i*N+j))line(i,j,css("--red"),.45,[3,3])});d.links.forEach(([i,j])=>line(i,j,ac,.95))}}
+  if(s>=5){if(d.plain)d.edges.forEach(([i,j])=>line(i,j,hueOf(d.comp[i]),s===5?.85:.3));else d.links.forEach(([i,j],q)=>line(i,j,hueOf(d.lroot[q]),s===5?.95:.3))}
+  ctx.setLineDash([]);ctx.globalAlpha=1;
+  const trueC=i=>Y[i]?css("--red"):css("--green");
+  for(let i=0;i<N;i++){let c;
+    if(s<=4)c=showT?trueC(i):css("--muted");
+    else if(s===5)c=!d.plain&&d.psize[i]<LOOSE_SIZE?fa:hueOf(d.comp[i]);
+    else c=d.pred[i]?css("--red"):css("--green");
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(PX(RX[i]),PY(RY[i]),pr,0,7);ctx.fill();
+    if(s===6&&d.pred[i]!==Y[i]){ctx.strokeStyle=er;ctx.lineWidth=1.6;const x=PX(RX[i]),y=PY(RY[i]),r=pr+3.5;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.stroke();ctx.lineWidth=lw}
+    else if(s===5&&showT){ctx.strokeStyle=trueC(i);ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(PX(RX[i]),PY(RY[i]),pr+2,0,7);ctx.stroke();ctx.lineWidth=lw}}
+  $("gsZv").textContent=num(GS.V.z,1)+"×";$("gsZ").value=Math.log2(GS.V.z)}
+function gsPanel(){const d=gsData(),s=GS.step;
+  $("gsKv").textContent=d.k;$("gsTitle").innerHTML=TB("gs_t"+s);
+  $("gsSteps").innerHTML=Array.from({length:GS.NSTEP},(_,i)=>`<button class="stepb${i+1===s?" on":""}" data-s="${i+1}">${TB("gs_t"+(i+1))}</button>`).join("");
+  $("gsSteps").querySelectorAll("button").forEach(b=>b.onclick=()=>{gsStop();gsGo(+b.dataset.s)});
+  $("gsPlay").innerHTML=TB(GS.timer?"gs_pause":"gs_play");
+  const sw=(c,lab,shape)=>`<span>${shape==="line"?`<i style="background:${c};border-radius:0;height:3px;width:16px"></i>`:shape==="dash"?`<i style="background:none;border-top:2px dashed ${c};border-radius:0;height:0;width:16px"></i>`:`<i style="background:${c}"></i>`}${TB(lab)}</span>`;
+  const lg=[];if(s<=4)lg.push($("gsTruth").checked?sw("var(--red)","red")+sw("var(--green)","green"):sw("var(--muted)","gs_lg_pt"));
+  if(s===2)lg.push(sw("var(--faint)","gs_lg_link","line"));if(s===3)lg.push(sw("var(--faint)","gs_lg_link","line"),sw("var(--accent)","gs_lg_step","line"));
+  if(s===4)lg.push(sw("var(--accent)",d.plain?"gs_lg_link":"gs_lg_step","line"),d.plain?"":sw("var(--red)","gs_lg_cut","dash"));
+  if(s===5)lg.push(`<span><i style="background:conic-gradient(#d33,#e90,#3a3,#39d,#93d,#d33)"></i>${TB("gs_lg_chain")}</span>`,d.plain?"":sw("var(--faint)","gs_lg_loose"));
+  if(s===6)lg.push(sw("var(--red)","gs_lg_red"),sw("var(--green)","gs_lg_green"),`<span><span class="dia"></span>${TB("gs_lg_err")}</span>`);
+  $("gsLegend").innerHTML=lg.join("");
+  // chart for the step
+  const svg=$("gsSvg");svg.style.display=s===1?"none":"";
+  if(s===2||(s===4&&d.plain)){const L=d.edges.map(([i,j])=>Math.hypot(RX[i]-RX[j],RY[i]-RY[j])).sort((a,b)=>a-b),hi=Math.max(5,Math.ceil(L[Math.floor(L.length*.98)]||5)),B=Math.max(.5,hi/60),c=new Float64Array(Math.ceil(hi/B)+1);
+    L.forEach(v=>{if(v<=hi)c[Math.floor(v/B)]++});miniChart(svg,{xmin:0,xmax:hi,ymax:Math.max(...c)*1.08||1,bars:[...c].map((v,q)=>[q*B,(q+1)*B,v,css("--faint")]),xlabel:T("gs_len_x"),ylabel:T("gs_y_links")})}
+  else if(s===3||s===4){const h=DATASETS[DS]._ph,Bw=.5,line=[];for(let q=4;q<90;q++){const r=(q+.5)*Bw;line.push([r,h[q]/(2*Math.PI*r)])}
+    miniChart(svg,{xmin:0,xmax:45,ymax:Math.max(...line.map(p=>p[1]))*1.1||1,line,marks:d.st?[{x:d.st,label:"s = "+num(d.st,1)+" px",c:css("--accent")}]:[],xlabel:T("gs_hist_x"),ylabel:T("gs_y_pairs")})}
+  else{const cs=d.csizes,mx=Math.min(Math.max(...cs),120),cnt=new Float64Array(mx+1);cs.forEach(v=>cnt[Math.min(v,mx)]++);
+    const red=v=>s===6&&!d.plain&&(d.looseRed?v<LOOSE_SIZE:v>=LOOSE_SIZE&&d.pred.some((p,i)=>p&&d.psize[i]===v));
+    miniChart(svg,{xmin:0,xmax:mx+1,ymax:Math.max(...cnt)*1.08||1,bars:[...cnt].map((v,q)=>[q,q+1,v,red(q)?css("--red"):s===6?css("--green"):css("--accent")]).filter(b=>b[2]>0),
+      marks:d.plain?[]:[{x:LOOSE_SIZE,label:"6",c:css("--muted")}],xlabel:T("gs_size_x"),ylabel:T("gs_y_chains")})}
+  // numbers
+  const row=(k,v)=>`<tr><td>${TB(k)}</td><td>${v}</td></tr>`;
+  $("gsNum").innerHTML=`<table class="compact">${row("gs_n_pts",intf(N))+row("gs_n_links",intf(d.edges.length))+row("gs_n_step",d.st?num(d.st,1)+" px":T("gs_none"))+(d.plain?"":row("gs_n_kept",intf(d.links.length)))+row("gs_n_chains",intf(d.nc))+(d.plain?"":row("gs_n_loose",pct(d.loose)))+row("gs_n_f1",`<b>${f3(d.conf.f)}</b>`)}</table>`;
+  setBi($("gsText"),()=>{const v={n:intf(N),k:d.k,e:intf(d.edges.length),s:d.st?num(d.st,1):"",kept:d.links?intf(d.links.length):"",nc:intf(d.nc),big:intf(d.big),loose:pct(d.loose||0),q:intf(NR),f:f3(d.conf.f),p:f3(d.conf.p),r:f3(d.conf.r)};
+    const key=s===1?"gs_d1":s===2?"gs_d2":s===3?(d.plain?"gs_d3_no":"gs_d3_ok"):s===4?(d.plain?"gs_d4_no":"gs_d4"):s===5?(d.plain?"gs_d5_plain":"gs_d5"):(d.plain?"gs_d6_plain":d.looseRed?"gs_d6_loose":"gs_d6_long");
+    return `<p><b>${T("gs_t"+s)}</b></p><p>${T(key,v)}</p>`})}
+function gsRefresh(){if(!$("gsCanvas"))return;gsPanel();gsDraw()}
+function gsGo(s){GS.step=Math.max(1,Math.min(GS.NSTEP,s));gsRefresh()}
+function gsStop(){if(GS.timer){clearInterval(GS.timer);GS.timer=null;$("gsPlay").innerHTML=TB("gs_play")}}
+{GS.V=zoomView($("gsCanvas"),{bounds:()=>[xmin,ymin,xmax,ymax],draw:()=>gsDraw()});
+  $("gsK").oninput=()=>gsRefresh();$("gsTruth").onchange=()=>gsRefresh();
+  $("gsZ").oninput=e=>GS.V.setZ(2**+e.target.value);
+  $("gsPrev").onclick=()=>{gsStop();gsGo(GS.step-1)};$("gsNext").onclick=()=>{gsStop();gsGo(GS.step+1)};
+  $("gsPlay").onclick=()=>{if(GS.timer){gsStop();return}if(GS.step>=GS.NSTEP)GS.step=0;gsGo(GS.step+1);GS.timer=setInterval(()=>{if(GS.step>=GS.NSTEP){gsStop();return}gsGo(GS.step+1)},3500);$("gsPlay").innerHTML=TB("gs_pause")};
+  $("gsLoad").onclick=()=>{CP={...DEF_P,green:"chains",red:"chains",rc:6,shape:"walk"};pendingMethod="gcomp";desUI();makeCustom();desStale=true;drawDes();desRun(true,true);GS.V.reset()};
+  $("gsOpen").onclick=()=>{state.params.gcomp.k=+$("gsK").value;state.params.gcomp.filt=1;selectInLab("gcomp")}}
+
+/* ======================= chain growth animation ======================= */
+const CA={V:null,timer:null,P:null},CAW=600,CAM=20;
+const caIn=(x,y)=>x>=CAM&&x<=CAW-CAM&&y>=CAM&&y<=CAW-CAM;
+function caRead(){return{shape:document.querySelector("#caShape .on").dataset.v,s:+$("caS").value,tau:+$("caTau").value,g:+$("caG").value,n:+$("caN").value,bg:+$("caBg").value,seed:+$("caSeed").value}}
+function caNear(x,y,own){let bd=Infinity,bw=null,bp=null;for(const p of CA.oth){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;bw="other";bp=p}}
+  if(own)for(let i=0;i<own.length-3;i++){const p=own[i],d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;bw="self";bp=p}}return{d:bd,who:bw,p:bp}}
+function caGrowInstant(len){const P=CA.P,R=CA.R;
+  if(P.shape==="circle"){const r=P.s/(2*Math.sin(Math.PI/len)),room=CAW-2*CAM-2*r;if(room<0)return null;
+    for(let t=0;t<60;t++){const c=[CAM+r+R()*room,CAM+r+R()*room],a=2*Math.PI*R(),pts=[];let ok=true;
+      for(let i=0;i<len&&ok;i++){const f=a+2*Math.PI*i/len,x=c[0]+r*Math.cos(f),y=c[1]+r*Math.sin(f);if(!caIn(x,y)||caNear(x,y).d<P.g)ok=false;else pts.push([x,y])}if(ok)return pts}return null}
+  let p=null;for(let t=0;t<100&&!p;t++){const q=[CAM+R()*(CAW-2*CAM),CAM+R()*(CAW-2*CAM)];if(caNear(q[0],q[1]).d>=P.g)p=q}if(!p)return null;
+  const pts=[p];let th=2*Math.PI*R();
+  while(pts.length<len){let q=null;for(let a=0;a<30&&!q;a++){const t2=th+P.tau*CA.nrm().z,l=pts[pts.length-1],c=[l[0]+P.s*Math.cos(t2),l[1]+P.s*Math.sin(t2)];if(caIn(c[0],c[1])&&caNear(c[0],c[1],pts).d>=P.g){q=c;th=t2}}if(!q)break;pts.push(q)}
+  return pts}
+// the seed picks a layout in which the demonstrated chain can reach n points (a real chain may also stop early: see "+1 step" after a dead end)
+function caReset(){caStop();let sub=0;for(;sub<25;sub++){caBuild(sub);let t=0;while(!CA.done&&t++<4000)caTick();if(CA.fin==="done")break}caBuild(sub<25?sub:0);caDraw()}
+function caBuild(sub){const P=CA.P=caRead(),R=CA.R=rng(P.seed*7919+11+sub*977);
+  CA.nrm=()=>{let u1=0;while(!u1)u1=R();const u2=R();return{z:Math.sqrt(-2*Math.log(u1))*Math.cos(2*Math.PI*u2),u1,u2}};
+  CA.oth=[];CA.ocid=[];let cid=0,fails=0;
+  while(cid<P.bg&&fails<P.bg*30+30){const len=P.shape==="circle"?12+Math.floor(R()*9):12+Math.floor(R()*9),pts=caGrowInstant(len);if(pts&&pts.length>=Math.min(len,8)){pts.forEach(p=>{CA.oth.push(p);CA.ocid.push(cid)});cid++}else fails++}
+  Object.assign(CA,{cur:[],th:[],cand:[],ev:{t:"ready"},done:false,att:0,circ:null,fin:null});
+  $("caTauC").style.display=P.shape==="circle"?"none":"";
+  [["caSv",P.s],["caTauv",num(P.tau,2)],["caGv",P.g],["caNv",P.n],["caBgv",P.bg],["caSeedv",P.seed]].forEach(([id,v])=>$(id).textContent=v)}
+function caTick(){if(CA.done)return;const P=CA.P,R=CA.R;
+  if(P.shape==="circle"){const n=P.n,r=P.s/(2*Math.sin(Math.PI/n)),room=CAW-2*CAM-2*r;
+    if(!CA.circ){if(room<0){CA.done=true;CA.fin="end";CA.ev={t:"end"};return}CA.att++;const c=[CAM+r+R()*room,CAM+r+R()*room],a=2*Math.PI*R(),pts=[];let bad=null;
+      for(let i=0;i<n;i++){const f=a+2*Math.PI*i/n,x=c[0]+r*Math.cos(f),y=c[1]+r*Math.sin(f),nb=caNear(x,y);if(!bad&&(!caIn(x,y)||nb.d<P.g))bad={x,y,nb,i};pts.push([x,y])}
+      if(bad){CA.cand.push({c:[bad.x,bad.y],b:bad.nb.p,ring:{c,r}});CA.ev={t:"crej",c,a,r,bad,att:CA.att};if(CA.att>=600){CA.done=true;CA.fin="end"}}
+      else{CA.circ={c,a,r,pts};CA.ev={t:"cok",c,a,r,att:CA.att}}return}
+    const i=CA.cur.length,f=CA.circ.a+2*Math.PI*i/n,p=CA.circ.pts[i];CA.cur.push(p);CA.th.push(f+Math.PI/2);CA.ev={t:"cpt",i,f,p,prev:i?CA.cur[i-1]:null,r:CA.circ.r,c:CA.circ.c};
+    if(CA.cur.length>=n){CA.done=true;CA.fin="done"}return}
+  if(!CA.cur.length){CA.att++;const sd=40+6*CA.att,q=[CAW/2+sd*CA.nrm().z,CAW/2+sd*CA.nrm().z],nb=caIn(q[0],q[1])?caNear(q[0],q[1]):{d:-1,p:null};
+    if(nb.d<P.g){CA.cand.push({c:q,b:nb.p});CA.ev={t:"srej",q,nb};if(CA.att>200){CA.done=true;CA.fin="end"}return}
+    const u=R(),th=2*Math.PI*u;CA.cur.push(q);CA.th.push(th);CA.att=0;CA.ev={t:"start",q,u,th,nb};return}
+  const k=CA.cur.length-1,l=CA.cur[k],th=CA.th[k],e=CA.nrm(),eps=P.tau*e.z,t2=th+eps,c=[l[0]+P.s*Math.cos(t2),l[1]+P.s*Math.sin(t2)];CA.att++;
+  const inside=caIn(c[0],c[1]),nb=caNear(c[0],c[1],CA.cur),ok=inside&&nb.d>=P.g;
+  CA.ev={t:ok?"acc":"rej",k,l,th,e,eps,t2,c,nb,inside,att:CA.att};
+  if(ok){CA.cur.push(c);CA.th.push(t2);CA.att=0;if(CA.cur.length>=P.n){CA.done=true;CA.fin="done"}}
+  else{CA.cand.push({c,b:inside?nb.p:null});if(CA.att>=30){CA.done=true;CA.fin="end"}}}
+function caFormula(){const P=CA.P,ev=CA.ev,f=(v,d=2)=>num(v,d),pt=p=>`(${f(p[0],1)}, ${f(p[1],1)})`,L=[];
+  const verdict=(ok,html)=>`<div class="verdict ${ok?"ok":"bad"}">${html}</div>`;
+  if(ev.t==="ready")L.push(`<div class="hint">${TB("ca_ready")}</div>`);
+  if(ev.t==="start"||ev.t==="srej"){L.push(`<div class="fh">${TB("ca_start")}</div>`,`<div class="fm">p<sub>0</sub> ~ N(c<sub>F</sub>, σ²·I) = <b>${pt(ev.q)}</b></div>`);
+    if(ev.t==="start")L.push(`<div class="fm">θ<sub>0</sub> = 2π·u = 2π·${f(ev.u,3)} = <b>${f(ev.th,3)}</b> rad</div>`,`<div class="fm">min ‖p<sub>0</sub> − q‖ = ${isFinite(ev.nb.d)?f(ev.nb.d,1):"∞"} ≥ g = ${P.g} ✓</div>`,verdict(1,TB("ca_acc")));
+    else L.push(`<div class="fm">min ‖p<sub>0</sub> − q‖ = ${f(ev.nb.d,1)} &lt; g = ${P.g} ✗</div>`,verdict(0,TB("ca_start_rej")))}
+  if(ev.t==="acc"||ev.t==="rej"){const k=ev.k,dc=Math.hypot(ev.c[0]-ev.l[0],ev.c[1]-ev.l[1]);
+    L.push(`<div class="fh">${TB("ca_try",{a:ev.att,m:30})} · k = ${k}</div>`,
+      `<div class="fm">u₁ = ${f(ev.e.u1,3)}, u₂ = ${f(ev.e.u2,3)}</div>`,
+      `<div class="fm">ε<sub>${k}</sub> = τ·√(−2 ln u₁)·cos 2πu₂ = ${f(P.tau)}·${ev.e.z<0?"(":""}${f(ev.e.z,3)}${ev.e.z<0?")":""} = <b>${f(ev.eps,3)}</b></div>`,
+      `<div class="fm">θ<sub>${k+1}</sub> = θ<sub>${k}</sub> + ε<sub>${k}</sub> = ${f(ev.th,3)} ${ev.eps<0?"−":"+"} ${f(Math.abs(ev.eps),3)} = <b>${f(ev.t2,3)}</b> rad</div>`,
+      `<div class="fm">p<sub>${k+1}</sub> = p<sub>${k}</sub> + s·(cos θ<sub>${k+1}</sub>, sin θ<sub>${k+1}</sub>)<br>= ${pt(ev.l)} + ${P.s}·(${f(Math.cos(ev.t2),3)}, ${f(Math.sin(ev.t2),3)}) = <b>${pt(ev.c)}</b></div>`,
+      `<div class="fm">‖p<sub>${k+1}</sub> − p<sub>${k}</sub>‖ = ${f(dc,3)} = s ✓</div>`);
+    if(!ev.inside)L.push(verdict(0,TB("ca_rej_box")));
+    else{const ok=ev.nb.d>=P.g;L.push(`<div class="fm">min ‖p<sub>${k+1}</sub> − q‖ = ${isFinite(ev.nb.d)?f(ev.nb.d,1):"∞"} ${ok?"≥":"&lt;"} g = ${P.g} ${ok?"✓":"✗"}</div>`,
+      verdict(ok,ok?TB("ca_acc"):B2(()=>T("ca_rej_gap",{d:f(ev.nb.d,1),g:P.g,who:T(ev.nb.who==="self"?"ca_self":"ca_other")}))))}}
+  if(ev.t==="cok"||ev.t==="crej"){L.push(`<div class="fh">${TB("ca_try",{a:ev.att,m:600})}</div>`,
+      `<div class="fm">r = s / (2·sin(π/n)) = ${P.s} / (2·sin(π/${P.n})) = <b>${f(ev.r,2)}</b> px</div>`,
+      `<div class="fm">c ~ U(F) = <b>${pt(ev.c)}</b>, α = 2π·u = <b>${f(ev.a,3)}</b></div>`,
+      ev.t==="cok"?verdict(1,TB("ca_circ_ok")):`<div class="fm">‖p<sub>${ev.bad.i}</sub> − q‖ = ${f(ev.bad.nb.d,1)} &lt; g = ${P.g} ✗</div>`+verdict(0,TB("ca_circ_rej")))}
+  if(ev.t==="cpt"){const i=ev.i;L.push(`<div class="fh">${TB("ca_point",{i:i+1,n:P.n})}</div>`,
+      `<div class="fm">φ<sub>${i}</sub> = α + 2π·${i}/${P.n} = <b>${f(ev.f,3)}</b></div>`,
+      `<div class="fm">p<sub>${i}</sub> = c + r·(cos φ<sub>${i}</sub>, sin φ<sub>${i}</sub>)<br>= ${pt(ev.c)} + ${f(ev.r,2)}·(${f(Math.cos(ev.f),3)}, ${f(Math.sin(ev.f),3)}) = <b>${pt(ev.p)}</b></div>`);
+    if(ev.prev)L.push(`<div class="fm">‖p<sub>${i}</sub> − p<sub>${i-1}</sub>‖ = 2r·sin(π/n) = ${f(Math.hypot(ev.p[0]-ev.prev[0],ev.p[1]-ev.prev[1]),3)} = s ✓</div>`)}
+  if(CA.done)L.push(verdict(CA.fin==="done",TB(CA.fin==="done"?"ca_done":"ca_end",{n:CA.cur.length})));
+  return L.join("")}
+function caDraw(){const cv=$("caCanvas");if(!cv||!CA.P||!CA.V||cv.parentElement.clientWidth<40)return;const{ctx,w,h}=setupCanvas(cv,.86),P=CA.P;
+  if($("caFollow").checked&&CA.cur.length){const hd=CA.cur[CA.cur.length-1];CA.V.cx=hd[0];CA.V.cy=hd[1]}
+  const m=CA.V.map(w,h),X=m.px,Y=m.py,sc=m.sc,pr=Math.max(1.8,Math.min(7,sc*P.s*.17)),ac=css("--accent"),fa=css("--faint"),er=css("--err"),rd=css("--red");
+  ctx.strokeStyle=css("--border");ctx.lineWidth=1.5;ctx.setLineDash([6,4]);ctx.strokeRect(X(CAM),Y(CAW-CAM),(CAW-2*CAM)*sc,(CAW-2*CAM)*sc);ctx.setLineDash([]);
+  if($("caDisk").checked){ctx.fillStyle=css("--warn");ctx.globalAlpha=.07;const disc=p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),P.g*sc,0,7);ctx.fill()};CA.oth.forEach(disc);CA.cur.slice(0,Math.max(0,CA.cur.length-3)).forEach(disc);ctx.globalAlpha=1}
+  const chain=(pts,c,lw,closed)=>{if(!pts.length)return;ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));if(closed)ctx.closePath();ctx.stroke();ctx.fillStyle=c;pts.forEach(p=>{ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),pr,0,7);ctx.fill()})};
+  let st=0;for(let i=1;i<=CA.oth.length;i++)if(i===CA.oth.length||CA.ocid[i]!==CA.ocid[st]){chain(CA.oth.slice(st,i),fa,Math.max(1,pr*.5),P.shape==="circle");st=i}
+  if($("caCand").checked){ctx.lineWidth=1.4;CA.cand.slice(-40).forEach((q,j,a)=>{const al=.25+.75*(j+1)/a.length;ctx.globalAlpha=al;const x=X(q.c[0]),y=Y(q.c[1]),r=Math.max(3,pr);
+    if(q.ring){ctx.strokeStyle=rd;ctx.setLineDash([2,3]);ctx.beginPath();ctx.arc(X(q.ring.c[0]),Y(q.ring.c[1]),q.ring.r*sc,0,7);ctx.stroke()}
+    if(q.b){ctx.strokeStyle=er;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X(q.b[0]),Y(q.b[1]));ctx.stroke()}
+    ctx.setLineDash([]);ctx.strokeStyle=rd;ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.moveTo(x+r,y-r);ctx.lineTo(x-r,y+r);ctx.stroke()});ctx.globalAlpha=1}
+  if(P.shape==="circle"&&CA.circ&&!CA.done){ctx.strokeStyle=ac;ctx.globalAlpha=.35;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(X(CA.circ.c[0]),Y(CA.circ.c[1]),CA.circ.r*sc,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.globalAlpha=1;ctx.fillStyle=ac;ctx.beginPath();ctx.arc(X(CA.circ.c[0]),Y(CA.circ.c[1]),3,0,7);ctx.fill()}
+  chain(CA.cur,ac,Math.max(1.5,pr*.6),P.shape==="circle"&&CA.done&&CA.fin==="done");
+  if(P.shape==="walk"&&CA.cur.length&&!CA.done){const hd=CA.cur[CA.cur.length-1],th=CA.th[CA.th.length-1],x=X(hd[0]),y=Y(hd[1]),R=P.s*sc,a0=-(th+2*P.tau),a1=-(th-2*P.tau);
+    ctx.fillStyle=ac;ctx.globalAlpha=.16;ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,R,a0,a1);ctx.closePath();ctx.fill();
+    ctx.globalAlpha=.6;ctx.strokeStyle=ac;ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(x,y,R,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.globalAlpha=1;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+R*.75*Math.cos(-th),y+R*.75*Math.sin(-th));ctx.stroke();
+    ctx.strokeStyle=css("--text");ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,pr+3,0,7);ctx.stroke();
+    if(sc*P.s>40){ctx.fillStyle=css("--text");ctx.font="12px ui-monospace,Menlo,monospace";ctx.fillText("p"+(CA.cur.length-1),x+pr+5,y-pr-4)}}
+  const ev=CA.ev;if(ev&&(ev.t==="acc"||ev.t==="cpt")){const p=ev.t==="acc"?ev.c:ev.p;ctx.strokeStyle=css("--good");ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),pr+5,0,7);ctx.stroke()}
+  $("caZv").textContent=num(CA.V.z,1)+"×";$("caZ").value=Math.log2(CA.V.z);
+  $("caFormula").innerHTML=caFormula();$("caStatus").innerHTML=B2(()=>T("ca_point",{i:CA.cur.length,n:P.n}));
+  $("caPlay").innerHTML=TB(CA.timer?"gs_pause":"gs_play");
+  const th=CA.th;if(th.length>1){const lo=Math.min(...th),hi=Math.max(...th),pad=Math.max(.1,(hi-lo)*.08);miniChart($("caSvg"),{xmin:0,xmax:Math.max(P.n-1,th.length-1),ymin:lo-pad,ymax:hi+pad,line:th.map((v,i)=>[i,v]),xlabel:T("ca_theta_x"),ylabel:"θ (rad)",xfmt:v=>Math.round(v)})}
+  else $("caSvg").innerHTML="";
+  const sw=(c,k,sh)=>`<span>${sh==="x"?`<b style="color:${c};margin-right:5px">×</b>`:`<i style="background:${c}"></i>`}${TB(k)}</span>`;
+  $("caLegend").innerHTML=sw("var(--faint)","ca_lg_other")+sw("var(--accent)","ca_lg_cur")+(P.shape==="walk"?`<span><i style="background:color-mix(in srgb,var(--accent) 30%,transparent)"></i>${TB("ca_lg_fan")}</span>`:"")+sw("var(--red)","ca_lg_rej","x")+($("caDisk").checked?`<span><i style="background:color-mix(in srgb,var(--warn) 25%,transparent)"></i>${TB("ca_lg_disk")}</span>`:"")}
+function caStop(){if(CA.timer){clearInterval(CA.timer);CA.timer=null}}
+function caStart(){caStop();if(CA.done)caReset();CA.timer=setInterval(()=>{caTick();caDraw();if(CA.done){caStop();caDraw()}},1000/+$("caSp").value);caDraw()}
+{CA.V=zoomView($("caCanvas"),{bounds:()=>[0,0,CAW,CAW],draw:()=>caDraw(),onPan:()=>{$("caFollow").checked=false}});CA.V.z=2**+$("caZ").value;
+  ["caS","caTau","caG","caN","caBg","caSeed"].forEach(id=>$(id).oninput=()=>caReset());
+  document.querySelectorAll("#caShape button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#caShape button").forEach(x=>x.classList.toggle("on",x===b));caReset()});
+  $("caSp").oninput=e=>{$("caSpv").textContent=e.target.value;if(CA.timer)caStart()};$("caSpv").textContent=$("caSp").value;
+  $("caZ").oninput=e=>CA.V.setZ(2**+e.target.value);
+  ["caFollow","caCand","caDisk"].forEach(id=>$(id).onchange=()=>caDraw());
+  $("caPlay").onclick=()=>{if(CA.timer){caStop();caDraw()}else caStart()};
+  $("caStep").onclick=()=>{caStop();if(CA.done)caReset();caTick();caDraw()};
+  $("caReset").onclick=()=>caReset();
+  caReset()}
 
 /* ======================= init ======================= */
 state.m=defaultMethod(DS);
